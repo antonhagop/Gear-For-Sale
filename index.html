@@ -3,1034 +3,476 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anton Hagop Mixing | ARIA Award-Winning Mixing Engineer</title>
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-
-  <meta name="description"
-    content="ARIA award winning engineer - silverchair, Powderfinger, Missy Higgins. Indie friendly rates - punchy, radio-ready mixes for your songs.">
-  <meta name="robots" content="index, follow">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Anton Hagop Mixing">
-  <meta property="og:title" content="Anton Hagop Mixing | ARIA Award-Winning Mixing Engineer">
-  <meta property="og:description"
-    content="Punchy, radio-ready mixes from an ARIA award-winning engineer. Indie-friendly rates.">
-
-  <!-- Fonts: Barlow, shared with Zen Amps for a consistent house style -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0d0f">
+  <title>Gear For Sale</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap"
     rel="stylesheet">
-
   <style>
-    /* ============================================================
-       BRAND TOKENS  (edit these once, they cascade everywhere)
-       ============================================================ */
     :root {
-      --ahm-bg-1: #0A0A0A;
-      --ahm-bg-2: #272727;
-      --ahm-blue: #92a4b1;
-      /* steel blue accent, shared with Zen Amps */
-      --ahm-text: #ffffff;
-      --ahm-muted: #c9c9c9;
-      --ahm-line: rgba(146, 164, 177, 0.25);
-      --ahm-maxw: 1180px;
+      --bg: #0d0d0f;
+      --surface: #161619;
+      --surface2: #1d1d21;
+      --line: #2a2a30;
+      --text: #e9e6df;
+      --muted: #9b978e;
+      --accent: #d9a441;
+      --pickup: #e88a8a;
+      --pack: #8fd08a;
+      --post: #84b4f2;
+      --head: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+      --body: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
     }
 
     * {
-      box-sizing: border-box;
+      box-sizing: border-box
     }
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 64px
     }
 
     body {
       margin: 0;
-      background: linear-gradient(90deg, var(--ahm-bg-1), var(--ahm-bg-2));
-      background-attachment: fixed;
-      font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
-      font-size: 1.15rem;
-      font-weight: 300;
-      line-height: 1.7;
-      letter-spacing: 0.01rem;
-      color: var(--ahm-text);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
-    }
-
-    h1,
-    h2,
-    h3 {
-      font-family: 'Barlow Condensed', 'Barlow', sans-serif;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      line-height: 1.05;
-      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.55 var(--body);
+      -webkit-font-smoothing: antialiased
     }
 
     a {
-      color: inherit;
+      color: var(--accent)
     }
 
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    .ahm-wrap {
-      max-width: var(--ahm-maxw);
+    .wrap {
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 20px
     }
 
-    /* shared section rhythm */
-    .ahm-section {
-      padding: 96px 0;
+    /* header */
+    header.hero {
+      padding: 36px 0 24px;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(900px 260px at 15% -10%, rgba(217, 164, 65, .14), transparent 70%)
     }
 
-    .ahm-eyebrow {
-      color: var(--ahm-blue);
-      font-family: 'Barlow', sans-serif;
-      font-weight: 600;
-      letter-spacing: 0.18em;
+    .hero h1 {
+      font: 700 clamp(34px, 6vw, 56px)/.95 var(--head);
+      letter-spacing: .02em;
       text-transform: uppercase;
-      font-size: 0.82rem;
+      margin: 0
+    }
+
+    .hero h1 span {
+      color: var(--accent)
+    }
+
+    .hero p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    /* nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(13, 13, 15, .94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    nav .wrap {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none
+    }
+
+    nav a {
+      flex: none;
+      color: var(--muted);
+      text-decoration: none;
+      font: 600 14px var(--head);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 12px 12px;
+      border-bottom: 2px solid transparent
+    }
+
+    nav a:hover {
+      color: var(--text);
+      border-color: var(--accent)
+    }
+
+    /* sections */
+    section {
+      padding: 36px 0 0
+    }
+
+    section h2 {
+      font: 700 clamp(24px, 4vw, 32px)/1 var(--head);
+      letter-spacing: .04em;
+      text-transform: uppercase;
       margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px
     }
 
-    .ahm-h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      margin: 0 0 22px;
-    }
-
-    /* brand-blue keyword inside text */
-    .ahm-accent {
-      color: var(--ahm-blue);
-    }
-
-    .ahm-lead p {
-      color: var(--ahm-muted);
-      margin: 0 0 18px;
-      max-width: 56ch;
-    }
-
-    /* ---- buttons ---- */
-    .ahm-btn {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 13px 30px;
-      font-family: 'Barlow', sans-serif;
-      font-weight: 600;
-      font-size: 0.95rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--ahm-text);
-      border: 1px solid var(--ahm-blue);
+    section h2 .n {
+      color: var(--accent);
+      font-size: .6em;
+      border: 1px solid var(--accent);
       border-radius: 4px;
-      background: transparent;
-      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+      padding: 2px 7px;
+      letter-spacing: .08em
     }
 
-    .ahm-btn:hover {
-      background: var(--ahm-blue);
-      color: #0A0A0A;
-      transform: translateY(-2px);
+    /* info */
+    .lead {
+      color: var(--muted);
+      margin: 0 0 14px;
+      max-width: 80ch;
+      font-size: 14.5px
     }
 
-    /* ============================================================
-       HEADER  (fixed, right-aligned blur nav - shared with Zen Amps)
-       ============================================================ */
-    .ahm-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      height: 50px;
-      display: flex;
+    .lead p {
+      margin: 0 0 4px
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px
+    }
+
+    .card,
+    .key {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 14.5px;
+      line-height: 1.5
+    }
+
+    .card h3,
+    .key h3 {
+      font: 600 17px var(--head);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 8px
+    }
+
+    .card p {
+      margin: 0 0 8px
+    }
+
+    .card p:last-child,
+    .card ul:last-child {
+      margin-bottom: 0
+    }
+
+    .card ul {
+      margin: 0 0 8px;
+      padding-left: 18px
+    }
+
+    .card li {
+      margin-bottom: 5px
+    }
+
+    .card li::marker {
+      color: var(--accent)
+    }
+
+    .key {
+      margin-top: 12px
+    }
+
+    .key .sub {
+      color: var(--muted);
+      margin: 0 0 10px
+    }
+
+    .key dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px 14px;
       align-items: center;
-      justify-content: flex-end;
-      padding: 0;
-      transform: translateY(0);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+      margin: 0
     }
 
-    .ahm-header--hidden {
-      transform: translateY(-100%);
+    .key dt,
+    .key dd {
+      margin: 0
     }
 
-    /* frosted, rounded strip on the right - matches Zen Amps */
-    .ahm-nav {
-      display: flex;
-      align-items: center;
-      gap: 34px;
-      height: 100%;
-      /* runs from inside the page to the screen's right edge */
-      padding: 0 22px 0 30px;
-      /* round only the bottom-left corner; the right end runs off the edge */
-      border-radius: 0 0 0 10px;
-      background: rgba(10, 10, 10, 0.1);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
+    /* pills + buttons */
+    .pill {
+      display: inline-block;
+      font: 600 12px var(--head);
+      letter-spacing: .1em;
+      padding: 2px 8px;
+      border-radius: 99px;
+      border: 1px solid;
+      white-space: nowrap
     }
 
-    .ahm-nav__link {
-      color: var(--ahm-muted);
+    .pill.pickup {
+      color: var(--pickup);
+      background: rgba(232, 138, 138, .1);
+      border-color: rgba(232, 138, 138, .4)
+    }
+
+    .pill.pack {
+      color: var(--pack);
+      background: rgba(143, 208, 138, .1);
+      border-color: rgba(143, 208, 138, .4)
+    }
+
+    .pill.post {
+      color: var(--post);
+      background: rgba(132, 180, 242, .1);
+      border-color: rgba(132, 180, 242, .4)
+    }
+
+    .btn {
+      display: inline-block;
+      font: 600 12px var(--body);
       text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      transition: color 0.25s ease, transform 0.25s ease;
+      color: var(--text);
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 2px 8px;
+      white-space: nowrap
     }
 
-    .ahm-nav__link:hover {
-      color: var(--ahm-blue);
-      transform: scale(1.08);
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent)
     }
 
-    .ahm-nav__link--active {
-      color: var(--ahm-blue);
+    .none {
+      color: var(--line)
     }
 
-    /* Instagram icon, far right of the header */
-    .ahm-nav__ig {
-      display: flex;
-      align-items: center;
-    }
-
-    .ahm-nav__ig img {
-      height: 22px;
-      width: auto;
-      opacity: 0.8;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .ahm-nav__ig:hover img {
-      opacity: 1;
-      transform: scale(1.1);
-    }
-
-    /* ============================================================
-       HERO  (darkened studio photo behind the headline)
-       ============================================================ */
-    .ahm-hero {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-      padding: 120px 24px 80px;
-    }
-
-    /* studio poster: sits ABOVE the video and only fades away once YouTube is
-       actually playing, so the player's load-time controls never show. */
-    .ahm-hero__bg {
-      position: absolute;
-      inset: 0;
-      background: url('images/hero-studio.webp') center/cover no-repeat;
-      filter: brightness(0.4) saturate(0.9);
-      transform: scale(1.05);
-      z-index: 1;
-      transition: opacity 0.8s ease;
-    }
-
-    .ahm-hero__bg.is-hidden {
-      opacity: 0;
-    }
-
-    /* looping YouTube background video, scaled to fully cover the hero.
-       sits on top of the fallback image, which still shows on load / where
-       autoplay is blocked (some mobile browsers). */
-    .ahm-hero__video {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .ahm-hero__video iframe {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 100vw;
-      height: 56.25vw;
-      /* 16:9 from width  */
-      min-width: 177.78vh;
-      min-height: 100vh;
-      /* 16:9 from height */
-      transform: translate(-50%, -50%);
-      border: 0;
-      filter: brightness(1) saturate(0.9);
-    }
-
-    /* gradient veil so text stays legible and blends to the page bg */
-    .ahm-hero__veil {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(10, 10, 10, 0.55) 0%, rgba(10, 10, 10, 0.35) 45%, rgba(20, 20, 20, 0.95) 100%);
-      z-index: 1;
-    }
-
-    .ahm-hero__inner {
-      position: relative;
-      z-index: 2;
-      max-width: 880px;
-    }
-
-    .ahm-hero__logo {
-      width: 150px;
-      height: auto;
-      margin: 0 auto 46px;
-    }
-
-    .ahm-hero__title {
-      font-size: clamp(2.6rem, 7vw, 5.2rem);
-      margin: 0 0 30px;
-    }
-
-    .ahm-hero__sub {
-      font-family: 'Barlow', sans-serif;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.22em;
-      font-size: clamp(0.92rem, 2vw, 1.2rem);
-      color: var(--ahm-blue);
-      margin: 0 0 34px;
-    }
-
-    /* ============================================================
-       SPLIT  (text + image, two columns, alternating)
-       ============================================================ */
-    .ahm-split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .ahm-split__media img {
-      width: 100%;
+    /* tables (same on all screen sizes; scrolls sideways on small screens) */
+    .tablewrap {
+      border: 1px solid var(--line);
       border-radius: 8px;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      overflow-x: auto;
+      background: var(--surface)
     }
 
-    /* reverse the column order: image first on screen */
-    .ahm-split--reverse .ahm-split__text {
-      order: 2;
-    }
-
-    .ahm-split--reverse .ahm-split__media {
-      order: 1;
-    }
-
-    /* ============================================================
-       ALBUM STRIP  (selected discography)
-       ============================================================ */
-    .ahm-albums {
-      text-align: center;
-    }
-
-    .ahm-albums__row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 18px;
-      margin: 36px 0 8px;
-    }
-
-    .ahm-albums__row img {
+    table {
       width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 6px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
-      transition: transform 0.3s ease;
+      min-width: 860px;
+      border-collapse: collapse
     }
 
-    .ahm-albums__row img:hover {
-      transform: translateY(-4px) scale(1.02);
-    }
-
-    /* ============================================================
-       TESTIMONIALS CAROUSEL
-       ============================================================ */
-    .ahm-quotes {
-      text-align: center;
-      border-top: 1px solid var(--ahm-line);
-    }
-
-    .ahm-quotes__stage {
-      position: relative;
-      max-width: 760px;
-      margin: 30px auto 0;
-      min-height: 380px;
-    }
-
-    .ahm-quote {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 0.6s ease;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      /* top-align so the avatar and the text start at the same spot on every slide */
-      justify-content: flex-start;
-    }
-
-    .ahm-quote--active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .ahm-quote__avatar {
-      width: 136px;
-      height: 136px;
-      flex: 0 0 auto;
-      /* never let the flex column squish it into an oval */
-      border-radius: 50%;
-      object-fit: cover;
-      /* even padding above and below the pic, consistent across all slides */
-      margin: 16px auto 24px;
-      border: 2px solid var(--ahm-line);
-    }
-
-    .ahm-quote__text {
-      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
-      font-weight: 300;
-      line-height: 1.6;
-      color: #f0f0f0;
-      font-style: italic;
-      margin: 0 0 20px;
-    }
-
-    .ahm-quote__name {
-      font-family: 'Barlow', sans-serif;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+    th {
+      font: 600 13px var(--head);
+      letter-spacing: .12em;
       text-transform: uppercase;
-      color: var(--ahm-text);
-      font-size: 1rem;
+      color: var(--muted);
+      text-align: left;
+      background: var(--surface2);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap
     }
 
-    .ahm-quote__band {
-      color: var(--ahm-blue);
-      font-size: 0.9rem;
-      letter-spacing: 0.04em;
+    td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 13.5px;
+      line-height: 1.4
     }
 
-    .ahm-quotes__controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
-      margin-top: 26px;
+    tbody tr:last-child td {
+      border-bottom: 0
     }
 
-    .ahm-quotes__arrow {
-      background: none;
-      border: 1px solid var(--ahm-line);
-      color: var(--ahm-muted);
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-      transition: color 0.25s ease, border-color 0.25s ease;
+    tbody tr:hover {
+      background: rgba(255, 255, 255, .025)
     }
 
-    .ahm-quotes__arrow:hover {
-      color: var(--ahm-blue);
-      border-color: var(--ahm-blue);
-    }
-
-    .ahm-quotes__dots {
-      display: flex;
-      gap: 9px;
-    }
-
-    .ahm-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.25);
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      transition: background 0.25s ease, transform 0.25s ease;
-    }
-
-    .ahm-dot--active {
-      background: var(--ahm-blue);
-      transform: scale(1.25);
-    }
-
-    /* mobile-only arrows flanking the testimonial photo (shown in the media query) */
-    .ahm-quotes__side {
-      display: none;
-    }
-
-    /* ============================================================
-       CRUCIAL  (pull quote + intro over a scroll-pinned studio photo)
-       ============================================================ */
-    /* The section is taller than the viewport. The image is sticky, so it
-       scrolls up normally, then FREEZES (pins) once the centred text reaches
-       the middle of the screen; the text keeps scrolling up over the frozen
-       image, and the opaque Advantages section then covers it from the
-       bottom up. */
-    /* SEQUENCE:
-       1. image rises to full screen and LOCKS (sticky) - no text, no darkening.
-       2. text then scrolls up over the locked image; the image darkens 0 -> 40%
-          as it does (driven by JS, see the "Crucial" script block).
-       3. once the text's centre reaches the top third, the Advantages section
-          rises from the bottom and overlays the frozen image.
-
-       KNOBS:
-       --crucial-reveal : scroll distance before Advantages rises (smaller = sooner).
-       (darkening amount + speed live in the JS block: DARK_MAX, DARK_VH) */
-    .ahm-crucial {
-      position: relative;
-      --crucial-reveal: 37vh;
-      --crucial-dark-base: 0;
-      /* STATIC darken, always on: 0 (none) .. 1 (black) */
-      --crucial-dark: 0;
-      /* live scroll-driven darken on top, 0..0.4 set by JS */
-    }
-
-    .ahm-crucial__media {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      background-image: url('images/Anton and Dan clean11.jpg');
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
-      z-index: 0;
-    }
-
-    /* STATIC darkening overlay - always on, set via --crucial-dark-base */
-    .ahm-crucial__media::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(10, 10, 10, var(--crucial-dark-base, 0));
-    }
-
-    /* DYNAMIC darkening overlay - opacity animates from 0 as the text scrolls up */
-    .ahm-crucial__media::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(10, 10, 10, var(--crucial-dark, 0));
-    }
-
-    /* text sits in normal flow AFTER the image, so it's below the fold when the
-       image locks, then scrolls up over it. */
-    .ahm-crucial__text {
-      position: relative;
-      z-index: 1;
-      min-height: 60vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .ahm-crucial__text .ahm-wrap {
-      width: 100%;
-    }
-
-    .ahm-crucial__grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-      width: 100%;
-    }
-
-    .ahm-crucial__quote {
-      font-family: 'Barlow', 'Helvetica Neue', sans-serif;
-      font-style: italic;
+    td.item {
       font-weight: 600;
-      font-size: clamp(1.7rem, 3.2vw, 2.7rem);
-      line-height: 1.2;
-      color: #ffffff;
-      margin: 0;
-      text-transform: none;
-      letter-spacing: 0;
+      width: 200px;
+      min-width: 170px
     }
 
-    .ahm-crucial__body p {
-      color: #ededed;
-      font-size: clamp(1rem, 1.4vw, 1.12rem);
-      line-height: 1.7;
-      margin: 0 0 20px;
+    td.price {
+      font: 600 17px var(--head);
+      letter-spacing: .03em;
+      color: var(--accent);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums
     }
 
-    .ahm-crucial__body p:last-child {
-      margin-bottom: 0;
+    td.notes {
+      color: #cfcbc2;
+      overflow-wrap: anywhere
     }
 
-    .ahm-crucial__body strong {
-      color: #ffffff;
-      font-weight: 700;
+    td.notes a {
+      font-size: 13px
     }
 
-    /* opaque cover: pushed one viewport DOWN so the text can scroll up first,
-       then this rises from the bottom and covers the frozen image as you scroll.
-       z-index above the image so it paints over it. */
-    .ahm-crucial__cover {
-      position: relative;
-      z-index: 2;
-      margin-top: var(--crucial-reveal);
-      background: linear-gradient(90deg, var(--ahm-bg-1), var(--ahm-bg-2));
-      background-attachment: fixed;
+    th:nth-child(3),
+    th:nth-child(4),
+    th:nth-child(5) {
+      width: 1%
     }
 
-    /* on touch / small screens, drop the pin: static image behind the text,
-       with a fixed darkening (JS skips the scroll-driven darkening here). */
-    @media (max-width: 820px) {
-
-      /* drop the pin: image becomes a banner, the quote + blurb sit below it */
-      .ahm-crucial {
-        --crucial-dark: 0.25;
-      }
-
-      .ahm-crucial__media {
-        position: relative;
-        height: 44vh;
-      }
-
-      .ahm-crucial__text {
-        min-height: auto;
-        padding: 60px 0 10px;
-      }
-
-      .ahm-crucial__cover {
-        margin-top: 0;
-      }
+    .callout {
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      border: 1px dashed var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-size: 14px
     }
 
-    /* advantages (3-up cards) */
-    .ahm-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
+    footer {
       margin-top: 40px;
+      padding: 18px 0 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px
     }
 
-    .ahm-card {
-      border: 1px solid var(--ahm-line);
-      border-radius: 8px;
-      padding: 32px 28px;
-      background: rgba(255, 255, 255, 0.02);
-      transition: transform 0.3s ease, border-color 0.3s ease;
-    }
-
-    .ahm-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--ahm-blue);
-    }
-
-    .ahm-card h3 {
-      font-size: 1.5rem;
-      color: var(--ahm-text);
-      margin: 0 0 12px;
-    }
-
-    .ahm-card p {
-      color: var(--ahm-muted);
-      margin: 0;
-      font-size: 1.02rem;
-    }
-
-    /* how it works (numbered steps) */
-    .ahm-steps {
-      margin-top: 38px;
-      display: grid;
-      gap: 20px;
-      max-width: 820px;
-    }
-
-    .ahm-step {
-      display: grid;
-      grid-template-columns: 64px 1fr;
-      gap: 22px;
-      align-items: start;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--ahm-line);
-    }
-
-    .ahm-step:last-child {
-      border-bottom: none;
-    }
-
-    .ahm-step__num {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 600;
-      font-size: 2.4rem;
-      line-height: 1;
-      color: var(--ahm-blue);
-    }
-
-    .ahm-step__label {
-      font-family: 'Barlow', sans-serif;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-size: 1rem;
-      margin: 0 0 6px;
-    }
-
-    .ahm-step__body {
-      color: var(--ahm-muted);
-      font-size: 1.05rem;
-    }
-
-    /* ============================================================
-       ADVANTAGES  (sticky heading left, scrolling boxes right -
-       same format as Zen Amps "Hardware, not hype")
-       ============================================================ */
-    .ahm-adv {
-      --ahm-adv-pane-min: 24vh;
-      position: relative;
-      padding: 12vh 0 14vh;
-    }
-
-    .ahm-adv__layout {
-      display: grid;
-      grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.3fr);
-      gap: clamp(3rem, 7vw, 6rem);
-      align-items: start;
-      max-width: var(--ahm-maxw);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* heading fixes (sticky) while the boxes scroll, then unlocks at section end */
-    .ahm-adv__left {
-      position: sticky;
-      top: 16vh;
-    }
-
-    .ahm-adv__title {
-      font-family: 'Barlow Condensed', 'Barlow', sans-serif;
-      font-size: clamp(2.4rem, 4.6vw, 3.6rem);
-      line-height: 0.98;
-      text-transform: uppercase;
-      margin: 0;
-    }
-
-    .ahm-adv__title span {
-      color: var(--ahm-blue);
-    }
-
-    .ahm-adv__right {
-      padding-top: 1vh;
-    }
-
-    .ahm-adv__pane {
-      position: relative;
-      min-height: var(--ahm-adv-pane-min);
-      display: flex;
-      align-items: center;
-      margin: 0 0 3rem;
-      padding: clamp(2rem, 4vw, 3.4rem);
-      background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.008)),
-        rgba(0, 0, 0, 0.16);
-      border: 1px solid var(--ahm-line);
-      border-radius: 8px;
-      box-shadow: 6px 6px 18px rgba(0, 0, 0, 0.45);
-      opacity: 0.3;
-      transform: scale(0.965) translateY(14px);
-      transition:
-        opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
-        background 0.65s ease,
-        border-color 0.65s ease;
-    }
-
-    /* accent bar that fills on the active box */
-    .ahm-adv__pane::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 3px;
-      height: 0;
-      background: var(--ahm-blue);
-      transition: height 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .ahm-adv__pane.is-active {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-      background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012)),
-        rgba(0, 0, 0, 0.22);
-      border-color: rgba(255, 255, 255, 0.18);
-    }
-
-    .ahm-adv__pane.is-active::before {
-      height: 100%;
-    }
-
-    .ahm-adv__pane-inner {
-      width: 100%;
-      max-width: 640px;
-    }
-
-    .ahm-adv__pane h3 {
-      margin: 0 0 1.1rem;
-      color: var(--ahm-blue);
-      font-family: 'Barlow', sans-serif;
-      font-size: 1rem;
-      line-height: 1;
-      font-weight: 700;
-      letter-spacing: 0.16rem;
-      text-transform: uppercase;
-    }
-
-    .ahm-adv__pane p {
-      margin: 0;
-      font-size: clamp(1rem, 1.5vw, 1.12rem);
-      line-height: 1.62;
-      color: var(--ahm-muted);
-    }
-
-    /* mobile: stack, no sticky, no fade */
-    @media (max-width: 820px) {
-      .ahm-adv__layout {
-        grid-template-columns: 1fr;
-        gap: 2rem;
+    @media (max-width:820px) {
+      .wrap {
+        padding: 0 12px
       }
 
-      .ahm-adv__left {
-        position: static;
+      td.item {
+        position: sticky;
+        left: 0;
+        background: var(--surface);
+        z-index: 1;
+        box-shadow: 1px 0 0 var(--line)
       }
 
-      .ahm-adv__pane {
-        opacity: 1;
-        transform: none;
-        margin-bottom: 1.4rem;
+      th:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 2
       }
     }
 
-    /* ============================================================
-       PROCESS  ("How It Works" steps over a Studio1 background)
-       ============================================================ */
-    .ahm-process {
-      /* ===== BACKGROUND KNOBS ===== */
-      --process-dark: 0.75;
-      /* overlay darkness 0 (none) .. 1 (black) */
-      --process-saturate: 0.1;
-      /* 1 = normal, <1 = muted, >1 = punchier */
-      --process-blur: 1px;
-      /* image blur */
-      position: relative;
-      overflow: hidden;
-      /* clips the expanded blurred background */
-      padding: 24vh 0 16vh;
-      /* extra top padding above this section */
+    /* ---- robustness additions ---- */
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      color-scheme: dark
     }
 
-    .ahm-process__bg {
-      position: absolute;
-      inset: -60px;
-      /* expand so the blur doesn't show transparent edges */
-      background: url('images/Studio1.jpg') center/cover no-repeat;
-      filter: saturate(var(--process-saturate)) blur(var(--process-blur));
-      z-index: 0;
+    /* replaces the two <br> tags that used to sit under the intro text */
+    .lead {
+      margin-bottom: 40px
     }
 
-    .ahm-process__shade {
-      position: absolute;
-      inset: 0;
-      background: rgba(10, 10, 10, var(--process-dark));
-      z-index: 0;
+    /* cards: never wider than the screen (fixes overflow on 320px phones) */
+    .cards {
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr))
     }
 
-    .ahm-process>.ahm-wrap {
-      position: relative;
-      z-index: 1;
+    /* respect phone notches in landscape */
+    .wrap {
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right))
     }
 
-    /* ============================================================
-       FOOTER
-       ============================================================ */
-    .ahm-footer {
-      text-align: center;
-      padding: 8px 24px;
-    }
-
-    .ahm-footer__copy {
-      color: #8a8a8a;
-      font-size: 0.85rem;
-      letter-spacing: 0.04em;
-    }
-
-    /* ============================================================
-       REVEAL ON SCROLL
-       ============================================================ */
-    .ahm-reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .ahm-reveal--in {
-      opacity: 1;
-      transform: none;
+    /* keyboard focus + reduced motion */
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .ahm-reveal {
-        opacity: 1;
-        transform: none;
-      }
-
       html {
-        scroll-behavior: auto;
+        scroll-behavior: auto
       }
     }
 
-    /* ============================================================
-       RESPONSIVE
-       ============================================================ */
-    @media (max-width: 820px) {
-      .ahm-section {
-        padding: 70px 0;
+    /* table scrolling feel */
+    .tablewrap {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain
+    }
+
+    td.notes {
+      min-width: 280px
+    }
+
+    .btn {
+      margin: 1px 0
+    }
+
+    tbody tr:hover td.item {
+      background: #1b1b1f
+    }
+
+    /* touch screens: bigger tap targets */
+    @media (pointer: coarse) {
+      nav a {
+        padding: 14px 12px
       }
 
-      .ahm-split {
-        grid-template-columns: 1fr;
-        gap: 34px;
+      .btn {
+        font-size: 13px;
+        padding: 6px 10px
       }
 
-      .ahm-split--reverse .ahm-split__text {
-        order: 1;
-      }
-
-      .ahm-split--reverse .ahm-split__media {
-        order: 2;
-      }
-
-      /* more breathing room below the Mixing / Listen buttons when stacked */
-      .ahm-split__text .ahm-btn {
-        margin-bottom: 46px;
-      }
-
-      /* testimonials: drop the bottom dots/arrows; use side arrows + swipe */
-      .ahm-quotes__controls {
-        display: none;
-      }
-
-      .ahm-quotes__stage {
-        margin-top: 12px;
-        min-height: 470px;
-      }
-
-      .ahm-quote__avatar {
-        margin-bottom: 34px;
-      }
-
-      .ahm-quotes__side {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: absolute;
-        top: 84px;
-        /* avatar vertical centre (16px margin + 136/2) */
-        transform: translateY(-50%);
-        width: 46px;
-        height: 46px;
-        padding: 0;
-        border-radius: 50%;
-        border: 1px solid var(--ahm-line);
-        background: rgba(10, 10, 10, 0.45);
-        color: var(--ahm-text);
-        font-size: 1.5rem;
-        line-height: 1;
-        cursor: pointer;
-        z-index: 5;
-      }
-
-      .ahm-quotes__side--prev {
-        left: 0;
-      }
-
-      .ahm-quotes__side--next {
-        right: 0;
-      }
-
-      .ahm-albums__row {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .ahm-cards {
-        grid-template-columns: 1fr;
-      }
-
-      .ahm-crucial__grid {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-
-      .ahm-nav {
-        gap: 38px;
-      }
-
-      .ahm-nav__link {
-        font-size: 1.25rem;
-      }
-
-      /* trim the big Process top padding on smaller screens */
-      .ahm-process {
-        padding: 14vh 0 12vh;
-      }
-
-      .ahm-adv {
-        padding: 8vh 0 10vh;
+      td {
+        padding-top: 9px;
+        padding-bottom: 9px
       }
     }
 
-    @media (max-width: 480px) {
-      .ahm-albums__row {
-        grid-template-columns: repeat(2, 1fr);
+    @media (max-width:820px) {
+      .wrap {
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right))
       }
 
-      /* keep the right-aligned nav from getting cramped on small phones */
-      .ahm-nav {
-        gap: 26px;
-        padding: 0 14px 0 18px;
+      .lead {
+        margin-bottom: 24px
       }
 
-      .ahm-nav__link {
-        font-size: 1.12rem;
+      /* narrower pinned Item column leaves more room for the rest */
+      td.item {
+        width: 140px;
+        min-width: 140px
       }
 
-      .ahm-hero__logo {
-        width: 132px;
-        margin-bottom: 32px;
+      th:first-child {
+        min-width: 140px
       }
 
-      /* nudge the hero block up a bit on phones */
-      .ahm-hero__inner {
-        transform: translateY(-5vh);
-      }
-
-      .ahm-crucial__quote {
-        font-size: 1.5rem;
+      /* soft edge glow shows there is more to scroll sideways */
+      .tablewrap {
+        background:
+          linear-gradient(to right, #161619 30%, rgba(22, 22, 25, 0)) 0 0 / 40px 100% no-repeat local,
+          linear-gradient(to left, #161619 30%, rgba(22, 22, 25, 0)) 100% 0 / 40px 100% no-repeat local,
+          linear-gradient(to right, rgba(217, 164, 65, .22), rgba(217, 164, 65, 0)) 0 0 / 14px 100% no-repeat scroll,
+          linear-gradient(to left, rgba(217, 164, 65, .22), rgba(217, 164, 65, 0)) 100% 0 / 14px 100% no-repeat scroll,
+          #161619
       }
     }
   </style>
@@ -1038,691 +480,968 @@
 
 <body>
 
-  <!-- ============================================================
-       HEADER
-       ============================================================ -->
-  <header class="ahm-header" id="ahmHeader">
-    <nav class="ahm-nav">
-      <a href="index.html" class="ahm-nav__link ahm-nav__link--active" aria-current="page">Home</a>
-      <a href="listen.html" class="ahm-nav__link">Listen</a>
-      <a href="contact.html" class="ahm-nav__link">Contact</a>
-      <a href="https://www.instagram.com/antonhagopmixing/" target="_blank" rel="noopener" class="ahm-nav__ig"
-        aria-label="Anton Hagop Mixing on Instagram">
-        <img src="images/instagram.png" alt="Instagram">
-      </a>
-    </nav>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Gear <span>For Sale</span></h1>
+    </div>
   </header>
 
-  <main>
+  <nav>
+    <div class="wrap">
+      <a href="#info">Info for Buyers</a>
+      <a href="#amps">Amps</a>
+      <a href="#cabs">Cabs</a>
+      <a href="#guitars">Guitars</a>
+      <a href="#other">Other Gear</a>
+    </div>
+  </nav>
 
-    <!-- ============================================================
-         HERO
-         ============================================================ -->
-    <section class="ahm-hero">
-      <div class="ahm-hero__bg"></div>
-      <div class="ahm-hero__video" aria-hidden="true">
-        <iframe id="ahmHeroVideo" data-yt-desktop="aikCPMaXOJM" data-yt-mobile="eoBn32hhs8M" title="Studio reel"
-          allow="autoplay; encrypted-media" tabindex="-1" frameborder="0"></iframe>
+  <main class="wrap">
+
+    <section id="info">
+      <h2><span class="n">1</span>Info for Buyers</h2>
+      <div class="lead">
+        <p>I know this seems formal for a private gear sale, but it&rsquo;s to ensure things are clear without you
+          having to ask lots of
+          clarifying questions.</p>
+        <p>I&rsquo;m of course happy to chat via messenger about specific items, or anything not covered below.</p>
+        <p><strong style="color:var(--text)">No trades thanks, I&rsquo;m downsizing.</strong></p>
       </div>
-      <div class="ahm-hero__veil"></div>
-      <div class="ahm-hero__inner">
-        <img class="ahm-hero__logo" src="images/AHM logo2026-1.png" alt="Anton Hagop Mixing logo">
-        <h1 class="ahm-hero__title">Punchy,<br>Radio-Ready Mixes</h1>
-        <p class="ahm-hero__sub">ARIA Award-Winning Mixing Engineer</p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Availability &amp; Inspections</h3>
+          <p>Any item not marked as sold is available - no need to ask.</p>
+          <ul>
+            <li>Most Items are in off-site storage, but can be viewed at NSW 2774 upon request. I&rsquo;ll need a little
+              notice to get it to this location (a few days tops).</li>
+            <li>BYO guitar for testing amps. I have a 2x12 closed V30 cab handy.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Pricing &amp; Payment</h3>
+          <p>Pricing is pretty fair I believe, so firm for now.</p>
+          <ul>
+            <li>I&rsquo;m in no rush, so if something isn&rsquo;t selling I&rsquo;ll just reduce prices periodically
+              over the first 6 months or so.</li>
+            <li>If you say you want something or we plan a meet time, then please keep your word. If there&rsquo;s a
+              genuine reason then don&rsquo;t just disappear - get in touch as soon as possible and we&rsquo;re all
+              good.</li>
+            <li>I cannot accept Paypal, it&rsquo;s EFT or cash only. I&rsquo;ll knock 2.5% off for cash.</li>
+            <li>I won&rsquo;t hold an item without a deposit. If you don&rsquo;t have it all, a 25% non-refundable
+              deposit will buy you a month.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Shipping</h3>
+          <p>I really don&rsquo;t want to ship stuff but if you request shipping I&rsquo;ll work with you. However I
+            will not be held responsible for any issues that may occur. Expensive, heavy items aren&rsquo;t fun to ship
+            - and of course there is always a risk.</p>
+          <p>I&rsquo;ll do my best with the packaging with the time and materials I have, but once an item is out of my
+            possession it&rsquo;s entirely yours to chase up. This includes damage during transit, if it&rsquo;s lost
+            along the way, acts of God - whatever.</p>
+        </div>
+
+        <div class="card">
+          <h3>Item Condition &amp; Refunds</h3>
+          <p>Any issues I know of are in the item descriptions, but with this amount of gear I don&rsquo;t profess to
+            know or notice everything.</p>
+          <p>You may well find a scratchy pot I missed, or a blemish somewhere. Some amps are old and running fine now,
+            but may need a service soon. Tubes can blow anytime, filter caps get old, guitars need setups etc.</p>
+          <p>Therefore items are sold as is, and no returns will be accepted or refunds issued (partial or otherwise).
+          </p>
+          <p>This is part of the reason why I&rsquo;d prefer you inspect before making payment. If you&rsquo;ve chosen
+            to void an inspection, please only enter into a purchase if you accept all that is outlined on this page.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>About the Gear</h3>
+          <p>This is a private sale of my gear - please do not confuse this with buying from a dealer or retailer.</p>
+          <p>Items that were bought new have only seen light studio use, and those purchased used were typically
+            serviced upon arrival and babied since.</p>
+        </div>
+      </div>
+      <br><br>
+
+      <div class="key">
+        <h3>Shipping Options</h3>
+        <p class="sub"></p>
+        <dl>
+          <dt><span class="pill pickup">PICKUP</span></dt>
+          <dd>Pickup only, or I can take to Pack and Send NSW 2750</dd>
+          <dt><span class="pill pack">CAN PACK</span></dt>
+          <dd>I&rsquo;ll pack it, you organise a courier from NSW 2774</dd>
+          <dt><span class="pill post">CAN POST</span></dt>
+          <dd>I&rsquo;m happy to pack and post at your expense</dd>
+        </dl>
+      </div>
+    </section>
+    <br><br>
+
+    <section id="amps">
+      <h2><span class="n">2</span>Amps</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Price</th>
+              <th>Audio/Video</th>
+              <th>Pics</th>
+              <th>Shipping</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="item" data-label="Item">Fender Bassman - 1967 blackface</td>
+              <td class="price" data-label="Price">$2,500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Superb blackface cleans, but this is also the Fender to get if you
+                want some Marshally crunch - a real gem. 240V replacement power tranny installed, comes with original
+                110V unit.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Fender Tone-Master Custom Shop - 1990s</td>
+              <td class="price" data-label="Price">$1,700</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">1990s hand-wired Custom Shop, not the current cheap Tone-Master
+                stuff. Used by Page, Grohl, Sambora etc.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Vox AC30 Top Boost - JMI 1965</td>
+              <td class="price" data-label="Price">$4,500</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=EASK5Hp834A"
+                  target="_blank" rel="noopener">Watch 1</a> <a class="btn"
+                  href="https://www.youtube.com/watch?v=3mxLIFZ6smQ" target="_blank" rel="noopener">Watch 2</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Favourite amp I&#x27;ve ever owned, and used on many recordings
+                including Powderfinger&#x27;s Vulture Street album. Top Boost added professionally decades ago, new
+                grille cloth. Original transformers and speakers. Massive resto by Brad @ BGG.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Marshall JMP 1986 50W small box - 1971</td>
+              <td class="price" data-label="Price">$4,500</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=galYPPRlOoU"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">1971. Stock, perfect rock n&#x27; roll machine - check the video.
+              </td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Marshall JMP 1959 Super Lead - 1972</td>
+              <td class="price" data-label="Price">$4,500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">1972 Super Lead, stock circuit except 0.68uf cap added (period
+                correct Mustard) on V2a to make it plexi spec. Absolute tone monster. Running 2 x EL34&#x27;s for 50W.
+                Serviced by Pete Reynolds.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Marshall JMP Super Lead with Slash AFD mod - 1978</td>
+              <td class="price" data-label="Price">$2,500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">#36 mod done by Stan Holroyd. Authentic appetite tones, no prisoners.
+                Running 2 x EL34&#x27;s for 50W.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Marshall JMP 2203 - 1979</td>
+              <td class="price" data-label="Price">$3,500</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=46F-a-FfzMw"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Highly desirable 100W master volume model. Running 2 x EL34&#x27;s
+                for 50W. Rock and roll defined.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Marshall JMP 1959 Super Lead - 1980</td>
+              <td class="price" data-label="Price">$2,500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Stock super lead circuit. Running 2 x EL34&#x27;s for 50W.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Marshall JCM800 2203 - 1982</td>
+              <td class="price" data-label="Price">$3,000</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">100W horizontal input model. Running 2 x EL34&#x27;s for 50W.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Marshall AFD100</td>
+              <td class="price" data-label="Price">$3,200</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=GqqUDK0p6mA"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Been gigged. Some worn edges, scrapes and marks. No cover,
+                documentation or footswitch included - killer tones.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Marshall JCM900 SL-X</td>
+              <td class="price" data-label="Price">$1,200</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Hi/Lo switch on rear removed as the Lo mode can cause problems.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Wizard MCii 100</td>
+              <td class="price" data-label="Price">$5,200</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=zAZsmlC2QG8"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">2022. Monster tone, just ridiculous.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Hiwatt DR103 Custom 100</td>
+              <td class="price" data-label="Price">$3,500</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=nPl-SKe3n6g"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">2023. Classic Hiwatt tone, superb build quality, as new.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Headfirst MC25</td>
+              <td class="price" data-label="Price">$1,600</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=N1N7bAJgJ2I"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">2021. Brilliant Wizard Modern Classic II clone by Headfirst Amps
+                (Jason Tong). 25W, dual 6V6 and it&#x27;s a ball-tearer.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Friedman BE-100</td>
+              <td class="price" data-label="Price">$3,600</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=E5gzSgIPyvU"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">2016. Good era for these amps. Under instruction from Dave this was
+                upgraded to the latest specs - change negative feedback for a more Marshally response, add 3-way
+                structure switch for BE channel and convert clean channel to SS-100 / Fender specs. A modern classic,
+                superb Marshall tones with many switching options and now a great clean. 50/100W switch also added by
+                Dave.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Friedman JJ-100</td>
+              <td class="price" data-label="Price">$4,500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">2023. As new, superb amp for AIC tones and much more. In original box
+                with footswitch.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Friedman Buxom Betty</td>
+              <td class="price" data-label="Price">$1,800</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=UlyVQ3Zqxm0"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Late 2010&#x27;s. Beautiful Fender tones, loves pedals and nice
+                onboard reverb.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Friedman Dirty Shirley</td>
+              <td class="price" data-label="Price">$2,800</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=xTzU3y7uPxo"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">2021. As new, great all round tones in the Marshall camp. In original
+                box with footswitch.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Bogner Ecstasy 101B</td>
+              <td class="price" data-label="Price">$3,500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">1997. Majestic tones. Comes with custom footswitch.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Bogner Uberschall Ultra</td>
+              <td class="price" data-label="Price">$5,500</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://youtu.be/6Xe_h_7748g?si=mhZIRrdbv37783IF"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">As new, 2023. Monster. In original box with footswitch.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Bogner Helios 50W</td>
+              <td class="price" data-label="Price">$4,200</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://youtu.be/z5krLMosAOk?si=TkMhsle-rMVQE3XP"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">Near mint. Great Plexi to hot-rodded Marshall tones.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Soldano SLO100</td>
+              <td class="price" data-label="Price">$4,500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">As new, 2022. In original box with footswitch.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Divided by 13 LDW 17/39</td>
+              <td class="price" data-label="Price">$2,500</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://youtu.be/4bmtbABNqLQ?si=A3FWIuF7FTuMAeN6"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">2006, near mint. Great boutique Marshall tones.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Peavey 5150ii</td>
+              <td class="price" data-label="Price">$1,400</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">1990&#x27;s. You know the tone.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Mesa Lonestar Classic head</td>
+              <td class="price" data-label="Price">$1,700</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">The Timmons amp. Big 6L6 sound from clean to US drive.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Mesa Mark IIC+</td>
+              <td class="price" data-label="Price">$6,500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">1984 SRGX original C+, replacement headshell, serviced by BGG.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Mesa Mk IV</td>
+              <td class="price" data-label="Price">$3,000</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Version B, great amp for almost any genre. Footswich jack mod.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Mesa Caliber 50 Plus</td>
+              <td class="price" data-label="Price">$1,200</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">The choice of riff lord Pepper Keenan (Corrosion of Conformity and
+                Down). Versatile, Mark style amp on a budget.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Mesa Triple Rectifier Rev G</td>
+              <td class="price" data-label="Price">$3,200</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Mid/late 90&#x27;s. The classic Recto before they dropped the ball on
+                the 3-channel models.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Mesa C++ rig: Modded Studio Preamp with Fifty/Fifty Power amp</td>
+              <td class="price" data-label="Price">$4,000</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">The closest you&#x27;ll get to a C++ under 10k. Studio Preamp with
+                genuine C++ mod by Mike B at Mesa - documentation included. He recommended pairing it with a 50/50,
+                done. Monster Hetfield tones.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Synergy SYN-1 preamp chassis + Uber + Camerock module</td>
+              <td class="price" data-label="Price">$1,000</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">Great tones, and portable. The Camerock from Salvation is hard to
+                source these days, and does the Cameron CCV thing perfectly. Master volume on this module is a bit
+                dodgy, needs a clean or replacement. The Uber crushes.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Wizard MTL100</td>
+              <td class="price" data-label="Price">$5,000</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=W2spvokbK6M"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Late 2010&#x27;s. Unbelievable tone. The logo cracked and has been
+                reglued.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Bogner Uberschall Rev Blue</td>
+              <td class="price" data-label="Price">$3,500</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=eoYfea_AT88"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">2000&#x27;s I think, very clean. EL34&#x27;s, massive tone.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Diezel Herbert MkIII</td>
+              <td class="price" data-label="Price">$4,500</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=YLW2WGEODLc"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">2022, near mint. KT77&#x27;s, massive tones, super versatile.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Diezel VH4</td>
+              <td class="price" data-label="Price">$4,200</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=EaV8AjiupDI"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Mid-2000&#x27;s I think, very good condition. Legendary amp.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Rivera Knucklehead II</td>
+              <td class="price" data-label="Price">$1,200</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Underrated amp, lots of great tones from Fender clean to modern
+                drive.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Mesa MkIII (early, no stripe)</td>
+              <td class="price" data-label="Price">$2,600</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=nVzNwGlUOnQ"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Early version, still has the C+ faceplate. Replacement headshell.
+              </td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Mesa MkIII (blue stripe)</td>
+              <td class="price" data-label="Price">$2,400</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">More aggressive MkIII tones, long head.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <br><br>
+
+    <section id="cabs">
+      <h2><span class="n">3</span>Cabs</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Price</th>
+              <th>Audio/Video</th>
+              <th>Pics</th>
+              <th>Shipping</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="item" data-label="Item">Marshall JCM800 speaker cabinet #1</td>
+              <td class="price" data-label="Price">$800</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/qMSY5sb" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Mid 80s, excellent condition. Original white label G12-75 speakers,
+                back when they were voiced well. Great for all manners of rock n&#x27; roll.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Marshall JCM800 speaker cabinet #2</td>
+              <td class="price" data-label="Price">$800</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/jd7ZrVk" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Mid 80s. Great rock and metal cab - 2 x V30 (2002) and 2 x T75
+                (1986). This is a great era for V30&#x27;s - less upper mid aggro and a favourite of many producers. The
+                80&#x27;s T75&#x27;s are also the best of that model, things went south in the 90&#x27;s and they got
+                scooped and brittle.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Marshall 1968 speaker cabinet 1960A - basketweave</td>
+              <td class="price" data-label="Price">$3,500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/SpbvRnd" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Early 1968 angled cab with narrow metal handles. Refurbished
+                beautifully by EB Amps - recovered, new grille, logo and casters. Top: 2 x G12M (55Hz),T1511, 75Hz
+                Pre-Rola label, 6/69, Pulsonic 102 014 cones. Bottom: 2 x Heritage G12M. Sounds as good as she looks,
+                incredible classic rock tone.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Marshall 1972 speaker cabinet 1935 - checkerboard (lighter cloth)</td>
+              <td class="price" data-label="Price">$2,500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/6CmSxgN" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">1972 chequerboard cab, metal handles. Very punchy and plenty of cut
+                without being piercing. Pulsonic greenbacks - 4 x G12H (75Hz) T1217 all early 70&#x27;s. Original
+                Pulsonic 102 003 cones and in good condition.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Marshall 1972 speaker cabinet 1960 - checkerboard (darker cloth)</td>
+              <td class="price" data-label="Price">$2,500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/zTD17Dw" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">1972 chequerboard cab, metal handles. 2 x G12M blackbacks (1977, 75Hz
+                original KM 1777 cones), 2 x G12 65 Heritage in X-pattern. This was my go-to cab for &#x27;Back In
+                Black&#x27; tones. I wouldn&#x27;t call it a dark tone, but it does have smoother highs than an all M or
+                H cab. It nicely tames the aggressive upper mids and treble of 70&#x27;s JMP Master Volume amps, and
+                JCM800&#x27;s of all flavours. Castors refitted since pics taken.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Marshall 1973 tall 2069 speaker cabinet - checkerboard</td>
+              <td class="price" data-label="Price">$700</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://youtu.be/gmsfx_tTuYs" target="_blank"
+                  rel="noopener">Watch</a></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/hJTSNdZ" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Model 2069, circa 1973. Room-filling sound. Original grille cloth and
+                tolex so looks cool AF. 74W x 32D x 105H, about 38kg. Loaded with 2 x G12-50 &amp; 2 x G12S-50, wired
+                for 16Ω.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Marshall 1960AHW speaker cabinet - basketweave</td>
+              <td class="price" data-label="Price">$1,000</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/drygrdL" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">2010&#x27;s. Looks cool and has a killer speaker X-mix for rock
+                n&#x27; roll: 2 x 1977 G12M 75Hz Blackbacks (original KM 1777 cones), 2 x 1992 Vintage 30.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Marshall 1966A speaker cabinet</td>
+              <td class="price" data-label="Price">$600</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/9zwT5qP" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">2x12, fun size. G12M heritage and G12-35XC (both 16Ω for 8Ω total)
+              </td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Mesa Rectifier 4x12 speaker cabinet</td>
+              <td class="price" data-label="Price">$900</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/LjRGJzy" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">2000&#x27;s era cab loaded with 2 x Vintage 30 (2011) and 2 x Redback
+                (all 16Ω for 16Ω total).</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Achilles 212 speaker cabinet</td>
+              <td class="price" data-label="Price">$500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Slick 2x12 open design with a great speaker blend - Celestion Blue /
+                Scumback H75-PVC (16Ω total)</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Brown 212 speaker cabinet</td>
+              <td class="price" data-label="Price">$300</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/CdPf5JH" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Ugly but great sounding vertical 2x12 cab loaded with 2001 Vintage
+                30&#x27;s, 8Ω total. You could use it horizontally but would need some feet added. Free cab with
+                excellent speakers basically.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="callout">Sorry, I&#x27;m not interested in selling unloaded cabs or swapping out speakers for
+        alternative ones.</p>
+    </section>
+    <br><br>
+
+    <section id="guitars">
+      <h2><span class="n">4</span>Guitars</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Price</th>
+              <th>Audio/Video</th>
+              <th>Pics</th>
+              <th>Shipping</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="item" data-label="Item">Gibson ES-345 1959</td>
+              <td class="price" data-label="Price">$40,000</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=ClNag7pLLT0"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/GDv9vhL" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">Stunning late 1959 model with original, unopened PAF&#x27;s. Harness
+                replaced and wired for mono, varitone disconnected (original harness included). It&#x27;s now basically
+                a 335. Pickguard replaced - original included but has a name engraved on it. Tuners replaced with good
+                reproductions, no extra holes drilled or footprint changes or marks. Expertly refretted in 2024 by
+                Charles Cilia and plays like a dream. Original case. Lightweight, sounds incredible, you need this in
+                your life.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Gibson Les Paul Junior 1959</td>
+              <td class="price" data-label="Price">$15,000</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=ClNag7pLLT0"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/rwt79js" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">1959 model, all original except for repro stopbar and tuners
+                installed (originals included). Faded to a warm browny red. Med chunky 59 neck and an absolute tone
+                monster.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Gibson Les Paul &#x27;54 Custom True Historic</td>
+              <td class="price" data-label="Price">$7,000</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/993QXR3" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">2015, Gibson Les Paul &#x27;54 Custom True Historic, ~9.1 pounds.
+                Seymour Duncan Custom Shop pickups, expertly aged by Frank Grubisa, refretted with medium-jumbo wire by
+                Piers Crocker. Comfortable medium &#x27;59 style neck unlike many of these which had baseball bats.
+                Original CS case, certificate and candy included.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Gibson Les Paul Historic &#x27;58 goldtop 2011 refin heavy relic</td>
+              <td class="price" data-label="Price">$4,500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/JnrcY7r" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">Started life as fugly but great sounding R8 sunburst. Refinished and
+                heavy aged by Peter O’Donohue at SOL Guitars. Duncan Distortion in bridge, Gibson 496R neck. Comfy neck,
+                med weight, setup for drop C#.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Gibson Les Paul Studio</td>
+              <td class="price" data-label="Price">$1,500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/cspQvmf" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">2009, ebony board with EMG&#x27;s and black hardware, 11-49 gauge for
+                rock and metal. Mark on rear from stand. No it won&#x27;t buff out.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Gibson Les Paul Classic 1994 AFD makeover</td>
+              <td class="price" data-label="Price">$4,500</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=GqqUDK0p6mA"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/XNRwMvq" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pack">CAN PACK</span></td>
+              <td class="notes" data-label="Notes">1994 Les Paul Classic sent to Historic Makeovers for a refinishing
+                and aging for an authentic AFD look (certificate included). Duncan Slash pickups and quality hardware.
+                Med weight, med-slim neck, frets good, nice axe all round.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Gibson SG Standard</td>
+              <td class="price" data-label="Price">$1,600</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">1998. Lightweight, no issues, with original hardcase.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Bravewood 61 Strat luthier build</td>
+              <td class="price" data-label="Price">$2,500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/bt3sdT3" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Brilliant UK luthier, since retired I believe. Neck and body made
+                from scratch, not a built kit. 1962 style slab board S type, rosewood fingerboard, clay dots, aged green
+                guard, lake placid blue. 10&quot; radius fingerboard and medium jumbo frets, this gives it a more modern
+                feel whilst retaining plenty of vintage vibe. JJ&#x27;s Fat Toney pickup set. Wonderful Strat.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">MJT Telecaster Custom</td>
+              <td class="price" data-label="Price">$1,200</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">MusiKraft neck, rosewood board, medium C profile, 9.5” radius. MJT
+                nitro sunburst body, Fender vintage reproduction tuners, Fender American vintage bridge, Fender 64
+                vintage pickups reissue and mint green guard.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">MJT Telecaster</td>
+              <td class="price" data-label="Price">$1,500</td>
+              <td data-label="Audio/Video"><a class="btn" href="https://www.youtube.com/watch?v=2ODKBu0Zpp4&amp;t=554s"
+                  target="_blank" rel="noopener">Watch</a></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/z35qz5z" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">A beauty. Early 1950&#x27;s style Tele blackguard build. Musikraft
+                quarter sawn maple, 10” radius, 1 11/16” width, 6150 frets (med jumbo) - med chunky, not huge.
+                Lightweight, resonant MJT aged vintage 100% nitro lacquer body (1.73kg), Ash, butterscotch blonde.
+                Glendale saddles. Quality hardware. Not 100% sure on this pickups, think a Fender Nocaster Flatpole
+                Alnico III bridge and a Duncan STR52-1 neck. Best Tele I&#x27;ve ever owned.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">PRS Custom 22</td>
+              <td class="price" data-label="Price">$2,000</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/Z4n59Yn" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">2008 model. Stock except ridiculous rotary selector replaced with
+                3-way switch. Can be rewired to stock easily if you&#x27;re a masochist. Original case and paperwork,
+                nice med-light weight.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Cilia Halo</td>
+              <td class="price" data-label="Price">$2,000</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/ZqrZ0CH" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">2014. Very clean other than gold hardware a little tarnished.
+                26.5&quot; scale length, EMG 81/85 set, mahogany neck and body in an abyssal black finish. Ebony board.
+                Tone monster.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Fender Mexican Strat EVH makeover</td>
+              <td class="price" data-label="Price">$700</td>
+              <td data-label="Audio/Video"><a class="btn"
+                  href="https://youtu.be/E5gzSgIPyvU?si=NRPnfiFpTd6SmhzB&amp;t=580" target="_blank"
+                  rel="noopener">Watch</a></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Pretty ordinary home paint job over a nice playing and sounding Mex
+                strat. Sounds killer though, and plays nicely. Martin A Smith Eruption pickup. Fun AF.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Maton M325C</td>
+              <td class="price" data-label="Price">$500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">1990&#x27;s, scratches on front, structurally strong and big loud
+                tone. Needs a setup and new strings.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <br><br>
+
+    <section id="other">
+      <h2><span class="n">5</span>Other Gear</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Price</th>
+              <th>Audio/Video</th>
+              <th>Pics</th>
+              <th>Shipping</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="item" data-label="Item">Wurlitzer EP200A Electric Piano</td>
+              <td class="price" data-label="Price">$5,000</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><a class="btn" href="https://postimg.cc/gallery/Pq6b9Lh" target="_blank"
+                  rel="noopener">Pics</a></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Early 80s. With pedal, very clean and in tune - full restoration by
+                Stan Holroyd 2022.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Roland FA-08 Synthesizer</td>
+              <td class="price" data-label="Price">$1,300</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Very good condition, never gigged. Light studio use only. With stand
+                and sustain pedal. In OG box.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Heritage HA73EQx2 Elite</td>
+              <td class="price" data-label="Price">$1,700</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill post">CAN POST</span></td>
+              <td class="notes" data-label="Notes">Solid Neve style preamps, EQ is fantastic too.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">dbx 131 Graphic EQ pair</td>
+              <td class="price" data-label="Price">$250</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Budget but solid single rack units, 31-band. Good nick. Price is for
+                the pair.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Golden Age Comp 3A</td>
+              <td class="price" data-label="Price">$400</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill post">CAN POST</span></td>
+              <td class="notes" data-label="Notes">Handy compressor, sounds expensive.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Barefoot Footprint01 Monitors</td>
+              <td class="price" data-label="Price">$3,500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Gen 1, had an easy life since new in my studio.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Yamaha NS10 pair</td>
+              <td class="price" data-label="Price">$500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">You know the ones.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">ADAM Sub12 Subwoofer</td>
+              <td class="price" data-label="Price">$1,900</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Big, tight sound. Had an easy life since new in my studio.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Yamaha DBR10 Powered Speaker</td>
+              <td class="price" data-label="Price">$300</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
+              <td class="notes" data-label="Notes">Punchy 10&quot; powered speaker, good for modellers or PA use.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Kemper Profiler - toaster</td>
+              <td class="price" data-label="Price">$800</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill post">CAN POST</span></td>
+              <td class="notes" data-label="Notes">With snazzy soft case. Unpowered. Clean, never gigged. Gazillions of
+                3rd party profile packs included.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Orange Pedal Baby 100</td>
+              <td class="price" data-label="Price">$300</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill post">CAN POST</span></td>
+              <td class="notes" data-label="Notes">Loud, small, good.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Coleman MBP2 Dual-VU meters</td>
+              <td class="price" data-label="Price">$400</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill post">CAN POST</span></td>
+              <td class="notes" data-label="Notes">Pro meters, XLR in</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Sony HXR-NX200 4k video camera</td>
+              <td class="price" data-label="Price">$1,500</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill post">CAN POST</span></td>
+              <td class="notes" data-label="Notes">Great mid-level camera, inside use only since new, with remote.</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Sony FDR-AX53 4k handycam</td>
+              <td class="price" data-label="Price">$450</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill post">CAN POST</span></td>
+              <td class="notes" data-label="Notes">Solid camera, no issues</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Panasonic HC-VX1 4k handycam</td>
+              <td class="price" data-label="Price">$400</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill post">CAN POST</span></td>
+              <td class="notes" data-label="Notes">Solid camera, no issues</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Synergy Royal Mustard caps 0.0022uF x 48</td>
+              <td class="price" data-label="Price">$150</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill post">CAN POST</span></td>
+              <td class="notes" data-label="Notes">New</td>
+            </tr>
+            <tr>
+              <td class="item" data-label="Item">Synergy Royal Mustard caps 0.002uF x 48</td>
+              <td class="price" data-label="Price">$200</td>
+              <td data-label="Audio/Video"><span class="none">&ndash;</span></td>
+              <td data-label="Pics"><span class="none">&ndash;</span></td>
+              <td data-label="Shipping"><span class="pill post">CAN POST</span></td>
+              <td class="notes" data-label="Notes">New</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- ============================================================
-         WELCOME
-         ============================================================ -->
-    <section class="ahm-section">
-      <div class="ahm-wrap ahm-split ahm-reveal">
-        <div class="ahm-split__text ahm-lead">
-          <h2 class="ahm-h2">Welcome</h2>
-          <p>I'm a Sydney based mixing engineer and staunch Australian music supporter. My sole focus is on
-            helping my clients get the absolute best out of their music via internationally-competitive mixes.</p>
-          <p>I love working with both established and emerging bands &ndash; so touch base if you have a recording
-            project on the go and would like to chat about mixing.</p>
-          <a href="#mixing" class="ahm-btn">Mixing</a>
-        </div>
-        <div class="ahm-split__media">
-          <img src="images/anton-collage.png" alt="Anton Hagop at the mixing console in the studio">
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         ABOUT / CREDITS
-         ============================================================ -->
-    <section class="ahm-section">
-      <div class="ahm-wrap ahm-split ahm-split--reverse ahm-reveal">
-        <div class="ahm-split__text ahm-lead">
-          <h2 class="ahm-h2">About</h2>
-          <p>Since the 90's I've produced, engineered and mixed singles, EP's and albums for hundreds of indie
-            bands, plus some of Australia's biggest artists.</p>
-          <p>Notable works include silverchair's <em>Diorama</em> album (for which I was awarded the 2002 ARIA
-            Engineer of the Year), plus collaborations with Powderfinger, Missy Higgins, The Superjesus, Birds of
-            Tokyo and Daniel Johns.</p>
-          <p>In recent years I've focused primarily on mixing via an online service designed to produce
-            exceptional results at indie-friendly rates.</p>
-          <a href="listen.html" class="ahm-btn">Listen</a>
-        </div>
-        <div class="ahm-split__media">
-          <img src="images/album-grid.jpg" alt="A selection of albums mixed by Anton Hagop">
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         TESTIMONIALS CAROUSEL
-         ============================================================ -->
-    <section class="ahm-section ahm-quotes">
-      <div class="ahm-wrap ahm-reveal">
-        <h2 class="ahm-h2">Testimonials</h2>
-
-        <div class="ahm-quotes__stage" id="ahmQuoteStage">
-          <button class="ahm-quotes__side ahm-quotes__side--prev" id="ahmQuoteSidePrev" type="button"
-            aria-label="Previous testimonial">&#8249;</button>
-          <button class="ahm-quotes__side ahm-quotes__side--next" id="ahmQuoteSideNext" type="button"
-            aria-label="Next testimonial">&#8250;</button>
-          <figure class="ahm-quote ahm-quote--active">
-            <img class="ahm-quote__avatar" src="images/testimonial-ben-gillies.jpg" alt="Ben Gillies">
-            <blockquote class="ahm-quote__text">"I call Anton when I want a studio session to run like clockwork,
-              and need my drums to sound absolutely awesome. Just a great engineer that always delivers the goods
-              with professionalism and style."</blockquote>
-            <figcaption>
-              <span class="ahm-quote__name">Ben Gillies</span>
-              <span class="ahm-quote__band">silverchair</span>
-            </figcaption>
-          </figure>
-
-          <figure class="ahm-quote">
-            <img class="ahm-quote__avatar" src="images/testimonial-wil-wagner.jpg" alt="Wil Wagner">
-            <blockquote class="ahm-quote__text">"Anton made all of our ideas sound better and added so much life
-              and energy to every song. He's super easy to talk to and work with and we'll definitely make
-              something together again - if he will have us!"</blockquote>
-            <figcaption>
-              <span class="ahm-quote__name">Wil Wagner</span>
-              <span class="ahm-quote__band">The Smith Street Band</span>
-            </figcaption>
-          </figure>
-
-          <figure class="ahm-quote">
-            <img class="ahm-quote__avatar" src="images/testimonial-van-dyke-parks.jpg" alt="Van Dyke Parks">
-            <blockquote class="ahm-quote__text">"You sir, are a scholar and gentleman - and it's all sounding
-              really bloody great mate!"</blockquote>
-            <figcaption>
-              <span class="ahm-quote__name">Van Dyke Parks</span>
-              <span class="ahm-quote__band">Beach Boys, Bob Dylan, U2, The Byrds, Ringo Starr</span>
-            </figcaption>
-          </figure>
-
-          <figure class="ahm-quote">
-            <img class="ahm-quote__avatar" src="images/testimonial-michael-millimaci.jpg" alt="Michael Millimaci">
-            <blockquote class="ahm-quote__text">"Anton is an absolute legend. Production conversations flow freely
-              and he has an innate ability to tap into our sound, so we can spend more of our time on the
-              songwriting. No challenge is too great - you won't be disappointed!"</blockquote>
-            <figcaption>
-              <span class="ahm-quote__name">Michael Millimaci</span>
-              <span class="ahm-quote__band">Scarlet Drive</span>
-            </figcaption>
-          </figure>
-
-          <figure class="ahm-quote">
-            <img class="ahm-quote__avatar" src="images/testimonial-andrew-kemp.jpg" alt="Andrew Kemp">
-            <blockquote class="ahm-quote__text">"I did a lot research before approaching Anton to mix my song, and
-              it really paid off. He's an incredible engineer but what you are also getting is his musical
-              knowledge. The final mix was fantastic - highly recommended."</blockquote>
-            <figcaption>
-              <span class="ahm-quote__name">Andrew Kemp</span>
-              <span class="ahm-quote__band">The Monico</span>
-            </figcaption>
-          </figure>
-
-          <figure class="ahm-quote">
-            <img class="ahm-quote__avatar" src="images/testimonial-ben-smith.jpg" alt="Ben Smith">
-            <blockquote class="ahm-quote__text">"Anton is a wizard! We recorded our EP in a lounge room and it came
-              back sounding like a big budget album from back in the hay day! Anton is a pro and a pleasure to work
-              with, and we're stoked with the results."</blockquote>
-            <figcaption>
-              <span class="ahm-quote__name">Ben Smith</span>
-              <span class="ahm-quote__band">Big Alcatraz</span>
-            </figcaption>
-          </figure>
-
-          <figure class="ahm-quote">
-            <img class="ahm-quote__avatar" src="images/testimonial-nic-griffiths.jpg" alt="Nic Griffiths">
-            <blockquote class="ahm-quote__text">"We will never use anyone else to mix our music. Working with Anton
-              has been the highlight of my music career! From the moment I met him I was truly blown away with his
-              talent and kindness."</blockquote>
-            <figcaption>
-              <span class="ahm-quote__name">Nic Griffiths</span>
-              <span class="ahm-quote__band">My Kind Of Chaos</span>
-            </figcaption>
-          </figure>
-
-          <figure class="ahm-quote">
-            <img class="ahm-quote__avatar" src="images/testimonial-zarz.jpg" alt="Zarz">
-            <blockquote class="ahm-quote__text">"Anton is such a seasoned pro. He seems to instantly understand
-              where you're at artistically and the mix was everything we had hoped for. He completely blew us away
-              with the results."</blockquote>
-            <figcaption>
-              <span class="ahm-quote__name">Zarz</span>
-              <span class="ahm-quote__band">Whiteford</span>
-            </figcaption>
-          </figure>
-
-          <figure class="ahm-quote">
-            <img class="ahm-quote__avatar" src="images/testimonial-ace.jpg" alt="Ace">
-            <blockquote class="ahm-quote__text">"Hands down the best mixes we have ever had. Anton was fantastic to
-              deal with, gave us great guidance and we couldn't be happier. Highly recommended, he really brought
-              the best out in our recordings."</blockquote>
-            <figcaption>
-              <span class="ahm-quote__name">Ace</span>
-              <span class="ahm-quote__band">The Tenants</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="ahm-quotes__controls">
-          <button class="ahm-quotes__arrow" id="ahmQuotePrev" aria-label="Previous testimonial">&#8249;</button>
-          <div class="ahm-quotes__dots" id="ahmQuoteDots"></div>
-          <button class="ahm-quotes__arrow" id="ahmQuoteNext" aria-label="Next testimonial">&#8250;</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         CRUCIAL  (pull quote + intro over a scroll-pinned studio photo)
-         ============================================================ -->
-    <section class="ahm-crucial" id="mixing">
-      <div class="ahm-crucial__media"></div>
-      <div class="ahm-crucial__text">
-        <div class="ahm-wrap">
-          <div class="ahm-crucial__grid">
-            <p class="ahm-crucial__quote">&ldquo;<span class="ahm-accent">Mixing</span> is a crucial, <span
-                class="ahm-accent">make-or-break</span> stage in the <span class="ahm-accent">production</span>
-              process.&rdquo;</p>
-            <div class="ahm-crucial__body">
-              <p>Over the years I&rsquo;ve found that having artists sit around for hours as I work on a song is
-                counter-productive. Getting feedback from their fresh ears when the mix is finished
-                is a far better approach.</p>
-              <p>Online mixing is pretty simple &ndash; you send me your multitrack files which I mix at my studio,
-                at my own pace and without distractions. When complete, I will send you the mix for your approval
-                and/or tweaks.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- opaque cover: rises from the bottom and covers the frozen image -->
-      <div class="ahm-crucial__cover">
-
-        <!-- ADVANTAGES (sticky heading left, scrolling boxes right) -->
-        <section class="ahm-adv" id="ahmAdv">
-          <div class="ahm-adv__layout">
-            <aside class="ahm-adv__left">
-              <h2 class="ahm-adv__title">The <span>Advantages</span><br>of Online Mixing</h2>
-            </aside>
-
-            <div class="ahm-adv__right">
-              <article class="ahm-adv__pane">
-                <div class="ahm-adv__pane-inner">
-                  <h3>Evaluation</h3>
-                  <p>Take your time, and listen in your own environment &ndash; at home, in the car etc. This
-                    approach allows for thoughtful feedback, unlike hasty decisions made in the studio.</p>
-                </div>
-              </article>
-
-              <article class="ahm-adv__pane">
-                <div class="ahm-adv__pane-inner">
-                  <h3>Recallability</h3>
-                  <p>I can revisit the mix a few days later to implement any changes you may have. This flexibility
-                    is difficult to achieve in traditional studios, where revisions are slow and costly.</p>
-                </div>
-              </article>
-
-              <article class="ahm-adv__pane">
-                <div class="ahm-adv__pane-inner">
-                  <h3>Affordability</h3>
-                  <p>Commercial studios are expensive, and there is always a certain amount of clock-watching.
-                    Working from my own studio means I can offer an affordable service without compromising on
-                    quality.</p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- PROCESS (was How It Works) - steps over a Studio1 background -->
-        <section class="ahm-process" id="process">
-          <div class="ahm-process__bg"></div>
-          <div class="ahm-process__shade"></div>
-          <div class="ahm-wrap ahm-reveal">
-            <p class="ahm-eyebrow">How it works</p>
-            <h2 class="ahm-h2">The Process</h2>
-            <p class="ahm-lead"><span style="color:var(--ahm-muted)">You&rsquo;ll receive detailed instructions once
-                booked in, but the short version is:</span></p>
-
-            <div class="ahm-steps">
-              <div class="ahm-step">
-                <div class="ahm-step__num">01</div>
-                <div>
-                  <p class="ahm-step__label">Render</p>
-                  <div class="ahm-step__body">Render/bounce all tracks as consolidated WAV files, with the fader set to
-                    0, and no EQ or effects applied.</div>
-                </div>
-              </div>
-              <div class="ahm-step">
-                <div class="ahm-step__num">02</div>
-                <div>
-                  <p class="ahm-step__label">Upload</p>
-                  <div class="ahm-step__body">Once your files are ready, upload them to a file sharing site such as
-                    Dropbox, Google Drive etc.</div>
-                </div>
-              </div>
-              <div class="ahm-step">
-                <div class="ahm-step__num">03</div>
-                <div>
-                  <p class="ahm-step__label">Mix</p>
-                  <div class="ahm-step__body">I&rsquo;ll get to work! The first song is typically the most challenging,
-                    as the overall direction for the project needs to be established. Once this initial mix is ready,
-                    I&rsquo;ll upload it for your feedback and approval.</div>
-                </div>
-              </div>
-              <div class="ahm-step">
-                <div class="ahm-step__num">04</div>
-                <div>
-                  <p class="ahm-step__label">Deliver</p>
-                  <div class="ahm-step__body">When all mixes are complete, I&rsquo;ll upload the final pre-masters for
-                    you and your mastering engineer. MP3 listening copies will also be provided.</div>
-                </div>
-              </div>
-              <div class="ahm-step">
-                <div class="ahm-step__num">05</div>
-                <div>
-                  <p class="ahm-step__label">Prepare</p>
-                  <div class="ahm-step__body">Start planning the outfits for your world tour&hellip;</div>
-                </div>
-              </div>
-            </div>
-
-            <a href="contact.html" class="ahm-btn" style="margin-top:34px;">Get in touch</a>
-          </div>
-        </section>
-
-      </div><!-- /.ahm-crucial__cover -->
-    </section><!-- /.ahm-crucial -->
   </main>
 
-  <!-- ============================================================
-       FOOTER
-       ============================================================ -->
-  <footer class="ahm-footer">
-    <p class="ahm-footer__copy">Copyright &copy; 2026 &ndash; Anton Hagop Mixing &ndash; All Rights Reserved.</p>
+  <footer>
+    <div class="wrap">Thanks for looking.</div>
   </footer>
 
-  <!-- ============================================================
-       SCRIPTS
-       ============================================================ -->
-  <script>
-    /* ---- Hero video: load the mobile clip on small screens, desktop clip otherwise.
-            The studio poster covers the player until it's actually PLAYING, so the
-            YouTube load-time controls in the centre never show. ---- */
-    (function () {
-      var f = document.getElementById('ahmHeroVideo');
-      if (!f) return;
-      var poster = document.querySelector('.ahm-hero__bg');
-      var isMobile = window.matchMedia('(max-width: 820px)').matches;
-      var id = isMobile ? f.getAttribute('data-yt-mobile') : f.getAttribute('data-yt-desktop');
-      var params = 'autoplay=1&mute=1&controls=0&loop=1&playlist=' + id +
-        '&playsinline=1&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3' +
-        '&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
-      f.src = 'https://www.youtube.com/embed/' + id + '?' + params;
-
-      function revealWhenPlaying() {
-        /* eslint-disable no-new */
-        new YT.Player('ahmHeroVideo', {
-          events: {
-            onStateChange: function (e) {
-              if (e.data === YT.PlayerState.PLAYING && poster) {
-                poster.classList.add('is-hidden');
-              }
-            }
-          }
-        });
-      }
-
-      if (window.YT && window.YT.Player) {
-        revealWhenPlaying();
-      } else {
-        var prev = window.onYouTubeIframeAPIReady;
-        window.onYouTubeIframeAPIReady = function () {
-          if (typeof prev === 'function') prev();
-          revealWhenPlaying();
-        };
-        if (!document.getElementById('ahm-yt-api')) {
-          var s = document.createElement('script');
-          s.id = 'ahm-yt-api';
-          s.src = 'https://www.youtube.com/iframe_api';
-          document.head.appendChild(s);
-        }
-      }
-    })();
-
-    /* ---- Header: hide on scroll-down, show on scroll-up, blur once moved ---- */
-    (function () {
-      var header = document.getElementById('ahmHeader');
-      var lastY = window.pageYOffset;
-      var ticking = false;
-      var DELTA = 6, TOP_LOCK = 84;
-
-      function onScroll() {
-        var y = window.pageYOffset;
-        header.classList.toggle('ahm-header--scrolled', y > 10);
-        if (Math.abs(y - lastY) >= DELTA) {
-          if (y > lastY && y > TOP_LOCK) {
-            header.classList.add('ahm-header--hidden');
-          } else {
-            header.classList.remove('ahm-header--hidden');
-          }
-          lastY = y;
-        }
-        ticking = false;
-      }
-      window.addEventListener('scroll', function () {
-        if (!ticking) { window.requestAnimationFrame(onScroll); ticking = true; }
-      }, { passive: true });
-    })();
-
-    /* ---- Reveal on scroll ---- */
-    (function () {
-      var els = document.querySelectorAll('.ahm-reveal');
-      if (!('IntersectionObserver' in window)) {
-        els.forEach(function (el) { el.classList.add('ahm-reveal--in'); });
-        return;
-      }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            e.target.classList.add('ahm-reveal--in');
-            io.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.2 });
-      els.forEach(function (el) { io.observe(el); });
-    })();
-
-    /* ---- Testimonials carousel ---- */
-    (function () {
-      var stage = document.getElementById('ahmQuoteStage');
-      if (!stage) return;
-      var quotes = Array.prototype.slice.call(stage.querySelectorAll('.ahm-quote'));
-      var dotsWrap = document.getElementById('ahmQuoteDots');
-      var prev = document.getElementById('ahmQuotePrev');
-      var next = document.getElementById('ahmQuoteNext');
-      var sidePrev = document.getElementById('ahmQuoteSidePrev');
-      var sideNext = document.getElementById('ahmQuoteSideNext');
-      var i = 0, timer = null, DELAY = 6000;
-
-      var dots = quotes.map(function (_, idx) {
-        var d = document.createElement('button');
-        d.className = 'ahm-dot' + (idx === 0 ? ' ahm-dot--active' : '');
-        d.setAttribute('aria-label', 'Testimonial ' + (idx + 1));
-        d.addEventListener('click', function () { go(idx); });
-        dotsWrap.appendChild(d);
-        return d;
-      });
-
-      function go(n) {
-        quotes[i].classList.remove('ahm-quote--active');
-        dots[i].classList.remove('ahm-dot--active');
-        i = (n + quotes.length) % quotes.length;
-        quotes[i].classList.add('ahm-quote--active');
-        dots[i].classList.add('ahm-dot--active');
-      }
-      function start() { timer = setInterval(function () { go(i + 1); }, DELAY); }
-      function reset() { clearInterval(timer); start(); }
-
-      next.addEventListener('click', function () { go(i + 1); reset(); });
-      prev.addEventListener('click', function () { go(i - 1); reset(); });
-      if (sideNext) sideNext.addEventListener('click', function () { go(i + 1); reset(); });
-      if (sidePrev) sidePrev.addEventListener('click', function () { go(i - 1); reset(); });
-
-      /* swipe (mobile) */
-      var tStartX = 0, tStartY = 0;
-      stage.addEventListener('touchstart', function (e) {
-        tStartX = e.changedTouches[0].clientX;
-        tStartY = e.changedTouches[0].clientY;
-      }, { passive: true });
-      stage.addEventListener('touchend', function (e) {
-        var dx = e.changedTouches[0].clientX - tStartX;
-        var dy = e.changedTouches[0].clientY - tStartY;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-          go(dx < 0 ? i + 1 : i - 1);
-          reset();
-        }
-      }, { passive: true });
-
-      stage.addEventListener('mouseenter', function () { clearInterval(timer); });
-      stage.addEventListener('mouseleave', start);
-      start();
-    })();
-
-    /* ---- Crucial: darken the frozen image 0 -> 40% as the text scrolls up ---- */
-    (function () {
-      var wrap = document.getElementById('mixing');   // .ahm-crucial
-      if (!wrap) return;
-      var DARK_MAX = 0.70;   // KNOB: final overlay darkness once the text is up (0..1)
-      var DARK_VH = 0.70;    // KNOB: scroll distance (in viewports) over which it darkens
-      var ticking = false;
-      function update() {
-        ticking = false;
-        if (window.innerWidth <= 820) return;          // mobile uses the fixed CSS darkness
-        var top = wrap.getBoundingClientRect().top;     // 0 when locked, negative after
-        var past = top < 0 ? -top : 0;
-        var dist = DARK_VH * window.innerHeight;
-        var p = dist > 0 ? Math.min(past / dist, 1) : 1;
-        wrap.style.setProperty('--crucial-dark', (p * DARK_MAX).toFixed(3));
-      }
-      function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', update);
-      update();
-    })();
-
-    /* ---- Advantages: highlight the box nearest the focus line as you scroll ---- */
-    (function () {
-      var root = document.getElementById('ahmAdv');
-      if (!root) return;
-      var items = Array.prototype.slice.call(root.querySelectorAll('.ahm-adv__pane'));
-      if (!items.length) return;
-      var ticking = false;
-      function update() {
-        ticking = false;
-        var focus = window.innerHeight * 0.52;   // KNOB: where a box becomes "active" (0.52 = just below centre)
-        var closest = null, closestDist = Infinity;
-        items.forEach(function (item) {
-          var rect = item.getBoundingClientRect();
-          var center = rect.top + rect.height / 2;
-          var dist = Math.abs(center - focus);
-          if (dist < closestDist) { closestDist = dist; closest = item; }
-        });
-        items.forEach(function (item) { item.classList.toggle('is-active', item === closest); });
-      }
-      function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      update();
-    })();
-
-    /* ---- Advantages: release the sticky heading so its bottom rides in line
-            with the bottom of the LAST box (instead of sticking to section end) ---- */
-    (function () {
-      var section = document.getElementById('ahmAdv');
-      if (!section) return;
-      var left = section.querySelector('.ahm-adv__left');
-      var panes = section.querySelectorAll('.ahm-adv__pane');
-      if (!left || !panes.length) return;
-      var lastPane = panes[panes.length - 1];
-
-      var ALIGN_NUDGE = 0;   // KNOB (px): positive = heading releases EARLIER (rides above the last box bottom)
-
-      var ticking = false;
-      function update() {
-        ticking = false;
-        if (window.innerWidth <= 820) { left.style.transform = ''; return; }
-        var sr = section.getBoundingClientRect();
-        if (sr.bottom < 0 || sr.top > window.innerHeight) { left.style.transform = ''; return; }
-        left.style.transform = 'none';                       // measure natural pinned position
-        var lhsBottom = left.getBoundingClientRect().bottom;
-        var rhsBottom = lastPane.getBoundingClientRect().bottom;
-        var overhang = lhsBottom - rhsBottom + ALIGN_NUDGE;  // >0 once the heading would hang below the last box
-        left.style.transform = overhang > 0 ? 'translateY(' + (-overhang) + 'px)' : 'none';
-      }
-      function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      update();
-    })();
-  </script>
-
-  <!-- ===== Soft / momentum scrolling (Lenis) - matches Zen Amps ===== -->
-  <style>
-    /* custom page scrollbar (dragging it carries the same momentum as the wheel) */
-    html.ahm-sb-on {
-      scrollbar-width: none;
-    }
-
-    html.ahm-sb-on::-webkit-scrollbar {
-      width: 0;
-      height: 0;
-    }
-
-    .ahm-sb {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 12px;
-      height: 100vh;
-      z-index: 9990;
-      pointer-events: none;
-    }
-
-    .ahm-sb__thumb {
-      position: absolute;
-      top: 0;
-      right: 3px;
-      width: 6px;
-      border-radius: 3px;
-      background: rgba(146, 164, 177, 0.45);
-      cursor: grab;
-      pointer-events: auto;
-      will-change: transform;
-      transition: background .2s ease, width .12s ease;
-    }
-
-    .ahm-sb__thumb:hover {
-      background: rgba(146, 164, 177, 0.7);
-      width: 8px;
-    }
-
-    .ahm-sb__thumb.is-grabbing {
-      background: rgba(146, 164, 177, 0.92);
-      width: 8px;
-      cursor: grabbing;
-    }
-
-    @media (hover: none) {
-      .ahm-sb {
-        display: none;
-      }
-    }
-
-    /* touch keeps native */
-  </style>
-  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script>
-    (function () {
-      if (!window.Lenis) return;   // CDN failed -> fall back to native scroll
-      // Respect users who ask for reduced motion: skip smooth scrolling entirely.
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-      var PAGE_DURATION = 1.2;                                       // glide-to-rest time. Higher = longer coast.
-      var EASE = function (t) { return 1 - Math.pow(1 - t, 4); };    // easeOutQuart soft landing
-
-      var lenis = new Lenis({
-        duration: PAGE_DURATION,
-        easing: EASE,
-        smoothWheel: true,
-        wheelMultiplier: 1.0,
-        touchMultiplier: 1.0,
-        anchors: true,
-        stopInertiaOnNavigate: true
-      });
-      window.ahmLenis = lenis;   // exposed in case other scripts want to hook it
-
-      function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-      }
-      requestAnimationFrame(raf);
-
-      // ---- custom page scrollbar: drag it, on release it coasts to rest with the SAME
-      //      easeOutQuart curve as a mouse-wheel flick. Mouse/trackpad only (touch = native). ----
-      if (!(window.matchMedia && window.matchMedia('(hover: none)').matches)) {
-        var SB_HALT = 0.8;   // KNOB: how long the scroll keeps easing after the cursor stops.
-
-        var bar = document.createElement('div'); bar.className = 'ahm-sb';
-        var thumb = document.createElement('div'); thumb.className = 'ahm-sb__thumb';
-        bar.appendChild(thumb);
-        document.body.appendChild(bar);
-        document.documentElement.classList.add('ahm-sb-on');   // hide the native root scrollbar
-
-        function vh() { return window.innerHeight; }
-        function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
-        function thumbH() {
-          var docH = lenis.limit + vh();
-          return Math.max(40, (vh() / docH) * vh());
-        }
-        function render() {
-          var th = thumbH();
-          var maxTop = vh() - th;
-          var p = lenis.limit ? clamp(lenis.scroll / lenis.limit, 0, 1) : 0;
-          thumb.style.height = th + 'px';
-          thumb.style.transform = 'translate3d(0,' + (p * maxTop) + 'px,0)';
-        }
-        lenis.on('scroll', render);
-        window.addEventListener('resize', render);
-        render();
-
-        var dragging = false, startY = 0, startScroll = 0, startMaxTop = 1;
-        thumb.addEventListener('pointerdown', function (e) {
-          dragging = true;
-          startY = e.clientY;
-          startScroll = lenis.scroll;
-          startMaxTop = Math.max(1, vh() - thumbH());
-          try { thumb.setPointerCapture(e.pointerId); } catch (_) { }
-          thumb.classList.add('is-grabbing');
-          e.preventDefault();
-        });
-        window.addEventListener('pointermove', function (e) {
-          if (!dragging) return;
-          var dy = e.clientY - startY;
-          var target = clamp(startScroll + (dy / startMaxTop) * lenis.limit, 0, lenis.limit);
-          // ease toward the cursor; cursor stop (held or released) finishes the tween = smooth halt
-          lenis.scrollTo(target, { duration: SB_HALT, easing: EASE, force: true });
-        });
-        window.addEventListener('pointerup', function (e) {
-          if (!dragging) return;
-          dragging = false;
-          try { thumb.releasePointerCapture(e.pointerId); } catch (_) { }
-          thumb.classList.remove('is-grabbing');
-        });
-      }
-    })();
-  </script>
 </body>
 
 </html>
