@@ -34,7 +34,6 @@
     }
 
     html {
-      scroll-behavior: smooth;
       scroll-padding-top: 64px
     }
 
@@ -405,11 +404,7 @@
       outline-offset: 2px
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto
-      }
-    }
+
 
     /* table scrolling feel */
     .tablewrap {
@@ -728,6 +723,11 @@
       color: #dbe5ec;
       text-shadow: 0 0 8px rgba(146, 164, 177, .9), 0 0 18px rgba(146, 164, 177, .5)
     }
+
+    /* sold rows: hide video, pics and shipping contents */
+    tr.sold td:nth-child(n+3):nth-child(-n+5)>* {
+      visibility: hidden
+    }
   </style>
 </head>
 
@@ -754,13 +754,13 @@
     <section id="info">
       <h2><span class="n">1</span>Sale Info</h2>
       <div class="lead">
-        <p>I know this seems formal for a private gear sale, but there's a quite a lot of shit. I want to ensure things
-          are clear without you having to ask lots of clarifying questions.</p>
-        <p>Hit me up via <a class="textlink" href="https://m.me/AntonHagopPersonal" target="_blank"
-            rel="noopener">Messenger</a> for further information, or <a class="textlink"
-            href="https://antonhagop.com.au/contact.html" target="_blank" rel="noopener">here</a> if you prefer email.
+        <p>I know this seems formal for a private gear sale, but it&rsquo;s to ensure things
+          are clear without you having to ask lots of questions.</p>
+        <p>Contact me via <a class="textlink" href="https://m.me/AntonHagopPersonal" target="_blank"
+            rel="noopener">Messenger</a> for further information.
         <p><strong style="color:var(--text)">Please note that by purchasing an item, you are acknowledging you
-            have read and agreed to the below terms.</strong></p>
+            agree to the below terms.</strong> If you're not comfortable with them, I'm not the seller you are looking
+          for.</p>
       </div>
 
       <div class="cards">
@@ -770,10 +770,10 @@
           </summary>
           <div class="card-body">
             <ul>
-              <li>Any item not marked as sold is most likely available, unless it was sold in the 24 hours prior.</li>
-              <li>Most of the gear is in off-site storage, but can be viewed at NSW 2774 upon request. I&rsquo;ll need a
-                little notice to get it to this location - a few days tops.</li>
-              <li>BYO guitar for testing amps. I have a 2x12 closed V30 cab handy.</li>
+              <li>The list will be updated regularly, so any item not marked as sold is still available.</li>
+              <li>The gear is stored off-site, and can be viewed at NSW 2774 upon request. I&rsquo;ll need a little
+                time to get it to this location.</li>
+              <li>BYO guitar for testing amps, I&rsquo;ll provide the cab and cables.</li>
             </ul>
           </div>
         </details>
@@ -784,10 +784,12 @@
           </summary>
           <div class="card-body">
             <ul>
-              <li>Pricing is pretty fair I believe, and therefore <u>firm</u>. I&rsquo;m in no rush, so if something
-                isn&rsquo;t selling I&rsquo;ll just reduce the price periodically.</li>
+              <li>Pricing is on the lower side of average, and therefore <u>firm</u>. I&rsquo;m in no rush, so if
+                something
+                isn&rsquo;t selling I&rsquo;ll reduce the price periodically, or just keep it if the right buyer
+                doesn&rsquo;t come along.</li>
               <li>If you say you want something or we plan a meet time, then please keep your word. If there&rsquo;s an
-                unavoidable change of plan, then don&rsquo;t just disappear - get in touch as soon as possible and
+                unavoidable change of plan, then don&rsquo;t just disappear. Get in touch as soon as possible and
                 we&rsquo;re all good.</li>
               <li>I do not accept Paypal, it&rsquo;s <u>EFT or cash only</u>. I&rsquo;ll knock 2.5% off for cash.</li>
               <li>A 20% non-refundable deposit will be required to hold an item (up to 2 weeks).</li>
@@ -801,14 +803,19 @@
           </summary>
           <div class="card-body">
             <ul>
-              <li><u>I strongly prefer you inspect the item in person</u>, but I will work
-                with you if you insist on shipping. However I cannot and will not be held responsible for any issues
-                that
-                occur in transit.</li>
-              <li>Once an item is out of my immediate possession it&rsquo;s solely your responsibility. <u>Do not go
-                  with
-                  a shipping option if you don't agree to these terms</u>. Any insurance claims or chasing up will be
-                between you and the carrier you organised.</li>
+              <li><u>I strongly prefer you make the trip to view the item</u>. A direct sale is good for both
+                parties so even if it&rsquo;s a long drive, I encourage you to consider it.</li>
+              <li>I can <em>assist</em> if you choose to waive an inspection and require shipping, but <em>you</em> are
+                steering that ship. See the KEY below for options.
+              </li>
+              <li>If I pack the gear at your request, I will do it as well as I can with the time and materials
+                available to me, but I do not warrant the strength, suitability or durability of the packaging, and
+                <u>will not be held responsible for any damages that occur in transit for any reason</u>.
+              </li>
+              <li>Once an item is out of my immediate possession, it&rsquo;s solely your responsibility. Any
+                insurance claims or general chasing up will be between you and the carrier.</li>
+              <li><strong>Please do not purchase anything from me if you can't accept these terms.</strong>
+              </li>
             </ul>
           </div>
         </details>
@@ -819,11 +826,11 @@
           </summary>
           <div class="card-body">
             <p>Any issues I'm aware of are in the item description, but with this amount of gear I don&rsquo;t profess
-              to
-              know or notice everything.</p>
-            <p>You may well find a scratchy pot I missed, or a blemish somewhere. Some amps are old and running fine
-              now,
-              but may need a service soon. Tubes can blow anytime, filter caps get old, guitars need setups etc.</p>
+              to know or notice everything.</p>
+            <p>You may well find a scratchy pot I missed, a dodgy switch or a blemish. Some amps are old and running
+              fine
+              now, but may need a service soon. Tubes can blow anytime, filter caps get old, guitars need setups etc.
+            </p>
             <p>Therefore <u>items are sold as is, and no returns will be accepted or refunds issued</u>, partial or
               otherwise.
             </p>
@@ -862,8 +869,8 @@
           <br>
           <p class="key-note">&ldquo;How much is shipping?&rdquo;</p>
           <p>I don&rsquo;t know! The cost for the small items I
-            post will be calculated after they are packed. The cost for larger items is between
-            you and the courier that you organise.</p>
+            post will be calculated after they are packed. The cost for large items is between
+            you and your courier.</p>
         </div>
         <div class="key about">
           <h3>About</h3>
@@ -895,466 +902,477 @@
           </thead>
           <tbody>
             <tr>
-              <td class="item" data-label="Item">Bogner Ecstasy 101B</td>
-              <td class="price" data-label="Price">$3,500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">1997. Majestic tones. Comes with custom footswitch.</td>
+              <td class='item' data-label='Item'>Bogner Ecstasy 101B</td>
+              <td class='price' data-label='Price'>$3,500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>1997. Majestic tones. 4 x EL34. Comes with custom footswitch.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Bogner Helios 50W</td>
-              <td class="price" data-label="Price">$4,200</td>
-              <td data-label="Video"><a class="ico" href="https://youtu.be/z5krLMosAOk?si=TkMhsle-rMVQE3XP"
-                  target="_blank" rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">Near mint. Great Plexi to hot-rodded Marshall tones.</td>
+              <td class='item' data-label='Item'>Bogner Helios 50W</td>
+              <td class='price' data-label='Price'>$4,200</td>
+              <td data-label='Video'><a class='ico' href='https://youtu.be/z5krLMosAOk?si=TkMhsle-rMVQE3XP'
+                  target='_blank' rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>Near mint. Great Plexi to hot-rodded Marshall tones.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Bogner Uberschall Rev Blue</td>
-              <td class="price" data-label="Price">$3,500</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=eoYfea_AT88" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">2000s I think, serviced and very clean. 4 x EL34, crushing.</td>
+              <td class='item' data-label='Item'>Bogner Uberschall Rev Blue</td>
+              <td class='price' data-label='Price'>$3,500</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=eoYfea_AT88' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>2000s I think, serviced and very clean. 4 x EL34, crushing.</td>
             </tr>
-            <tr class="sold">
-              <td class="item" data-label="Item">Bogner Uberschall Twin Jet</td>
-              <td class="price soldtag" data-label="Price">SOLD</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">Versatile Uber, can actually do good mid-gain tones 4 x KT88, massive
+            <tr class='sold'>
+              <td class='item' data-label='Item'>Bogner Uberschall Twin Jet</td>
+              <td class='price soldtag' data-label='Price'>SOLD</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>Versatile Uber, can actually do good mid-gain tones 4 x KT88, massive
                 tone.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Bogner Uberschall Ultra</td>
-              <td class="price" data-label="Price">$5,500</td>
-              <td data-label="Video"><a class="ico" href="https://youtu.be/6Xe_h_7748g?si=mhZIRrdbv37783IF"
-                  target="_blank" rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">As new, 2023. Monster. In original box with footswitch.</td>
+              <td class='item' data-label='Item'>Bogner Uberschall Ultra</td>
+              <td class='price' data-label='Price'>$5,500</td>
+              <td data-label='Video'><a class='ico' href='https://youtu.be/6Xe_h_7748g?si=mhZIRrdbv37783IF'
+                  target='_blank' rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>As new, 2023. Will scare small children. In original box with
+                footswitch.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Diezel Herbert MkIII</td>
-              <td class="price" data-label="Price">$4,500</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=YLW2WGEODLc" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">2022, near mint. KT77&#x27;s, massive tones, super versatile.</td>
+              <td class='item' data-label='Item'>Diezel Herbert MkIII</td>
+              <td class='price' data-label='Price'>$4,500</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=YLW2WGEODLc' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>2022, near mint. KT77's, massive tones, super versatile.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Diezel VH4</td>
-              <td class="price" data-label="Price">$4,200</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=EaV8AjiupDI" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Mid-2000s I think, very good condition. Legendary amp.</td>
+              <td class='item' data-label='Item'>Diezel VH4</td>
+              <td class='price' data-label='Price'>$4,200</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=EaV8AjiupDI' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Mid-2000s I think, very good condition. Legendary amp.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Divided by 13 LDW 17/39</td>
-              <td class="price" data-label="Price">$2,500</td>
-              <td data-label="Video"><a class="ico" href="https://youtu.be/4bmtbABNqLQ?si=A3FWIuF7FTuMAeN6"
-                  target="_blank" rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">2006, near mint. Great boutique Marshall tones.</td>
+              <td class='item' data-label='Item'>Divided by 13 LDW 17/39</td>
+              <td class='price' data-label='Price'>$2,500</td>
+              <td data-label='Video'><a class='ico' href='https://youtu.be/4bmtbABNqLQ?si=A3FWIuF7FTuMAeN6'
+                  target='_blank' rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>2006, near mint. Great boutique Marshall tones.</td>
             </tr>
-            <tr class="sold">
-              <td class="item" data-label="Item">Fender Deluxe Reverb - 1964</td>
-              <td class="price soldtag" data-label="Price">SOLD</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">The benchmark for generations. Serviced and stock other than a 240V
+            <tr class='sold'>
+              <td class='item' data-label='Item'>Fender Deluxe Reverb - 1964</td>
+              <td class='price soldtag' data-label='Price'>SOLD</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>The benchmark for generations. Serviced and stock other than a 240V
                 replacement power tranny installed. Comes with original 110V unit.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Fender Bassman - 1967 blackface</td>
-              <td class="price" data-label="Price">$2,500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Superb blackface cleans, but this is also the Fender to get if you
+              <td class='item' data-label='Item'>Fender Bassman - 1967 blackface</td>
+              <td class='price' data-label='Price'>$2,500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Superb blackface cleans, but this is also the Fender to get if you
                 want some Marshally crunch - a real gem. 240V replacement power tranny installed, comes with original
                 110V unit.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Fender Tone-Master Custom Shop - 1990s</td>
-              <td class="price" data-label="Price">$1,700</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">1990s hand-wired Custom Shop, not the current cheap Tone-Master
+              <td class='item' data-label='Item'>Fender Tone-Master Custom Shop</td>
+              <td class='price' data-label='Price'>$1,700</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>1990s hand-wired Custom Shop, not the current cheap Tone-Master
                 stuff. Used by Page, Grohl, Sambora etc.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Friedman BE-100 - 2016</td>
-              <td class="price" data-label="Price">$3,600</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=E5gzSgIPyvU" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Good era for these amps. Under instruction from Dave this was
-                upgraded to the latest specs - change negative feedback for a more Marshally response, add 3-way
-                structure switch for BE channel and convert clean channel to SS-100 / Fender specs. A modern classic,
-                superb Marshall tones with many switching options and now a great clean. 50/100W switch added by Dave
-                prior.</td>
+              <td class='item' data-label='Item'>Friedman BE-100</td>
+              <td class='price' data-label='Price'>$3,600</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=E5gzSgIPyvU' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>2016 model. Under instruction from Dave this was upgraded to the
+                latest specs - change negative feedback for a more Marshally response, add 3-way structure switch for BE
+                channel and convert clean channel to SS-100 / Fender specs. 50/100W switch added by Dave.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Friedman Buxom Betty</td>
-              <td class="price" data-label="Price">$1,800</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=UlyVQ3Zqxm0" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Late 2010s. Beautiful Fender tones, loves pedals and nice onboard
+              <td class='item' data-label='Item'>Friedman Buxom Betty</td>
+              <td class='price' data-label='Price'>$1,800</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=UlyVQ3Zqxm0' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Late 2010s. Beautiful Fender tones, loves pedals and nice onboard
                 reverb.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Friedman Dirty Shirley</td>
-              <td class="price" data-label="Price">$2,800</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=xTzU3y7uPxo" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">2021. As new, great all round tones in the Marshall camp. In original
+              <td class='item' data-label='Item'>Friedman Dirty Shirley</td>
+              <td class='price' data-label='Price'>$2,800</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=xTzU3y7uPxo' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>2021. As new, great all round tones in the Marshall camp. In original
                 box with footswitch.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Friedman JJ-100</td>
-              <td class="price" data-label="Price">$4,500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">2023. As new, superb amp for modern Cantrell tones and much more. In
+              <td class='item' data-label='Item'>Friedman JJ-100</td>
+              <td class='price' data-label='Price'>$4,500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>2023. As new, superb amp for modern Cantrell tones and much more. In
                 original box with footswitch.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Headfirst MC25</td>
-              <td class="price" data-label="Price">$1,600</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=N1N7bAJgJ2I" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">2021. Tidy and compact Wizard Modern Classic II clone. 25W, dual 6V6,
+              <td class='item' data-label='Item'>Headfirst MC25</td>
+              <td class='price' data-label='Price'>$1,600</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=N1N7bAJgJ2I' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>2021. Tidy and compact Wizard Modern Classic II clone. 25W, dual 6V6,
                 ball-tearer.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Hiwatt DR103 Custom 100</td>
-              <td class="price" data-label="Price">$3,500</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=nPl-SKe3n6g" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">2023. Classic Hiwatt tone, superb build quality, as new.</td>
+              <td class='item' data-label='Item'>Hiwatt DR103 Custom 100</td>
+              <td class='price' data-label='Price'>$3,500</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=nPl-SKe3n6g' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>2023. Classic Hiwatt tone, superb build quality, as new.</td>
             </tr>
-            <tr class="sold">
-              <td class="item" data-label="Item">Marshall JMP 1959 Super Lead - 1970</td>
-              <td class="price soldtag" data-label="Price">SOLD</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Early 1970 and it crushes. Bone stock. EVH, Hendrix, Page - it&#x27;s
-                all there.</td>
+            <tr class='sold'>
+              <td class='item' data-label='Item'>Marshall JMP 1959 Super Lead - 1969</td>
+              <td class='price soldtag' data-label='Price'>SOLD</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Late 69 metal panel, and it crushes. Bone stock. EVH, Hendrix, Page -
+                it's all there. Serviced by Pete Reynolds.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Marshall JMP 1959 Super Lead - 1972</td>
-              <td class="price" data-label="Price">$4,500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">1972 Super Lead, stock circuit except 0.68uf cap added (period
-                correct Mustard) on V2a to make it plexi spec. Absolute tone monster. Running 2 x EL34&#x27;s for 50W.
+              <td class='item' data-label='Item'>Marshall JMP 1959 Super Lead - 1972</td>
+              <td class='price' data-label='Price'>$4,500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>1972 Super Lead, stock circuit except 0.68uf cap added (period
+                correct Mustard) on V2a to make it plexi spec. Absolute tone monster. Running 2 x EL34's for 50W.
                 Serviced by Pete Reynolds.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Marshall JMP 1959 Super Lead - 1980</td>
-              <td class="price" data-label="Price">$2,500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Stock super lead circuit. Running 2 x EL34s for 50W.</td>
+              <td class='item' data-label='Item'>Marshall JMP 1959 Super Lead - 1980</td>
+              <td class='price' data-label='Price'>$2,500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Stock super lead circuit. Running 2 x EL34s for 50W.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Marshall JMP 1986 50W small box - 1971</td>
-              <td class="price" data-label="Price">$4,500</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=galYPPRlOoU" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">1971. Stock, perfect rock n&#x27; roll machine. Serviced by Pete
-                Reynolds.</td>
+              <td class='item' data-label='Item'>Marshall JMP 1986 50W small box - 1971</td>
+              <td class='price' data-label='Price'>$4,500</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=galYPPRlOoU' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>1971. Stock, perfect rock n' roll machine. Serviced by Pete Reynolds.
+              </td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Marshall JMP 2203 - 1979</td>
-              <td class="price" data-label="Price">$3,500</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=46F-a-FfzMw" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Highly desirable 100W master volume model. Running 2 x EL34s for 50W.
+              <td class='item' data-label='Item'>Marshall JMP 2203 - 1979</td>
+              <td class='price' data-label='Price'>$3,500</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=46F-a-FfzMw' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Highly desirable 100W master volume model. Running 2 x EL34s for 50W.
                 Rock and roll defined. Restored by Brad @ BGG.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Marshall JMP Super Lead with Slash AFD mod - 1978</td>
-              <td class="price" data-label="Price">$2,500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">#36 mod done by Stan Holroyd. Authentic appetite tones, no prisoners.
-                Running 2 x EL34s for 50W.</td>
+              <td class='item' data-label='Item'>Marshall JMP Super Lead with Slash AFD mod</td>
+              <td class='price' data-label='Price'>$2,500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>1978 JMP 4-holer with #36 mod done by Stan Holroyd. Authentic
+                appetite tones, no prisoners. Running 2 x EL34s for 50W.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Marshall JCM800 2203 - 1982</td>
-              <td class="price" data-label="Price">$3,000</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">100W horizontal input model. Running 2 x EL34s for 50W.</td>
+              <td class='item' data-label='Item'>Marshall JCM800 2203 - 1982</td>
+              <td class='price' data-label='Price'>$3,000</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>100W horizontal input model. Running 2 x EL34s for 50W.</td>
             </tr>
-            <tr class="sold">
-              <td class="item" data-label="Item">Marshall JCM800 2203 - 1985</td>
-              <td class="price soldtag" data-label="Price">SOLD</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">100W vertical input model. Running 2 x EL34s for 50W. Not sure why
-                people poo poo these, killer amps.</td>
+            <tr class='sold'>
+              <td class='item' data-label='Item'>Marshall JCM800 2203 w/ JEL mod</td>
+              <td class='price soldtag' data-label='Price'>SOLD</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>1986, 100W vertical input model. Friedman Jake E. Lee mod - more
+                gain, tighter. funner.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Marshall AFD100</td>
-              <td class="price" data-label="Price">$3,200</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=GqqUDK0p6mA" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Been gigged. Some worn edges, scrapes and marks. No cover,
+              <td class='item' data-label='Item'>Marshall AFD100</td>
+              <td class='price' data-label='Price'>$3,200</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=GqqUDK0p6mA' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Been gigged. Some worn edges, scrapes and marks. No cover,
                 documentation or footswitch included - killer tones.</td>
             </tr>
-            <tr>
-              <td class="item" data-label="Item">Marshall JCM900 SL-X</td>
-              <td class="price" data-label="Price">$1,200</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Hi/Lo switch on rear removed as the Lo mode can cause problems.</td>
+            <tr class='sold'>
+              <td class='item' data-label='Item'>Marshall Jubilee 2555X</td>
+              <td class='price soldtag' data-label='Price'>SOLD</td>
+              <td data-label='Video'><a class='ico' href='https://youtu.be/VRZCg-C8SEc?si=NAcVjd0Aycp9jiG-'
+                  target='_blank' rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Reissue, very clean. Super versatile Marshall with great cleans and a
+                highly responsive EQ. Slash, Bonamassa, Frusciante etc.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Mesa C++ rig: Modded Studio Preamp with Fifty/Fifty Power amp</td>
-              <td class="price" data-label="Price">$4,000</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">The closest you&#x27;ll get to a C++ under 10k. Studio Preamp with
-                genuine C++ mod by Mike B at Mesa - documentation included. He recommended pairing it with a 50/50,
-                done. Monster Hetfield tones.</td>
+              <td class='item' data-label='Item'>Marshall JCM900 SL-X</td>
+              <td class='price' data-label='Price'>$1,200</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Easily the best of the 900 series and arguably the last good model of
+                the classic Marshall era. Hi/Lo switch on rear removed as the Lo mode can cause problems.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Mesa Caliber 50 Plus</td>
-              <td class="price" data-label="Price">$1,200</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">The choice of riff lord Pepper Keenan (Corrosion of Conformity and
+              <td class='item' data-label='Item'>Mesa C++ rig: Modded Studio Preamp with Fifty/Fifty Power amp</td>
+              <td class='price' data-label='Price'>$4,000</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>The closest you'll get to a C++ under 10k. Studio Preamp with genuine
+                C++ mod by Mike B at Mesa - documentation included. He recommended pairing it with a 50/50, done.
+                Monster Hetfield tones.</td>
+            </tr>
+            <tr>
+              <td class='item' data-label='Item'>Mesa Caliber 50 Plus</td>
+              <td class='price' data-label='Price'>$1,200</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>The choice of riff lord Pepper Keenan (Corrosion of Conformity and
                 Down). Versatile, Mark style amp on a budget.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Mesa Lonestar Classic head</td>
-              <td class="price" data-label="Price">$1,700</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">The Timmons amp. Big 6L6 sound from clean to US drive.</td>
+              <td class='item' data-label='Item'>Mesa Lonestar Classic head</td>
+              <td class='price' data-label='Price'>$1,700</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>The Timmons amp. Big 6L6 sound from clean to US drive.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Mesa Mark IIC+ (OG)</td>
-              <td class="price" data-label="Price">$6,500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">1984 SRGX original C+, replacement headshell, serviced by BGG.</td>
+              <td class='item' data-label='Item'>Mesa Mark IIC+ (OG)</td>
+              <td class='price' data-label='Price'>$6,900</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>1984 SRGX original C+, replacement headshell, serviced by BGG.</td>
             </tr>
-            <tr class="sold">
-              <td class="item" data-label="Item">Mesa Mark IIC++ (OG)</td>
-              <td class="price soldtag" data-label="Price">SOLD</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">1984 HRGX original C+ modded by Mike B to proper C++ specs. Hetfield
+            <tr class='sold'>
+              <td class='item' data-label='Item'>Mesa Mark IIC++ (OG)</td>
+              <td class='price soldtag' data-label='Price'>SOLD</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>1984 HRGX original C+ modded by Mike B to proper C++ specs. Hetfield
                 in a box. Replacement headshell.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Mesa Mk IV</td>
-              <td class="price" data-label="Price">$3,000</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Version B, great amp for almost any genre. Footswitch jack mod.</td>
+              <td class='item' data-label='Item'>Mesa Mk IV</td>
+              <td class='price' data-label='Price'>$3,000</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Version B, great amp for almost any genre. Footswitch jack mod.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Mesa MkIII (blue stripe)</td>
-              <td class="price" data-label="Price">$2,400</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">More aggressive MkIII tones, long head.</td>
+              <td class='item' data-label='Item'>Mesa MkIII (blue stripe)</td>
+              <td class='price' data-label='Price'>$2,400</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>More aggressive MkIII tones, long head.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Mesa MkIII (early, no stripe)</td>
-              <td class="price" data-label="Price">$2,600</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=nVzNwGlUOnQ" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Early version, still has the C+ faceplate. Replacement headshell.
+              <td class='item' data-label='Item'>Mesa MkIII (early, no stripe)</td>
+              <td class='price' data-label='Price'>$2,600</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=nVzNwGlUOnQ' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Early version, still has the C+ faceplate. Replacement headshell.
               </td>
             </tr>
-            <tr class="sold">
-              <td class="item" data-label="Item">Mesa Dual Rectifier Rev C</td>
-              <td class="price soldtag" data-label="Price">SOLD</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Early 90s, as favoured by Lynch and others. Tight, aggro recto tone
+            <tr class='sold'>
+              <td class='item' data-label='Item'>Mesa Dual Rectifier Rev C</td>
+              <td class='price soldtag' data-label='Price'>SOLD</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Early 90s, as favoured by Lynch and others. Tight, aggro recto tone
                 and God awful cleans.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Mesa Triple Rectifier Rev G</td>
-              <td class="price" data-label="Price">$3,200</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Mid/late 90s. The classic Recto before they dropped the ball on the
+              <td class='item' data-label='Item'>Mesa Triple Rectifier Rev G</td>
+              <td class='price' data-label='Price'>$3,200</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Mid/late 90s. The classic Recto before they dropped the ball on the
                 3-channel models.</td>
             </tr>
-            <tr>
-              <td class="item" data-label="Item">Peavey 5150ii</td>
-              <td class="price" data-label="Price">$1,400</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">1990s. You know the tone.</td>
+            <tr class='sold'>
+              <td class='item' data-label='Item'>Morgan DAG15</td>
+              <td class='price soldtag' data-label='Price'>SOLD</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Sweet AC15 style amp, virtually as new.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Rivera Knucklehead II</td>
-              <td class="price" data-label="Price">$1,200</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Underrated amp, lots of great tones from Fender clean to modern
+              <td class='item' data-label='Item'>Peavey 5150ii</td>
+              <td class='price' data-label='Price'>$1,400</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>1990s. You know the tone.</td>
+            </tr>
+            <tr>
+              <td class='item' data-label='Item'>Rivera Knucklehead II</td>
+              <td class='price' data-label='Price'>$1,200</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Underrated amp, lots of great tones from Fender clean to modern
                 drive.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Soldano SLO100</td>
-              <td class="price" data-label="Price">$4,500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">As new, 2022. In original box with footswitch.</td>
+              <td class='item' data-label='Item'>Soldano SLO100</td>
+              <td class='price' data-label='Price'>$4,500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>As new, 2022. In original box with footswitch.</td>
             </tr>
-            <tr class="sold">
-              <td class="item" data-label="Item">Splawn Quick Rod 100</td>
-              <td class="price soldtag" data-label="Price">SOLD</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">Mid 2000s. Excellent hotrod Marshall tones, rock to metal. In
+            <tr class='sold'>
+              <td class='item' data-label='Item'>Splawn Quick Rod 100</td>
+              <td class='price soldtag' data-label='Price'>SOLD</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>Mid 2000s. Excellent hotrod Marshall tones, rock to metal. In
                 original box with footswitch. 4 x EL34.</td>
             </tr>
-            <tr class="sold">
-              <td class="item" data-label="Item">Splawn Nitro 100</td>
-              <td class="price soldtag" data-label="Price">SOLD</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Modern high gain and metal tones, and decent cleans. Not for the
-                casual, low volume player. 4 x KT88.</td>
-            </tr>
             <tr>
-              <td class="item" data-label="Item">Synergy SYN-1 preamp chassis + Uber + Camerock module</td>
-              <td class="price" data-label="Price">$1,000</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">Great tones, and portable. The Camerock from Salvation is hard to
+              <td class='item' data-label='Item'>Synergy SYN-1 preamp chassis + Uber + Camerock module</td>
+              <td class='price' data-label='Price'>$1,000</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>Great tones, and portable. The Camerock from Salvation is hard to
                 source these days, and does the Cameron CCV thing perfectly. Master volume on this module is a bit
                 dodgy, needs a clean or replacement. The Uber crushes.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Vox AC30/6 Top Boost - JMI 1965</td>
-              <td class="price" data-label="Price">$4,500</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=EASK5Hp834A" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a> <a class="ico"
-                  href="https://www.youtube.com/watch?v=3mxLIFZ6smQ" target="_blank" rel="noopener"
-                  aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Favourite amp I&#x27;ve ever owned, and used on many recordings
-                including Powderfinger&#x27;s Vulture Street album. Top Boost added professionally decades ago, new
-                grille cloth. Original transformers and speakers. Massive resto by Brad @ BGG.</td>
+              <td class='item' data-label='Item'>Vox AC30/6 Top Boost - JMI 1965</td>
+              <td class='price' data-label='Price'>$4,500</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=EASK5Hp834A' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a><a class='ico'
+                  href='https://www.youtube.com/watch?v=3mxLIFZ6smQ' target='_blank' rel='noopener'
+                  aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Favourite amp I've ever owned, and used on many recordings including
+                Powderfinger's Vulture Street album. Top Boost added professionally decades ago, new grille cloth.
+                Original transformers and speakers. Massive resto by Brad @ BGG.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Wizard MCii 100</td>
-              <td class="price" data-label="Price">$5,200</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=zAZsmlC2QG8" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">2022. Monster tone, just ridiculous.</td>
+              <td class='item' data-label='Item'>Wizard MCii 100</td>
+              <td class='price' data-label='Price'>$5,500</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=zAZsmlC2QG8' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>2022. Has to be played to be believed - just ridiculous.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Wizard MTL100</td>
-              <td class="price" data-label="Price">$5,000</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=W2spvokbK6M" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Mid/late 2010s. Unbelievable tone. The logo cracked and has been
-                reglued.</td>
+              <td class='item' data-label='Item'>Wizard MTL100</td>
+              <td class='price' data-label='Price'>$4,800</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=W2spvokbK6M' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Mid/late 2010s. Monster tone. The logo cracked and has been reglued.
+              </td>
             </tr>
           </tbody>
         </table>
@@ -1379,166 +1397,184 @@
           </thead>
           <tbody>
             <tr>
-              <td class="item" data-label="Item">Marshall 1960A speaker cabinet - 1968 basketweave</td>
-              <td class="price" data-label="Price">$3,500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/SpbvRnd" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Early 1968 angled cab with narrow metal handles. Refurbished
+              <td class='item' data-label='Item'>Marshall 1960A - basketweave 1968</td>
+              <td class='price' data-label='Price'>$3,500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/SpbvRnd' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Early 1968 angled cab with narrow metal handles. Refurbished
                 beautifully by EB Amps - recovered, new grille, logo and casters. Top: 2 x G12M (55Hz),T1511, 75Hz
                 Pre-Rola label, 6/69, Pulsonic 102 014 cones. Bottom: 2 x Heritage G12M. Sounds as good as she looks,
                 incredible classic rock tone.</td>
             </tr>
+            <tr class='sold'>
+              <td class='item' data-label='Item'>Marshall 1960A - basketweave 1969</td>
+              <td class='price soldtag' data-label='Price'>SOLD</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Superb cab, and very clean for its age. 4 x G12M (75Hz) T1221 Jan
+                1969 speakers, all with OG Pulsonic cones. Casters and logo replaced. Try finding a cleaner example!
+              </td>
+            </tr>
             <tr>
-              <td class="item" data-label="Item">Marshall 1960B speaker cabinet - 1969 basketweave</td>
-              <td class="price" data-label="Price">$3,500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/2Y1mzqj" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Best sounding cab I&#x27;ve ever owned. New cloth and casters. Four
+              <td class='item' data-label='Item'>Marshall 1960B - basketweave 1969</td>
+              <td class='price' data-label='Price'>$3,500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/2Y1mzqj' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Best sounding cab I've ever owned. New cloth, logo and casters. Four
                 desirable greenbacks: Top: 2 x G12M (75Hz) T1221 April 1968, repro 20W labels but speakers are 100%
                 legit. Bottom: 2 x G12H (55Hz) T1534 1970. All four have original Pulsonic cones and are in excellent
                 condition. As is typical of the era, the 55Hz speakers have 75Hz labels</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Marshall 1960A speaker cabinet - 1972 chequerboard (darker cloth)</td>
-              <td class="price" data-label="Price">$2,500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/zTD17Dw" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Metal handles. 2 x G12M blackbacks (1977, 75Hz original KM 1777
-                cones), 2 x G12 65 Heritage in X-pattern. This was my go-to cab for Back In Black tones. I wouldn&#x27;t
-                call it a dark tone, but it does have smoother highs than an all M or H cab. It nicely tames the
-                aggressive upper mids and treble of 70s JMP Master Volume amps, and JCM800s of all flavours. Castors
-                refitted since pics taken.</td>
+              <td class='item' data-label='Item'>Marshall 1960A - chequerboard 1972</td>
+              <td class='price' data-label='Price'>$2,500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/zTD17Dw' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Metal handles. 2 x G12M blackbacks (1977, 75Hz original KM 1777
+                cones), 2 x G12 65 Heritage in X-pattern. This was my go-to cab for Back In Black tones. I wouldn't call
+                it a dark tone, but it does have smoother highs than an all M or H cab. It nicely tames the aggressive
+                upper mids and treble of 70s JMP Master Volume amps, and JCM800s of all flavours. Castors refitted since
+                pics taken.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Marshall 1935 speaker cabinet - 1972 chequerboard (lighter cloth)</td>
-              <td class="price" data-label="Price">$2,500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/6CmSxgN" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Metal handles. Very punchy and plenty of cut without being piercing.
-                Pulsonic greenbacks - 4 x G12H (75Hz) T1217 all early 70&#x27;s. Original Pulsonic 102 003 cones and in
-                good condition.</td>
+              <td class='item' data-label='Item'>Marshall 1935A - chequerboard 1972</td>
+              <td class='price' data-label='Price'>$2,500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/6CmSxgN' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Metal handles. Very punchy and plenty of cut without being piercing.
+                Pulsonic greenbacks - 4 x G12H (75Hz) T1217 all early 70's. Original Pulsonic 102 003 cones and in good
+                condition.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Marshall 2069 tall speaker cabinet - 1973</td>
-              <td class="price" data-label="Price">$700</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/hJTSNdZ" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Room-filling sound. Original grille cloth and tolex so looks cool AF.
+              <td class='item' data-label='Item'>Marshall 2069 tall - chequerboard 1973</td>
+              <td class='price' data-label='Price'>$700</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/hJTSNdZ' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Room-filling sound. Original grille cloth and tolex so looks cool AF.
                 74W x 32D x 105H, about 38kg. Loaded with 2 x G12-50 &amp; 2 x G12S-50, wired for 16Ω.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Marshall JCM800 speaker cabinet #1</td>
-              <td class="price" data-label="Price">$800</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/qMSY5sb" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Mid 80s, excellent condition. Original white label G12-75 speakers,
-                back when they were voiced well. Great for all manners of rock n&#x27; roll.</td>
+              <td class='item' data-label='Item'>Marshall JCM800 cab #1</td>
+              <td class='price' data-label='Price'>$800</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/qMSY5sb' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Mid 80s, excellent condition. Original white label G12-75 speakers,
+                back when they were voiced well. Great for all manners of rock n' roll.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Marshall JCM800 speaker cabinet #2</td>
-              <td class="price" data-label="Price">$800</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/jd7ZrVk" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Mid 80s. Great rock and metal cab - 2 x V30 (2002) and 2 x T75
+              <td class='item' data-label='Item'>Marshall JCM800 cab #2</td>
+              <td class='price' data-label='Price'>$800</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/jd7ZrVk' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Mid 80s. Great rock and metal cab - 2 x V30 (2002) and 2 x T75
                 (1986). This is a great era for V30s - less upper mid aggro and a favourite of many producers. The 80s
                 T75s are also the best of that model, things went south in the 90s.</td>
             </tr>
-            <tr>
-              <td class="item" data-label="Item">Marshall 2069 tall speaker cabinet - 1973</td>
-              <td class="price" data-label="Price">$700</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/hJTSNdZ" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Room-filling sound. Original grille cloth and tolex so looks cool AF.
-                74W x 32D x 105H, about 38kg. Loaded with 2 x G12-50 &amp; 2 x G12S-50, wired for 16Ω.</td>
+            <tr class='sold'>
+              <td class='item' data-label='Item'>Marshall JCM800 cab #3</td>
+              <td class='price soldtag' data-label='Price'>SOLD</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Mid 80s with OG G12-65 speakers. Excellent cab for bright amps.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Marshall 1960AHW speaker cabinet</td>
-              <td class="price" data-label="Price">$1,000</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/drygrdL" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Looks cool and has a killer speaker X-mix for rock n&#x27; roll: 2 x
-                1977 G12M 75Hz Blackbacks (original KM 1777 cones), 2 x 1992 Vintage 30.</td>
+              <td class='item' data-label='Item'>Marshall 1960AHW - G12M/V30</td>
+              <td class='price' data-label='Price'>$1,000</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/drygrdL' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Looks cool and has a superb speaker X-mix for rock n' roll: 2 x 1977
+                G12M 75Hz Blackbacks (original KM 1777 cones), 2 x 1992 Vintage 30.</td>
             </tr>
+
             <tr>
-              <td class="item" data-label="Item">Marshall 1966A speaker cabinet - 1980s</td>
-              <td class="price" data-label="Price">$600</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/9zwT5qP" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">2x12, fun size. G12M heritage and G12-35XC (both 16Ω for 8Ω total)
+              <td class='item' data-label='Item'>Marshall 1966A vertical 2x12 - 1980s</td>
+              <td class='price' data-label='Price'>$600</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/9zwT5qP' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>2x12, fun size. G12M heritage and G12-35XC (both 16Ω for 8Ω total)
+              </td>
+            </tr>
+            <tr class='sold'>
+              <td class='item' data-label='Item'>Mesa Rectifier 4x12 cab #1</td>
+              <td class='price soldtag' data-label='Price'>SOLD</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Late 2000's, stock Mesa V30 speakers, some tolex damage (8Ω total).
               </td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Mesa Rectifier 4x12 speaker cabinet</td>
-              <td class="price" data-label="Price">$900</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/LjRGJzy" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">2000&#x27;s era cab loaded with 2 x Vintage 30 (2011) and 2 x Redback
-                (all 16Ω for 16Ω total).</td>
+              <td class='item' data-label='Item'>Mesa Rectifier 4x12 cab #2</td>
+              <td class='price' data-label='Price'>$900</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/LjRGJzy' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>2000's era cab loaded with killer rock/metal mix: 2 x Vintage 30 and
+                2 x Redback (16Ω total).</td>
+            </tr>
+
+            <tr>
+              <td class='item' data-label='Item'>Achilles 2x12 - open</td>
+              <td class='price' data-label='Price'>$500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Slick cab with a great speaker blend - Celestion Blue + Scumback
+                H75-PVC (16Ω total)</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Achilles 212 speaker cabinet</td>
-              <td class="price" data-label="Price">$500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Slick 2x12 open design with a great speaker blend - Celestion Blue +
-                Scumback H75-PVC (16Ω total)</td>
-            </tr>
-            <tr>
-              <td class="item" data-label="Item">Brown 212 speaker cabinet</td>
-              <td class="price" data-label="Price">$300</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/CdPf5JH" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Ugly but great sounding vertical 2x12 cab loaded with two desirable
-                2001 Vintage 30&#x27;s, 8Ω total. You could use it horizontally but would need some feet added.</td>
+              <td class='item' data-label='Item'>Vertical 2x12- closed</td>
+              <td class='price' data-label='Price'>$300</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/CdPf5JH' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Ugly but great sounding carpenter-made cab - solid and well put
+                together. Loaded with 2001 Vintage 30's, 8Ω total. You could use it horizontally but would need some
+                alterations.</td>
             </tr>
           </tbody>
         </table>
@@ -1565,227 +1601,254 @@
           </thead>
           <tbody>
             <tr>
-              <td class="item" data-label="Item">Gibson ES-345 1959</td>
-              <td class="price" data-label="Price">$40,000</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=ClNag7pLLT0" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a> <a class="ico"
-                  href="https://youtu.be/galYPPRlOoU?si=g_FYav54pZsGb0V1&amp;t=38" target="_blank" rel="noopener"
-                  aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/GDv9vhL" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">Stunning late 1959 model with original, unopened PAF&#x27;s. Harness
-                replaced and wired for mono, varitone disconnected (original harness included). It&#x27;s now basically
-                a 335. Pickguard replaced - original included but has a name engraved on it. Tuners replaced with good
+              <td class='item' data-label='Item'>Gibson ES-345 1959</td>
+              <td class='price' data-label='Price'>$40,000</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=ClNag7pLLT0' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a><a class='ico'
+                  href='https://youtu.be/2ODKBu0Zpp4?si=wf1L81wHiZT8v1Xn&amp;t=43' target='_blank' rel='noopener'
+                  aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/GDv9vhL' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>Stunning late 1959 model with original, unopened PAF's. Harness
+                replaced and wired for mono, varitone disconnected (original harness included). It's now basically a
+                335. Pickguard replaced - original included but has a name engraved on it. Tuners replaced with good
                 reproductions, no extra holes drilled or footprint changes or marks. Expertly refretted in 2024 by
                 Charles Cilia and plays like a dream. Original case. Lightweight, sounds incredible, you need this in
                 your life.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Gibson Les Paul Junior 1959</td>
-              <td class="price" data-label="Price">$15,000</td>
-              <td data-label="Video"><a class="ico" href="https://www.youtube.com/watch?v=ClNag7pLLT0" target="_blank"
-                  rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/rwt79js" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">1959 model, all original except for repro stopbar and tuners
+              <td class='item' data-label='Item'>Gibson Les Paul Junior 1959</td>
+              <td class='price' data-label='Price'>$15,000</td>
+              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=ClNag7pLLT0' target='_blank'
+                  rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/rwt79js' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>1959 model, all original except for repro stopbar and tuners
                 installed (originals included). Faded to a warm browny red. Med chunky 59 neck and an absolute tone
                 monster.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Gibson Les Paul &#x27;54 Custom True Historic</td>
-              <td class="price" data-label="Price">$7,000</td>
-              <td data-label="Video"><a class="ico" href="https://youtu.be/vz28tUEVEZk?si=AtUJjaL70KBvOuMz&amp;t=330"
-                  target="_blank" rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/993QXR3" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">2015, Gibson Les Paul &#x27;54 Custom True Historic, ~9.1 pounds.
-                Seymour Duncan Custom Shop pickups, expertly aged by Frank Grubisa, refretted with medium-jumbo wire by
-                Piers Crocker. Comfortable medium-large &#x27;59 style neck unlike many of these which had baseball
-                bats. Original CS case, certificate and candy included.</td>
+              <td class='item' data-label='Item'>Gibson Les Paul '54 Custom True Historic</td>
+              <td class='price' data-label='Price'>$7,000</td>
+              <td data-label='Video'><a class='ico' href='https://youtu.be/vz28tUEVEZk?si=AtUJjaL70KBvOuMz&amp;t=330'
+                  target='_blank' rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/993QXR3' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>2015, Gibson Les Paul '54 Custom True Historic, ~9.1 pounds. Seymour
+                Duncan Custom Shop pickups, expertly aged by Frank Grubisa, refretted with medium-jumbo wire by Piers
+                Crocker. Comfortable medium-large '59 style neck unlike many of these which had baseball bats. Original
+                CS case, certificate and candy included.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Gibson Les Paul Historic &#x27;58 goldtop refin</td>
-              <td class="price" data-label="Price">$4,500</td>
-              <td data-label="Video"><a class="ico" href="https://youtu.be/6rqmk-5mFjA?si=9Ls2oN_dU8i8adt0&amp;t=539"
-                  target="_blank" rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a> <a class="ico"
-                  href="https://youtu.be/6rqmk-5mFjA?si=xDqBV3TAa2qQov6v&amp;t=657" target="_blank" rel="noopener"
-                  aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/JnrcY7r" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">Started life as fugly but great sounding 2011 R8 sunburst. Refinished
-                and
-                heavy aged by legend Peter O&#x27;Donohue. Duncan Distortion in bridge, Gibson 496R neck. Comfy neck,
-                med weight, setup for drop C#.</td>
+              <td class='item' data-label='Item'>Gibson Les Paul Historic '58 goldtop refin</td>
+              <td class='price' data-label='Price'>$4,500</td>
+              <td data-label='Video'><a class='ico' href='https://youtu.be/6rqmk-5mFjA?si=9Ls2oN_dU8i8adt0&amp;t=539'
+                  target='_blank' rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a><a class='ico'
+                  href='https://youtu.be/6rqmk-5mFjA?si=xDqBV3TAa2qQov6v&amp;t=657' target='_blank' rel='noopener'
+                  aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/JnrcY7r' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>Started life as fugly but great sounding 2011 R8 sunburst. Refinished
+                and heavy aged by legend Peter O'Donohue. Duncan Distortion in bridge, Gibson 496R neck. Comfy neck, med
+                weight, setup for drop C#.</td>
+            </tr>
+            <tr class='sold'>
+              <td class='item' data-label='Item'>Gibson Les Paul Historic '59 Murphy aged</td>
+              <td class='price soldtag' data-label='Price'>SOLD</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>2003, light weight, bone stock. Meaty tone but with clarity. Frets
+                good, OG hardcase, certificate and case candy. Some fret wear in the cowboy area.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Gibson Les Paul Studio</td>
-              <td class="price" data-label="Price">$1,500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/cspQvmf" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">2009, ebony board with EMG&#x27;s and black hardware, 11-49 gauge for
-                rock and metal. Mark on rear from stand. No it won&#x27;t buff out.</td>
+              <td class='item' data-label='Item'>Gibson Les Paul Studio</td>
+              <td class='price' data-label='Price'>$1,500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/cspQvmf' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>2009, ebony board with EMG's and black hardware, 11-49 gauge for rock
+                and metal. Mark on rear from stand. No it won't buff out.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Gibson Les Paul Classic AFD makeover</td>
-              <td class="price" data-label="Price">$4,500</td>
-              <td data-label="Video"><a class="ico" href="https://youtu.be/6rqmk-5mFjA?si=PYOGjYx2nikBXaUw&amp;t=702"
-                  target="_blank" rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a> <a class="ico"
-                  href="https://youtu.be/2ODKBu0Zpp4?si=hq0n0r85xMb_tBYc&amp;t=509" target="_blank" rel="noopener"
-                  aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/XNRwMvq" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pack">PACK</span></td>
-              <td class="notes" data-label="Notes">1994 Les Paul Classic sent to Historic Makeovers at great expense for
+              <td class='item' data-label='Item'>Gibson Les Paul Classic AFD makeover</td>
+              <td class='price' data-label='Price'>$4,500</td>
+              <td data-label='Video'><a class='ico' href='https://youtu.be/6rqmk-5mFjA?si=PYOGjYx2nikBXaUw&amp;t=702'
+                  target='_blank' rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a><a class='ico'
+                  href='https://youtu.be/2ODKBu0Zpp4?si=hq0n0r85xMb_tBYc&amp;t=509' target='_blank' rel='noopener'
+                  aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/XNRwMvq' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
+              <td class='notes' data-label='Notes'>1994 Les Paul Classic sent to Historic Makeovers at great expense for
                 refinishing and aging. The result is an authentic AFD relic look that Gibson themseleves can't seem to
                 do nearly as well. HM certificate included. Duncan Slash pickups. Easy to play, setup for Eb of course.
               </td>
             </tr>
+
             <tr>
-              <td class="item" data-label="Item">Gibson SG Standard</td>
-              <td class="price" data-label="Price">$1,600</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">1998. Lightweight, no frills rock machine.</td>
+              <td class='item' data-label='Item'>Gibson SG Standard</td>
+              <td class='price' data-label='Price'>$1,600</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>1998. Lightweight, no frills rock machine.</td>
+            </tr>
+            <tr class='sold'>
+              <td class='item' data-label='Item'>Fender Jazzmaster - 1961</td>
+              <td class='price soldtag' data-label='Price'>SOLD</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Lightweight, all original Jazzer from the golden era. Frets ok if you
+                don't play the blues. Stamford case a bit ragged. No overspray or funny business.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Bravewood Strat, master luthier built</td>
-              <td class="price" data-label="Price">$2,500</td>
-              <td data-label="Video"><a class="ico" href="https://youtu.be/galYPPRlOoU?si=FDG14sMIeQyMyC2g&amp;t=529"
-                  target="_blank" rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a> <a class="ico"
-                  href="https://youtu.be/xTzU3y7uPxo?si=4SZeZtEVvwtu0gkh&amp;t=63" target="_blank" rel="noopener"
-                  aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/bt3sdT3" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Brilliant UK luthier, since retired I believe. Neck and body made
+              <td class='item' data-label='Item'>Fender Mexican Strat EVH makeover</td>
+              <td class='price' data-label='Price'>$700</td>
+              <td data-label='Video'><a class='ico' href='https://youtu.be/E5gzSgIPyvU?si=NRPnfiFpTd6SmhzB&amp;t=580'
+                  target='_blank' rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a><a class='ico'
+                  href='https://youtu.be/6rqmk-5mFjA?si=zUQxBf8MvsVe-d6N&amp;t=486' target='_blank' rel='noopener'
+                  aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Pretty ordinary home paint job over a nice playing and sounding Mex
+                strat. Great tone thanks to the Martin A Smith Eruption pickup. Fun AF.</td>
+            </tr>
+            <tr>
+              <td class='item' data-label='Item'>Bravewood Strat, master luthier built</td>
+              <td class='price' data-label='Price'>$2,500</td>
+              <td data-label='Video'><a class='ico' href='https://youtu.be/galYPPRlOoU?si=FDG14sMIeQyMyC2g&amp;t=529'
+                  target='_blank' rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a><a class='ico'
+                  href='https://youtu.be/xTzU3y7uPxo?si=4SZeZtEVvwtu0gkh&amp;t=63' target='_blank' rel='noopener'
+                  aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/bt3sdT3' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Brilliant UK luthier, since retired I believe. Neck and body made
                 from scratch, not a built kit. 1961/62 style slab board, rosewood fingerboard, clay dots, aged green
                 guard, perfect lake placid blue with medium-heavy aging. 10&quot; radius fingerboard and medium jumbo
-                frets, this gives it a more modern feel whilst retaining plenty of vintage vibe. JJ&#x27;s Fat Toney
-                pickup set. Wonderful, wonderful strat.</td>
+                frets, this gives it a more modern feel whilst retaining plenty of vintage vibe. JJ's Fat Toney pickup
+                set. Wonderful, wonderful strat.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">MJT Telecaster Custom</td>
-              <td class="price" data-label="Price">$1,200</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">MusiKraft neck, rosewood board, medium C profile, 9.5” radius. MJT
+              <td class='item' data-label='Item'>MJT Telecaster Custom</td>
+              <td class='price' data-label='Price'>$1,200</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>MusiKraft neck, rosewood board, medium C profile, 9.5” radius. MJT
                 nitro sunburst body, Fender vintage reproduction tuners, Fender American vintage bridge, Fender 64
                 vintage pickups reissue and mint green guard.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">MJT Telecaster</td>
-              <td class="price" data-label="Price">$1,500</td>
-              <td data-label="Video"><a class="ico" href="https://youtu.be/xTzU3y7uPxo?si=WN33fujISTCqtmRc&amp;t=488"
-                  target="_blank" rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a> <a class="ico"
-                  href="https://youtu.be/galYPPRlOoU?si=IhmH3p1frYTiN5rj&amp;t=379" target="_blank" rel="noopener"
-                  aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/z35qz5z" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">A beauty. Early 1950&#x27;s style Tele blackguard build. Musikraft
-                quarter sawn maple, 10” radius, 1 11/16” width, 6150 frets (med jumbo) - med chunky, not huge.
-                Lightweight, resonant MJT aged vintage 100% nitro lacquer body (1.73kg), Ash, butterscotch blonde.
-                Glendale saddles. Quality hardware. Not 100% sure on this pickups, think a Fender Nocaster Flatpole
-                Alnico III bridge and a Duncan STR52-1 neck. Best Tele I&#x27;ve ever owned.</td>
+              <td class='item' data-label='Item'>MJT Telecaster</td>
+              <td class='price' data-label='Price'>$1,500</td>
+              <td data-label='Video'><a class='ico' href='https://youtu.be/xTzU3y7uPxo?si=WN33fujISTCqtmRc&amp;t=488'
+                  target='_blank' rel='noopener' aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a><a class='ico'
+                  href='https://youtu.be/galYPPRlOoU?si=IhmH3p1frYTiN5rj&amp;t=379' target='_blank' rel='noopener'
+                  aria-label='Play video' title='Play video'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/z35qz5z' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>A beauty. Early 1950's style Tele blackguard build. Musikraft quarter
+                sawn maple, 10” radius, 1 11/16” width, 6150 frets (med jumbo) - med chunky, not huge. Lightweight,
+                resonant MJT aged vintage 100% nitro lacquer body (1.73kg), Ash, butterscotch blonde. Glendale saddles.
+                Quality hardware. Not 100% sure on this pickups, think a Fender Nocaster Flatpole Alnico III bridge and
+                a Duncan STR52-1 neck. Best Tele I've ever owned.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">PRS Custom 22</td>
-              <td class="price" data-label="Price">$2,000</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/Z4n59Yn" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">2008 model. Stock except ridiculous rotary selector replaced with
-                3-way switch. Can be rewired to stock easily if you&#x27;re a masochist. Original case and paperwork,
-                nice med-light weight.</td>
+              <td class='item' data-label='Item'>PRS Custom 22</td>
+              <td class='price' data-label='Price'>$2,000</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/Z4n59Yn' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>2008 model. Stock except ridiculous rotary selector replaced with
+                3-way switch. Can be rewired to stock easily if you're a masochist. Original case and paperwork, nice
+                med-light weight.</td>
+            </tr>
+            <tr class='sold'>
+              <td class='item' data-label='Item'>PRS Custom 24</td>
+              <td class='price soldtag' data-label='Price'>SOLD</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>2013, no mods. Great player, setup for drop C with 10-52s. Hard case
+                and case candy included. Heavy for a PRS.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Cilia Halo</td>
-              <td class="price" data-label="Price">$2,000</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/ZqrZ0CH" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">2014. Very clean other than gold hardware a little tarnished.
+              <td class='item' data-label='Item'>Cilia Halo</td>
+              <td class='price' data-label='Price'>$2,000</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/ZqrZ0CH' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>2014. Very clean other than gold hardware a little tarnished.
                 26.5&quot; scale length, EMG 81/85 set, mahogany neck and body in an abyssal black finish. Ebony board.
                 Tone monster.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Fender Mexican Strat EVH makeover</td>
-              <td class="price" data-label="Price">$700</td>
-              <td data-label="Video"><a class="ico" href="https://youtu.be/E5gzSgIPyvU?si=NRPnfiFpTd6SmhzB&amp;t=580"
-                  target="_blank" rel="noopener" aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a> <a class="ico"
-                  href="https://youtu.be/6rqmk-5mFjA?si=zUQxBf8MvsVe-d6N&amp;t=486" target="_blank" rel="noopener"
-                  aria-label="Play video" title="Play video"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/e6f8307de02ea32130158bb39421b0f09f87892a/images/play_video.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Pretty ordinary home paint job over a nice playing and sounding Mex
-                strat. Great tone thanks to the Martin A Smith Eruption pickup. Fun AF.</td>
-            </tr>
-            <tr>
-              <td class="item" data-label="Item">Maton M325C</td>
-              <td class="price" data-label="Price">$500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">1990&#x27;s, scratches on front, structurally strong and big loud
-                tone. Needs a setup and new strings.</td>
+              <td class='item' data-label='Item'>Maton M325C</td>
+              <td class='price' data-label='Price'>$500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>1990's, scratches on front, structurally strong and big loud tone.
+                Plays ok, but needs a good setup.</td>
             </tr>
           </tbody>
         </table>
@@ -1810,230 +1873,229 @@
           </thead>
           <tbody>
             <tr>
-              <td class="item" data-label="Item">Radial Headbone VT</td>
-              <td class="price" data-label="Price">$200</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">Solid two amps to one cab switcher.</td>
+              <td class='item' data-label='Item'>Radial Headbone VT</td>
+              <td class='price' data-label='Price'>$200</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>Solid two amps to one cab switcher.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Boss DD-500 Delay</td>
-              <td class="price" data-label="Price">$300</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">In OG box.</td>
+              <td class='item' data-label='Item'>Boss DD-500 Delay</td>
+              <td class='price' data-label='Price'>$300</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>In OG box.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">TC Mimiq</td>
-              <td class="price" data-label="Price">$120</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">In OG box.</td>
+              <td class='item' data-label='Item'>TC Mimiq</td>
+              <td class='price' data-label='Price'>$120</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>In OG box.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Suhr Koko Boost</td>
-              <td class="price" data-label="Price">$190</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">No box.</td>
+              <td class='item' data-label='Item'>Suhr Koko Boost</td>
+              <td class='price' data-label='Price'>$190</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>No box.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Cast Engineering Pulse Drive</td>
-              <td class="price" data-label="Price">$130</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">No box.</td>
+              <td class='item' data-label='Item'>Cast Engineering Pulse Drive</td>
+              <td class='price' data-label='Price'>$130</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>No box.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Retro-Sonic Compressor</td>
-              <td class="price" data-label="Price">$140</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">Classic Ross-style compression.</td>
+              <td class='item' data-label='Item'>Retro-Sonic Compressor</td>
+              <td class='price' data-label='Price'>$140</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>Classic Ross-style compression.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Wren and Cuff Caprid</td>
-              <td class="price" data-label="Price">$160</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">Great Muff, no OG box.</td>
+              <td class='item' data-label='Item'>Wren and Cuff Caprid</td>
+              <td class='price' data-label='Price'>$160</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>Great Muff, no OG box.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">CMATmods Analog Chorus</td>
-              <td class="price" data-label="Price">$150</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">Nice chorus, no OG box.</td>
+              <td class='item' data-label='Item'>CMATmods Analog Chorus</td>
+              <td class='price' data-label='Price'>$150</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>Nice chorus, no OG box.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Boss RC-3 Looper</td>
-              <td class="price" data-label="Price">$120</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">In OG box.</td>
+              <td class='item' data-label='Item'>Boss RC-3 Looper</td>
+              <td class='price' data-label='Price'>$120</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>In OG box.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">MorningStar MC8 Pro</td>
-              <td class="price" data-label="Price">$450</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">Super versatile MIDI footswitch. Studio use only, very clean, in OG
+              <td class='item' data-label='Item'>MorningStar MC8 Pro</td>
+              <td class='price' data-label='Price'>$450</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>Super versatile MIDI footswitch. Studio use only, very clean, in OG
                 box.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Wurlitzer EP200A Electric Piano</td>
-              <td class="price" data-label="Price">$5,000</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><a class="ico" href="https://postimg.cc/gallery/Pq6b9Lh" target="_blank"
-                  rel="noopener" aria-label="View pics" title="View pics"><img
-                    src="https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png"
-                    alt="" width="22" height="16" loading="lazy" decoding="async"></a></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Early 80s. With pedal, very clean and in tune - full restoration by
+              <td class='item' data-label='Item'>Wurlitzer EP200A Electric Piano</td>
+              <td class='price' data-label='Price'>$5,000</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><a class='ico' href='https://postimg.cc/gallery/Pq6b9Lh' target='_blank'
+                  rel='noopener' aria-label='View pics' title='View pics'><img
+                    src='https://raw.githubusercontent.com/antonhagop/AHMixing/8892c039a492038e5a3f8ae68eb15aded86fb699/images/view_image2.png'
+                    alt='' width='22' height='16' loading='lazy' decoding='async'></a></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Early 80s. With pedal, very clean and in tune - full restoration by
                 Stan Holroyd 2022.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Roland FA-08 Synthesizer</td>
-              <td class="price" data-label="Price">$1,300</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Very good condition, never gigged. Light studio use only. With stand
+              <td class='item' data-label='Item'>Roland FA-08 Synthesizer</td>
+              <td class='price' data-label='Price'>$1,300</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Very good condition, never gigged. Light studio use only. With stand
                 and sustain pedal. In OG box.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Heritage HA73EQx2 Elite</td>
-              <td class="price" data-label="Price">$1,700</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">Solid Neve style preamps, EQ is fantastic too.</td>
+              <td class='item' data-label='Item'>Heritage HA73EQx2 Elite</td>
+              <td class='price' data-label='Price'>$1,700</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>Excellent Neve style preamps, EQ is fantastic too.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">dbx 131 Graphic EQ pair</td>
-              <td class="price" data-label="Price">$250</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Budget but solid single rack units, 31-band. Good nick. Price is for
+              <td class='item' data-label='Item'>dbx 131 Graphic EQ pair</td>
+              <td class='price' data-label='Price'>$250</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Budget but solid single rack units, 31-band. Good nick. Price is for
                 the pair.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Golden Age Comp 3A</td>
-              <td class="price" data-label="Price">$400</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">Handy compressor, sounds expensive.</td>
+              <td class='item' data-label='Item'>Golden Age Comp 3A</td>
+              <td class='price' data-label='Price'>$400</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>Handy compressor, sounds expensive.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Barefoot Footprint01 Monitors</td>
-              <td class="price" data-label="Price">$3,500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Gen 1, had an easy life since new in my studio.</td>
+              <td class='item' data-label='Item'>Barefoot Footprint01 Monitors</td>
+              <td class='price' data-label='Price'>$3,500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Gen 1, had an easy life since new in my studio.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Yamaha NS10 pair</td>
-              <td class="price" data-label="Price">$500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">You know the ones.</td>
+              <td class='item' data-label='Item'>Yamaha NS10 pair</td>
+              <td class='price' data-label='Price'>$500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>You know the ones.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">ADAM Sub12 Subwoofer</td>
-              <td class="price" data-label="Price">$1,900</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Big, tight sound. Had an easy life since new in my studio.</td>
+              <td class='item' data-label='Item'>ADAM Sub12 Subwoofer</td>
+              <td class='price' data-label='Price'>$1,900</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Big, tight sound. Had an easy life since new in my studio.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Yamaha DBR10 Powered Speaker</td>
-              <td class="price" data-label="Price">$300</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill pickup">PICKUP</span></td>
-              <td class="notes" data-label="Notes">Punchy 10&quot; powered speaker, good for modellers or PA use.</td>
+              <td class='item' data-label='Item'>Yamaha DBR10 Powered Speaker</td>
+              <td class='price' data-label='Price'>$300</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
+              <td class='notes' data-label='Notes'>Punchy 10&quot; powered speaker, good for modellers or PA use.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Kemper Profiler - toaster</td>
-              <td class="price" data-label="Price">$800</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">With snazzy soft case. Unpowered. Clean, never gigged. Gazillions of
+              <td class='item' data-label='Item'>Kemper Profiler - toaster</td>
+              <td class='price' data-label='Price'>$800</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>With snazzy carry case. Unpowered. Clean, never gigged. Gazillions of
                 3rd party profile packs included.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Orange Pedal Baby 100</td>
-              <td class="price" data-label="Price">$300</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">Loud, small, good.</td>
+              <td class='item' data-label='Item'>Orange Pedal Baby 100</td>
+              <td class='price' data-label='Price'>$300</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>Loud, small, good.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Coleman MBP2 Dual-VU meters</td>
-              <td class="price" data-label="Price">$400</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">Pro meters, XLR in.</td>
+              <td class='item' data-label='Item'>Coleman MBP2 Dual-VU meters</td>
+              <td class='price' data-label='Price'>$400</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>Pro meters, XLR in.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Sony HXR-NX200 4k video camera</td>
-              <td class="price" data-label="Price">$1,500</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">Sturdy professional camera, inside use only since new. Can't find the
-                OG box unfortunately, so camera and PSU only.
-              </td>
+              <td class='item' data-label='Item'>Sony HXR-NX200 4k video camera</td>
+              <td class='price' data-label='Price'>$1,500</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>Sturdy professional camera, inside use only since new. Can't find the
+                OG box unfortunately, so camera and PSU only.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Sony FDR-AX53 4k handycam</td>
-              <td class="price" data-label="Price">$450</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">Solid camera, no issues.</td>
+              <td class='item' data-label='Item'>Sony FDR-AX53 4k handycam</td>
+              <td class='price' data-label='Price'>$450</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>Solid camera, in OG box.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Panasonic HC-VX1 4k handycam</td>
-              <td class="price" data-label="Price">$400</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">Solid camera, no issues.</td>
+              <td class='item' data-label='Item'>Panasonic HC-VX1 4k handycam</td>
+              <td class='price' data-label='Price'>$400</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>Solid camera, in OG box.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Synergy Royal Mustard caps 0.0022uF x 8</td>
-              <td class="price" data-label="Price">$40</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">New, unused. Price for 8 - there&#x27;s 48 available.</td>
+              <td class='item' data-label='Item'>Synergy Royal Mustard caps 0.0022uF x 8</td>
+              <td class='price' data-label='Price'>$40</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>New, unused. Price is for 8 - there's 48 available.</td>
             </tr>
             <tr>
-              <td class="item" data-label="Item">Synergy Royal Mustard caps 0.002uF x 8</td>
-              <td class="price" data-label="Price">$48</td>
-              <td data-label="Video"><span class="none">&ndash;</span></td>
-              <td data-label="Pics"><span class="none">&ndash;</span></td>
-              <td data-label="Shipping"><span class="pill post">POST</span></td>
-              <td class="notes" data-label="Notes">New, unused. Price for 8 - there&#x27;s 48 available.</td>
+              <td class='item' data-label='Item'>Synergy Royal Mustard caps 0.002uF x 8</td>
+              <td class='price' data-label='Price'>$48</td>
+              <td data-label='Video'><span class='none'>&ndash;</span></td>
+              <td data-label='Pics'><span class='none'>&ndash;</span></td>
+              <td data-label='Shipping'><span class='pill post'>POST</span></td>
+              <td class='notes' data-label='Notes'>New, unused. Price is for 8 - there's 48 available.</td>
             </tr>
           </tbody>
         </table>
@@ -2046,14 +2108,86 @@
     <div class="wrap"><button type="button" class="totop" aria-label="Back to top">TOP</button></div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
   <script>
-    // Smooth scroll to top (respects "reduce motion" setting)
+    // Smooth scrolling (Lenis) for page, nav links and TOP button
     (function () {
+      if (!window.Lenis) return;
+
+      var lenis = new Lenis({
+        duration: 1.2,
+        easing: function (t) { return 1 - Math.pow(1 - t, 4); },
+        smoothWheel: true
+      });
+
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
       var btn = document.querySelector('.totop');
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      if (btn) {
+        btn.addEventListener('click', function () { lenis.scrollTo(0); });
+      }
+
+      document.querySelectorAll('nav a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var target = document.querySelector(a.getAttribute('href'));
+          if (!target) return;
+          e.preventDefault();
+          lenis.scrollTo(target, { offset: -64 });
+        });
+      });
+    })();
+
+    // Accordion: one open at a time, smooth, click anywhere on a card to toggle
+    (function () {
+      var cards = document.querySelectorAll('.card');
+
+      function animateBody(card, opening) {
+        var body = card.querySelector('.card-body');
+        if (card._anim) card._anim.cancel();
+        if (opening) card.open = true;
+
+        var cs = getComputedStyle(body);
+        var full = body.offsetHeight;
+        var pt = cs.paddingTop, pb = cs.paddingBottom;
+        var closed = { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 };
+        var open = { height: full + 'px', paddingTop: pt, paddingBottom: pb, opacity: 1 };
+
+        body.style.overflow = 'hidden';
+        var anim = body.animate(opening ? [closed, open] : [open, closed],
+          { duration: 250, easing: 'ease' });
+        card._anim = anim;
+
+        anim.onfinish = function () {
+          if (!opening) card.open = false;
+          body.style.overflow = '';
+          card._anim = null;
+        };
+        anim.oncancel = function () {
+          body.style.overflow = '';
+        };
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function (e) {
+          if (e.target.closest('a')) return;
+          var inSummary = e.target.closest('summary');
+          if (!inSummary && String(window.getSelection())) return; // don't close while selecting text
+          if (inSummary) e.preventDefault();
+          if (card._anim) return;
+
+          if (card.open) {
+            animateBody(card, false);
+          } else {
+            cards.forEach(function (other) {
+              if (other !== card && other.open) animateBody(other, false);
+            });
+            animateBody(card, true);
+          }
+        });
       });
     })();
   </script>
