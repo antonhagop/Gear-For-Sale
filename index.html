@@ -7,6 +7,10 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0d0d0f">
   <title>Gear For Sale</title>
+  <script type="text/javascript" nonce="85872e3f28b94175adbc62b9170"
+    src="//local.adguard.org?ts=1795061023257&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_000000004c9881faaf3be05a53b1e0a5%26fn%3Dindex%252820261119-040449%2529.html%26cd%3Dattachment%26ts%3D498628%26p%3Dfs%26cid%3D1%26sig%3D5695785649e7904c5d1cfcf7735edf892f4cbb357022d33f252bf12044ff304e%26v%3D0&amp;app=com.google.Chrome&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-push&amp;st-loc&amp;st-dnt"></script>
+  <script type="text/javascript" nonce="85872e3f28b94175adbc62b9170"
+    src="//local.adguard.org?ts=1795061023257&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -267,7 +271,7 @@
       color: var(--line)
     }
 
-    /* tables (same on all screen sizes; scrolls sideways on small screens) */
+    /* tables: full listings on desktop, compact listing cards on phones */
     .tablewrap {
       border: 1px solid var(--line);
       border-radius: 8px;
@@ -728,6 +732,187 @@
     tr.sold td:nth-child(n+3):nth-child(-n+5)>* {
       visibility: hidden
     }
+
+
+    /* ---- responsive listings and accessibility refinements ---- */
+    section[id] {
+      scroll-margin-top: 72px;
+    }
+
+    nav a:focus-visible,
+    .card summary:focus-visible,
+    .totop:focus-visible,
+    a.ico:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .tablewrap:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 680px) {
+      .wrap {
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+      }
+
+      header.hero {
+        padding-top: 30px;
+        padding-bottom: 22px;
+      }
+
+      section {
+        padding-top: 30px;
+      }
+
+      section+section {
+        margin-top: 38px;
+      }
+
+      .tablewrap {
+        border: 0;
+        border-radius: 0;
+        overflow: visible;
+        background: transparent;
+      }
+
+      table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        border-collapse: separate;
+      }
+
+      thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      tbody {
+        display: grid;
+        gap: 10px;
+      }
+
+      tbody tr {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-areas:
+          "item item price"
+          "video pics shipping"
+          "notes notes notes";
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      tbody td {
+        min-width: 0;
+        padding: 9px 10px;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+
+      td.item {
+        grid-area: item;
+        position: static;
+        width: auto;
+        min-width: 0;
+        background: transparent;
+        box-shadow: none;
+        font-size: 14px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+
+      td.price {
+        grid-area: price;
+        align-self: start;
+        padding-left: 4px;
+        text-align: right;
+        font-size: 17px;
+      }
+
+      td:nth-child(3) {
+        grid-area: video;
+      }
+
+      td:nth-child(4) {
+        grid-area: pics;
+      }
+
+      td:nth-child(5) {
+        grid-area: shipping;
+      }
+
+      td:nth-child(3),
+      td:nth-child(4),
+      td:nth-child(5) {
+        display: flex;
+        min-height: 42px;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 4px;
+      }
+
+      td.notes {
+        grid-area: notes;
+        min-width: 0;
+        padding: 10px;
+        overflow-wrap: anywhere;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      tr.sold td:nth-child(3),
+      tr.sold td:nth-child(4),
+      tr.sold td:nth-child(5) {
+        display: none;
+      }
+
+      tr.sold td.notes {
+        border-bottom: 0;
+      }
+
+      tbody tr:hover {
+        background: var(--surface);
+      }
+
+      tbody tr:hover td.item {
+        background: transparent;
+      }
+
+      .info-row {
+        gap: 10px;
+      }
+
+      .key dl {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 8px 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 
@@ -739,7 +924,7 @@
     </div>
   </header>
 
-  <nav>
+  <nav aria-label="Section navigation">
     <div class="wrap">
       <a href="#info">Sale Info</a>
       <a href="#amps">Amps</a>
@@ -772,7 +957,7 @@
               <li>The list will be updated regularly, but there could be a lag after a sale. Feel free to ask if an item
                 is still around.</li>
               <li>The gear is stored off-site at a location unsuitable for visitors. On request, an item can be
-                retreived and viewed at NSW 2774 (base of the Blue Mountains). Not the most efficient
+                retrieved and viewed at NSW 2774 (base of the Blue Mountains). Not the most efficient
                 system but it works. Given this, please <strong style="color:var(--text)">contact me soon as
                   possible</strong> if there's a change of plan.</li>
               <li>BYO guitar for testing amps, I'll provide the cab and cables.</li>
@@ -788,7 +973,7 @@
             <ul>
               <li>I believe the prices are fair, and are therefore firm. I'm in no rush, so if something
                 isn't selling I'll either reduce the price periodically or keep it.</li>
-              <li>I do not accept Paypal. <u>EFT or cash only</u>. I'll knock 2.5% off for cash.</li>
+              <li>I do not accept PayPal. <u>EFT or cash only</u>. I'll knock 2.5% off for cash.</li>
               <li>A 20% non-refundable deposit will be required to hold an item for a few weeks.</li>
               <li>AUD for all.</li>
             </ul>
@@ -872,7 +1057,7 @@
           <p>I'm a recording industry professional and lifelong gearhead who's finally downsizing. Reverb, eBay and
             Gumtree have been frustrating and scammy so I figured I'd try out this
             approach.</p>
-          <p>Even if it takes longer, I'm far more interested in finding the right buyer than being a salesmen. Shout
+          <p>Even if it takes longer, I'm far more interested in finding the right buyer than being a salesman. Shout
             out if you're a genuine, solid dude looking for a new toy and we can talk shop.
           </p>
         </div>
@@ -885,7 +1070,7 @@
         assess for yourself.</p>
 
       <div class="tablewrap">
-        <table>
+        <table aria-label="Amplifiers for sale">
           <thead>
             <tr>
               <th scope="col">Item</th>
@@ -923,7 +1108,7 @@
                     decoding='async'></a></td>
               <td data-label='Pics'><span class='none'>&ndash;</span></td>
               <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Cean and serviced by Brad @ BGG 4 x EL34, crushing. Late 2000's I
+              <td class='notes' data-label='Notes'>Clean and serviced by Brad @ BGG 4 x EL34, crushing. Late 2000s I
                 believe.</td>
             </tr>
             <tr class='sold'>
@@ -1062,7 +1247,7 @@
               <td data-label='Pics'><span class='none'>&ndash;</span></td>
               <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
               <td class='notes' data-label='Notes'>2016 model. Under instruction from Dave this was upgraded to the
-                latest specs including 3-way structure switch for BE channel and clean channel convered to SS-100 /
+                latest specs including 3-way structure switch for BE channel and clean channel converted to SS-100 /
                 Fender specs. 50/100W switch added by Dave.</td>
             </tr>
             <tr>
@@ -1466,7 +1651,7 @@
       <p>All are working well, with any <u>known issues</u> noted. In-person inspection is highly encouraged to
         assess for yourself.</p>
       <div class="tablewrap">
-        <table>
+        <table aria-label="Speaker cabinets for sale">
           <thead>
             <tr>
               <th scope="col">Item</th>
@@ -1711,8 +1896,18 @@
       <p>All come with a hard case unless noted, and are playing well. <u>Known issues</u> are noted, but in-person
         inspection is highly encouraged to assess for yourself.</p>
       <div class="tablewrap">
-        <table>
+        <table aria-label="Guitars for sale">
           <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Price</th>
+              <th scope="col">Video</th>
+              <th scope="col">Pics</th>
+              <th scope="col">Shipping</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
             <tr>
               <td class='item' data-label='Item'>Gibson ES-345 1959</td>
               <td class='price' data-label='Price'>$40,000</td>
@@ -1919,7 +2114,7 @@
                     src='https://i.postimg.cc/XJcvqQXt/view-image3.png' alt='' width='22' height='16' loading='lazy'
                     decoding='async'></a></td>
               <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>A beauty. Early 1950's style Tele blackguard build. Musikraft quarter
+              <td class='notes' data-label='Notes'>A beauty. Early 50s style Tele blackguard build. Musikraft quarter
                 sawn maple, 10” radius, 6150 frets (med jumbo) - med chunky, not huge. Lightweight,
                 resonant MJT aged vintage 100% nitro lacquer body (1.73kg), Ash, butterscotch blonde. Glendale saddles.
                 Quality hardware. Not 100% sure on the pickups, memory says a Fender Nocaster Flatpole Alnico III bridge
@@ -2000,10 +2195,10 @@
               <td data-label='Video'><span class='none'>&ndash;</span></td>
               <td data-label='Pics'><span class='none'>&ndash;</span></td>
               <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>1990's, scratches on front, structurally strong and big loud tone.
+              <td class='notes' data-label='Notes'>1990s, scratches on front, structurally strong and big loud tone.
                 Plays ok, but needs a good setup.</td>
             </tr>
-            </tbody>
+          </tbody>
         </table>
       </div>
     </section>
@@ -2013,7 +2208,7 @@
       <p>All in good functional condition, with any <u>known issues</u> noted. Many of the pedals have velcro on bottom.
         In-person inspection is highly encouraged.</p>
       <div class="tablewrap">
-        <table>
+        <table aria-label="Pedals and other equipment for sale">
           <thead>
             <tr>
               <th scope="col">Item</th>
@@ -2155,7 +2350,7 @@
               <td data-label='Video'><span class='none'>&ndash;</span></td>
               <td data-label='Pics'><span class='none'>&ndash;</span></td>
               <td data-label='Shipping'><span class='pill post'>POST</span></td>
-              <td class='notes' data-label='Notes'>Gilmour in a pedal No box.</td>
+              <td class='notes' data-label='Notes'>Gilmour in a pedal, no box.</td>
             </tr>
             <tr>
               <td class='item' data-label='Item'>Retro-Sonic Compressor</td>
@@ -2380,9 +2575,20 @@
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
   <script>
-    // Smooth scrolling (Lenis) for page, nav links and TOP button
+    // Smooth scrolling with a native fallback if Lenis is unavailable or motion is reduced.
     (function () {
-      if (!window.Lenis) return;
+      var btn = document.querySelector('.totop');
+      var reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!window.Lenis || reduceMotion) {
+        if (btn) {
+          btn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+          });
+        }
+        return;
+      }
 
       var lenis = new Lenis({
         duration: 1.2,
@@ -2396,7 +2602,6 @@
       }
       requestAnimationFrame(raf);
 
-      var btn = document.querySelector('.totop');
       if (btn) {
         btn.addEventListener('click', function () { lenis.scrollTo(0); });
       }
@@ -2414,11 +2619,20 @@
     // Accordion: one open at a time, smooth, click anywhere on a card to toggle
     (function () {
       var cards = document.querySelectorAll('.card');
+      var reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       function animateBody(card, opening) {
         var body = card.querySelector('.card-body');
         if (card._anim) card._anim.cancel();
         if (opening) card.open = true;
+
+        if (reduceMotion || typeof body.animate !== 'function') {
+          card.open = opening;
+          body.style.overflow = '';
+          card._anim = null;
+          return;
+        }
 
         var cs = getComputedStyle(body);
         var full = body.offsetHeight;
