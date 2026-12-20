@@ -110,7 +110,7 @@
       flex: none;
       color: var(--muted);
       text-decoration: none;
-      font: 600 14px var(--head);
+      font: 600 18px var(--head);
       letter-spacing: .1em;
       text-transform: uppercase;
       padding: 12px 12px;
@@ -1039,11 +1039,10 @@
     }
 
     /* ---- sold cards (class "sold" is added by the Excel formula when the price is SOLD) ----
-       they move to the end of the list, the picture goes grey, a SOLD banner sits across the
+       they stay in their place in the list, the picture goes grey, a SOLD banner sits across the
        bottom of the picture, and the price line is hidden. The name stays as it is. */
     .gear.sold {
-      --sold-bar: rgba(154, 42, 42, .92);
-      order: 1
+      --sold-bar: rgba(154, 42, 42, .92)
     }
 
     .gear.sold .gear-img img,
@@ -1160,6 +1159,9 @@
     }
 
     .lb-top {
+      position: relative;
+      flex: none;
+      display: flex;
       flex: none;
       display: flex;
       align-items: center;
@@ -1257,10 +1259,14 @@
     }
 
     .lb-count {
-      flex: none;
-      text-align: center;
-      padding: 6px 0 10px;
+      position: absolute;
+      left: 50%;
+      top: 14px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      padding: 0;
       font: 600 15px var(--head);
+      line-height: 46px;
       letter-spacing: .16em;
       color: var(--muted)
     }
@@ -1323,7 +1329,9 @@
       flex: none;
       width: 100%;
       max-width: 900px;
-      margin: 0 auto;
+      /* the 34px at the bottom is the space the counter used to take, which keeps the photo in the same place;
+         the script then lifts this panel up so it sits just under the photo */
+      margin: 0 auto 34px;
       padding: 0 max(18px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-bottom));
       max-height: 38vh;
       max-height: 38dvh;
@@ -1356,12 +1364,169 @@
       margin: 0
     }
 
+    /* ---- lightbox: TERMS pill, clickable shipping pill, and the Key popup ---- */
+    .lb-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .pill.terms {
+      color: var(--accent);
+      background: rgba(146, 164, 177, .1);
+      border-color: rgba(146, 164, 177, .4);
+      text-decoration: none
+    }
+
+    .lb-pills .pill {
+      cursor: pointer;
+      transition: transform .15s ease
+    }
+
+    .lb-pills .pill:hover,
+    .lb-pills .pill:focus-visible {
+      transform: scale(1.15)
+    }
+
+    .lb-pills .pill:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px
+    }
+
+    .lb-pop {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, .72);
+      cursor: pointer;
+      animation: lb-in .15s ease
+    }
+
+    .lb-pop[hidden] {
+      display: none
+    }
+
+    .lb-pop-box {
+      position: relative;
+      width: min(460px, 100%);
+      box-shadow: 0 14px 44px rgba(0, 0, 0, .65)
+    }
+
+    .lb-pop-box .key {
+      margin: 0;
+      border-color: var(--accent)
+    }
+
+    .lb-pop-x {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 38px;
+      height: 38px;
+      color: #fff;
+      border-color: rgba(255, 255, 255, .5);
+      background: rgba(255, 255, 255, .12)
+    }
+
+    /* video slide: the main photo, dimmed, with a play button and label. Clicking loads the YouTube player in its place. */
+    .lb-play {
+      --btn-w: 92px;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font: inherit;
+      color: #fff;
+      background: rgba(0, 0, 0, .5);
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .lb-play[hidden] {
+      display: none
+    }
+
+    .lb-play svg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--btn-w);
+      height: auto;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 4px 16px rgba(0, 0, 0, .6));
+      transition: transform .15s ease
+    }
+
+    .lb-play-text {
+      position: absolute;
+      left: 0;
+      right: 0;
+      /* sits just under the button, which stays exactly in the centre */
+      top: calc(50% + var(--btn-w) * 24 / 68 + 12px);
+      text-align: center;
+      font: 600 20px/1 var(--head);
+      letter-spacing: .16em;
+      text-indent: .16em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, .8)
+    }
+
+    .lb-play .bg {
+      fill: #e62117;
+      transition: fill .15s
+    }
+
+    .lb-play:hover svg,
+    .lb-play:focus-visible svg {
+      transform: translate(-50%, -50%) scale(1.12)
+    }
+
+    .lb-play:hover .bg,
+    .lb-play:focus-visible .bg {
+      fill: #ff1a0d
+    }
+
+    .lb-play:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px
+    }
+
+    /* the YouTube player, filling the same space as the photo */
+    .lb-embed {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 6px;
+      background: #000
+    }
+
     .lb-notes {
       margin: 0;
       font-size: 15px;
       line-height: 1.5;
       color: #cfcbc2;
       overflow-wrap: anywhere
+    }
+
+    @media (max-width: 1150px) {
+      .lb-count {
+        position: static;
+        transform: none;
+        line-height: normal;
+        margin-left: auto;
+        text-align: right
+      }
     }
 
     .lb.nophoto .lb-stage,
@@ -1411,6 +1576,14 @@
         font-size: 22px
       }
 
+      .lb-play {
+        --btn-w: 72px
+      }
+
+      .lb-play-text {
+        font-size: 16px
+      }
+
       .lb-notes {
         font-size: 14px
       }
@@ -1419,12 +1592,16 @@
     @media (prefers-reduced-motion: reduce) {
 
       .lb[open],
+      .lb-pop,
       .lb-spin {
         animation: none
       }
 
       .lb-img,
-      .lb-btn {
+      .lb-btn,
+      .lb-play svg,
+      .lb-play .bg,
+      .lb-pills .pill {
         transition: none
       }
     }
@@ -1469,7 +1646,7 @@
   <main class="wrap">
 
     <section id="info" class="page">
-      <h2>Sale Info</h2>
+
       <div class="lead">
         <p>Boring, but please read through this section <em>before</em> reaching out via Messenger - it covers all of
           the housekeeping questions I could think of.
@@ -1585,7 +1762,6 @@
     </section>
 
     <section id="amps" class="page">
-      <h2>Amps</h2>
       <p>All are 240V and working well, with any <u>known issues</u> noted. In-person inspection is highly
         encouraged to assess for yourself. Amp only comes with footswitch if explicity stated. <span
           style="color:var(--price)">5% off for cash.</span></p>
@@ -1866,10 +2042,10 @@
           </div>
         </li>
         <li class='gear'><a class='gear-link'
-            href='https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_0693_main_web.webp' target='_blank'
+            href='https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1064_main_web.webp' target='_blank'
             rel='noopener'
-            data-gallery='https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_0693_main_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9354_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9355_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9356_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9357_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9358_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1033_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1034_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1035_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1036_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9336_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9337_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9338_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9339_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9340_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9341_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9342_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9343_web.webp'><span
-              class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_0693_main_web.webp'
+            data-gallery='https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1064_main_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1065_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1066_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1067_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1068_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1033_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1034_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1035_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1036_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9336_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9337_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9338_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9339_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9340_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9341_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9342_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9343_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9354_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9355_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9356_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9357_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1064_main_web.webp'
                 alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Marshall JMP 1959 Super Lead -
               1972</span><span class='gear-price'>$4,500</span></a>
           <div class='gear-detail' hidden>
@@ -1877,14 +2053,18 @@
             <div class='d-video'><a class='ico' href='https://youtu.be/LIDUlaZXsA4' target='_blank' rel='noopener'
                 aria-label='Play video' title='Play video'><img src='https://photos.antonhagop.com.au/aa_play-video.png'
                   alt='' width='22' height='16' loading='lazy' decoding='async'></a></div>
-            <p class='d-notes'>1972 Super Lead, handwired, stock circuit. Light replaced. Absolute tone demon. Running 2
-              x EL34s for 50W. Serviced by Pete Reynolds. Will ship in road case.</p>
+            <p class='d-notes'>1972 Super Lead, handwired, stock circuit. Serviced by Pete Reynolds who confirmed the
+              original Dagnall transformers (stickers have fallen off over the years_, and yes the round light is
+              actually factory original. Apparently it's rare, but they used what they had when stock was low on the
+              &quot;correct&quot; part. Pete replaced the v1a 330µF cathode cap, two bias filter caps, one main filter
+              can and standby switch. Mustards and almost everything is still original. Box in pretty good shape and
+              she's an absolute tone demon. Running 2 x EL34s for 50W. Will ship in road case.</p>
           </div>
         </li>
         <li class='gear'><a class='gear-link'
             href='https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0965_main_web.webp' target='_blank'
             rel='noopener'
-            data-gallery='https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0965_main_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0966_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0967_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0968_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0969_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0970_web.webp'><span
+            data-gallery='https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0965_main_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0966_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0967_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0968_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0969_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0970_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_7764_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_7774_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_7775_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_7776_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_7777_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_7778_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_7779_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_7780_web.webp'><span
               class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0965_main_web.webp'
                 alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Marshall JMP 1959 Super Lead -
               1980</span><span class='gear-price'>$2,800</span></a>
@@ -1893,8 +2073,8 @@
             <div class='d-video'><a class='ico' href='https://youtu.be/EVAtd71DD5w' target='_blank' rel='noopener'
                 aria-label='Play video' title='Play video'><img src='https://photos.antonhagop.com.au/aa_play-video.png'
                   alt='' width='22' height='16' loading='lazy' decoding='async'></a></div>
-            <p class='d-notes'>Stock. Loud, proud rock n' roll machine. Running 2 x EL34s for 50W. Fan added by some
-              muppet years ago (now disconnected). Serviced by Pete Reynolds.</p>
+            <p class='d-notes'>Stock. Loud, proud rock n' roll machine. Original Dagnall iron. Running 2 x EL34s for
+              50W. Fan added by some muppet years ago (now disconnected). Serviced by Pete Reynolds.</p>
           </div>
         </li>
         <li class='gear'><a class='gear-link'
@@ -1902,22 +2082,26 @@
             rel='noopener'
             data-gallery='https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9374_main_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9362_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9363_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9364_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9365_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9366_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9367_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9368_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9369_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9370_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9371_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9372_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9373_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9375_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9376_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9377_web.webp'><span
               class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9374_main_web.webp'
-                alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Marshall JMP 1986 Smallbox Bass
-              50W - 1971</span><span class='gear-price'>$4,500</span></a>
+                alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Marshall JMP 1986 Bass 50W -
+              1971</span><span class='gear-price'>$4,500</span></a>
           <div class='gear-detail' hidden>
             <div class='d-ship'><span class='pill pack'>PACK</span></div>
             <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=galYPPRlOoU' target='_blank'
                 rel='noopener' aria-label='Play video' title='Play video'><img
                   src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
                   decoding='async'></a></div>
-            <p class='d-notes'>1971. Stock and just gorgeous - the video tells the story way better than words. Serviced
-              by Pete Reynolds.</p>
+            <p class='d-notes'>Stock and just gorgeous smallbox - the video tells the story way better than words.
+              Serviced by Pete Reynolds who needed to do very little, - his words on invoice &quot;Amp is remarkedly
+              original and appears to have been built on the cusp of Plexi to Metal Front amps. Gorgeous.&quot; He noted
+              the original Drake 784-139 output transformer, but the power transformer is a slightly later Drake
+              1202-164 (1973-1976, possibly a warranty replacement at the time). Very special amp, sad to see her go.
+            </p>
           </div>
         </li>
         <li class='gear'><a class='gear-link'
             href='https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0712_main_web.webp' target='_blank'
             rel='noopener'
-            data-gallery='https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0712_main_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0713_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0714_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0715_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0716_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0718_web.webp'><span
+            data-gallery='https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0712_main_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0713_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0714_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0715_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0716_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0718_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_1055_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_1056_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_1057_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_1058_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_1059_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_1060_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_1061_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_1062_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_1063_web.webp'><span
               class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0712_main_web.webp'
                 alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Marshall JMP 2203 -
               1979</span><span class='gear-price'>$3,800</span></a>
@@ -1928,14 +2112,15 @@
                   src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
                   decoding='async'></a></div>
             <p class='d-notes'>Highly desirable 100W master volume model. Running 2 x EL34s for 50W. Timeless rock tone
-              defined. Restored by Brad @ BGG and sounds every bit as good as you think it does.</p>
+              defined, as the video showcases. Original Dagnall iron, one hole on rear from years back. New knobs. Full
+              restoration by Brad @ BGG.</p>
           </div>
         </li>
         <li class='gear'><a class='gear-link'
-            href='https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9597_main_web.webp' target='_blank'
+            href='https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_1069_main_web.webp' target='_blank'
             rel='noopener'
-            data-gallery='https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9597_main_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9379_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9380_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9381_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9382_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9383_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9384_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9385_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9386_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9387_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9388_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9389_web.webp'><span
-              class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9597_main_web.webp'
+            data-gallery='https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_1069_main_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_1069_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_1070_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_1071_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_1072_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_1073_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_1074_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_1075_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9379_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9380_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9381_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9382_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9383_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9384_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9385_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9386_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9387_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9388_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9389_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_1069_main_web.webp'
                 alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Marshall JCM800 2203 -
               1982</span><span class='gear-price'>$3,000</span></a>
           <div class='gear-detail' hidden>
@@ -1943,8 +2128,8 @@
             <div class='d-video'><a class='ico' href='https://youtu.be/pn4ifGZzwHc' target='_blank' rel='noopener'
                 aria-label='Play video' title='Play video'><img src='https://photos.antonhagop.com.au/aa_play-video.png'
                   alt='' width='22' height='16' loading='lazy' decoding='async'></a></div>
-            <p class='d-notes'>100W horizontal input model running 2 x EL34s for 50W. A little louder and more
-              aggressive than the JMP 2203 listed above. Worthy of the reputation.</p>
+            <p class='d-notes'>100W horizontal input model running 2 x EL34s for 50W. Original Dagnall iron and more
+              than worthy of the reputation.</p>
           </div>
         </li>
         <li class='gear'><a class='gear-link'
@@ -2085,7 +2270,7 @@
           <div class='gear-detail' hidden>
             <div class='d-ship'><span class='pill pack'>PACK</span></div>
             <p class='d-notes'>90s 2-channel classic - THE Recto sound. Tolex is a bit battle scarred, nothing super
-              ugly. Serviced and performing well. Comes in flightt case with footswitch.</p>
+              ugly. Serviced and performing well. Comes in flight case with footswitch.</p>
           </div>
         </li>
         <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/Peavey_5150_IMG_0632_web.webp'
@@ -2125,10 +2310,10 @@
               OG footswitch.</p>
           </div>
         </li>
-        <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/Vox_AC30_1965_0960_main_web.webp'
+        <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/Vox_AC30_1965_0960_main2_web.webp'
             target='_blank' rel='noopener'
-            data-gallery='https://photos.antonhagop.com.au/Vox_AC30_1965_0960_main_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0938_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0939_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0940_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0941_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0942_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0943_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0944_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0945_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0946_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0947_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0948_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0949_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0950_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0952_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0953_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0954_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0955_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0956_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0957_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0958_web.webp'><span
-              class='gear-img'><img src='https://photos.antonhagop.com.au/Vox_AC30_1965_0960_main_web.webp' alt=''
+            data-gallery='https://photos.antonhagop.com.au/Vox_AC30_1965_0960_main2_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0939_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0940_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0941_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0942_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0943_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0944_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0945_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0946_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0947_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0948_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0949_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0950_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0952_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0953_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0954_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0955_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0956_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0957_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0958_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Vox_AC30_1965_0960_main2_web.webp' alt=''
                 loading='lazy' decoding='async'></span><span class='gear-name'>Vox AC30/6 Top Boost - 1965</span><span
               class='gear-price'>$5,500</span></a>
           <div class='gear-detail' hidden>
@@ -2141,13 +2326,12 @@
                   alt='' width='22' height='16' loading='lazy' decoding='async'></a></div>
             <p class='d-notes'>Genuine JMI-era AC30, used on many recordings including Powderfinger's Vulture Street
               album. Original Woden transformers and Celestion Grey (same as Blue) speakers. Before my ownership the
-              grille cloth, handles and logo were replaced. Rear panel and S/N plate possibly as well. All the tolex
-              looks good actually, so was possibly all recovered. In the early 2000s I replaced the speaker cable so I
-              could easily run the amp into other cabs, and replaced the original footswitch cable due to damage. In
-              2023 she had an extensive and excellent restoration by Brad @ BGG - there's a 3-part video diary on
-              youtube showcasing his impressive work. Now she's quiet, sounding incredible and ready for many more years
-              of service. You may find a cheaper AC30, but I'm not convinced you'll finding a better-serviced and
-              sounding one!</p>
+              grille cloth, rear panel, serial plate, handles and logo were replaced. All the tolex looks good actually,
+              so was possibly all recovered. In the early 2000s I replaced the speaker cable so I could easily run the
+              amp into other cabs, and replaced the original footswitch cable due to damage. In 2023 she had an
+              extensive and excellent restoration by Brad @ BGG - there's a 3-part video diary on youtube showcasing his
+              impressive work. Now she's quiet, sounding incredible and ready for many more years of service. You may
+              find a cheaper AC30, but I'm not convinced you'll finding a better-serviced and sounding one.</p>
           </div>
         </li>
         <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/Wizard_MCii_IMG_0643_main_web.webp'
@@ -2189,7 +2373,7 @@
     </section>
 
     <section id="cabs" class="page">
-      <h2>Cabs</h2>
+
       <p>All are working well, with any <u>known issues</u> noted. In-person inspection is highly encouraged to
         assess for yourself. <span style="color:var(--price)">5% off for cash.</span></p>
       <ul class="gear-grid">
@@ -2538,6 +2722,7 @@
   <dialog id="lightbox" class="lb" aria-label="Photo viewer" data-lenis-prevent>
     <div class="lb-top">
       <div class="lb-title"></div>
+      <div class="lb-count" aria-live="polite"></div>
       <button type="button" class="lb-btn lb-close" aria-label="Close photo viewer">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6 6l12 12M18 6L6 18" />
@@ -2552,6 +2737,13 @@
       </button>
       <figure class="lb-fig">
         <img class="lb-img" alt="" draggable="false">
+        <button type="button" class="lb-play" hidden>
+          <svg viewBox="0 0 68 48" aria-hidden="true">
+            <rect class="bg" x="1" y="1" width="66" height="46" rx="13" />
+            <path d="M27 14l19 10-19 10z" fill="#fff" />
+          </svg>
+          <span class="lb-play-text"></span>
+        </button>
         <div class="lb-spin" aria-hidden="true"></div>
         <p class="lb-err">Sorry, this photo couldn&rsquo;t be loaded.</p>
       </figure>
@@ -2561,14 +2753,27 @@
         </svg>
       </button>
     </div>
-    <div class="lb-count" aria-live="polite"></div>
     <div class="lb-info">
       <div class="lb-meta">
         <span class="lb-price"></span>
-        <span class="lb-ship"></span>
+        <span class="lb-pills">
+          <span class="lb-ship"></span>
+          <a class="pill terms" href="#info" target="_blank" rel="noopener"
+            aria-label="Terms - opens Sale Info in a new tab">TERMS</a>
+        </span>
         <span class="lb-videos"></span>
       </div>
       <p class="lb-notes"></p>
+    </div>
+    <div class="lb-pop" hidden>
+      <div class="lb-pop-box" role="dialog" aria-modal="true" aria-label="Key">
+        <button type="button" class="lb-btn lb-pop-x" aria-label="Close key">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <div class="lb-pop-body"></div>
+      </div>
     </div>
   </dialog>
 
@@ -2588,7 +2793,113 @@
       var shipEl = dlg.querySelector('.lb-ship');
       var videosEl = dlg.querySelector('.lb-videos');
       var notesEl = dlg.querySelector('.lb-notes');
+      var pop = dlg.querySelector('.lb-pop');
+      var popBody = dlg.querySelector('.lb-pop-body');
+      var popFrom = null;
+      var play = dlg.querySelector('.lb-play');
+      var playText = dlg.querySelector('.lb-play-text');
+      var fig = dlg.querySelector('.lb-fig');
+      var embed = null;
+
+      // YouTube address -> video id (and optional start time); null if it isn't a YouTube video
+      function ytInfo(u) {
+        try {
+          var url = new URL(u);
+          var h = url.hostname.replace(/^(www|m)\./, '');
+          var id = '';
+          if (h === 'youtu.be') id = url.pathname.slice(1).split('/')[0];
+          else if (h === 'youtube.com' || h === 'youtube-nocookie.com') {
+            if (url.pathname === '/watch') id = url.searchParams.get('v') || '';
+            else {
+              var m = url.pathname.match(/^\/(?:embed|shorts|live|v)\/([\w-]{11})/);
+              if (m) id = m[1];
+            }
+          }
+          if (!/^[\w-]{11}$/.test(id)) return null;
+          var t = url.searchParams.get('t') || url.searchParams.get('start') || '';
+          var start = 0;
+          if (/^\d+$/.test(t)) start = +t;
+          else {
+            var p = t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/);
+            if (p) start = (+p[1] || 0) * 3600 + (+p[2] || 0) * 60 + (+p[3] || 0);
+          }
+          return { id: id, start: start };
+        } catch (err) { return null; }
+      }
+
+      // remove the YouTube player (this also stops the sound)
+      function clearEmbed() {
+        if (embed) { embed.remove(); embed = null; }
+      }
+
+      // load the YouTube player over the current (video) slide and start it
+      function startVideo() {
+        var cur = list[idx];
+        if (!cur || !cur.href) return;
+        var y = ytInfo(cur.href);
+        if (!y) { window.open(cur.href, '_blank', 'noopener'); return; }
+        clearEmbed();
+        embed = document.createElement('iframe');
+        embed.className = 'lb-embed';
+        embed.src = 'https://www.youtube-nocookie.com/embed/' + y.id +
+          '?autoplay=1&rel=0&playsinline=1' + (y.start ? '&start=' + y.start : '');
+        embed.title = name + ' - video';
+        embed.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+        embed.allowFullscreen = true;
+        embed.referrerPolicy = 'strict-origin-when-cross-origin';
+        fig.appendChild(embed);
+        play.hidden = true;
+      }
+      play.addEventListener('click', startVideo);
+
+      // the small video icons next to the price: jump to that video's slide and play it there
+      videosEl.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a');
+        if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var icons = Array.prototype.slice.call(videosEl.querySelectorAll('a'));
+        var slots = [];
+        list.forEach(function (s, k) { if (s.href) slots.push(k); });
+        var k = slots[icons.indexOf(a)];
+        if (k === undefined || !ytInfo(list[k].href)) return; // not a YouTube video: open the link as before
+        e.preventDefault();
+        show(k);
+        startVideo();
+      });
+      // list = the slides: each is { src: photo address, href: video address (video slides only) }
       var list = [], idx = 0, name = '', token = 0;
+
+      // Key popup: a copy of the Key box from the Sale Info page, so the two always match
+      function setBehindInert(on) {
+        Array.prototype.forEach.call(dlg.children, function (c) {
+          if (c !== pop) c.inert = on;
+        });
+      }
+      function openKey(from) {
+        var key = document.querySelector('#info .key');
+        if (!key) return;
+        popBody.innerHTML = '';
+        popBody.appendChild(key.cloneNode(true));
+        popFrom = from;
+        setBehindInert(true);
+        pop.hidden = false;
+        pop.querySelector('.lb-pop-x').focus();
+      }
+      function closeKey() {
+        if (pop.hidden) return;
+        pop.hidden = true;
+        setBehindInert(false);
+        if (popFrom && popFrom.isConnected) popFrom.focus();
+      }
+      // click anywhere on the popup (including the X) closes it
+      pop.addEventListener('click', function (e) { e.stopPropagation(); closeKey(); });
+      shipEl.addEventListener('click', function (e) {
+        var p = e.target.closest('.pill');
+        if (p) openKey(p);
+      });
+      shipEl.addEventListener('keydown', function (e) {
+        var p = e.target.closest('.pill');
+        if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openKey(p); }
+      });
 
       // copy the card's details into the panel under the photo
       function fill(card) {
@@ -2598,6 +2909,11 @@
         }
         priceEl.textContent = card.querySelector('.gear-price').textContent.trim();
         shipEl.innerHTML = part('.d-ship');
+        Array.prototype.forEach.call(shipEl.querySelectorAll('.pill'), function (p) {
+          p.setAttribute('role', 'button');
+          p.setAttribute('tabindex', '0');
+          p.setAttribute('aria-haspopup', 'dialog');
+        });
         videosEl.innerHTML = part('.d-video');
         notesEl.innerHTML = part('.d-notes');
         info.scrollTop = 0;
@@ -2607,7 +2923,25 @@
       function fit() {
         dlg.style.setProperty('--lb-info', info.offsetHeight + 'px');
       }
-      window.addEventListener('resize', function () { if (dlg.open) fit(); });
+
+      // lift the text panel up so it sits just under the photo (the photo itself does not move)
+      var TUCK_GAP = 18; // px between the bottom of the photo and the price line (change this number to adjust)
+      function tuck() {
+        info.style.transform = '';
+        if (!list.length) return;
+        var f = fig.getBoundingClientRect();
+        if (!f.height) return;
+        var lift = stage.getBoundingClientRect().bottom - f.bottom - TUCK_GAP;
+        lift = Math.max(lift, -20); // never push the panel more than 20px down
+        if (Math.round(lift) !== 0) info.style.transform = 'translateY(' + Math.round(-lift) + 'px)';
+      }
+      img.addEventListener('load', tuck);
+
+      window.addEventListener('resize', function () {
+        if (!dlg.open) return;
+        fit();
+        requestAnimationFrame(tuck);
+      });
 
       function show(i) {
         var n = list.length;
@@ -2618,11 +2952,21 @@
         img.classList.remove('ready');
         count.textContent = (idx + 1) + ' / ' + n;
 
+        var cur = list[idx];
+        clearEmbed();
         var im = new Image();
         im.onload = function () {
           if (t !== token) return;
           img.src = im.src;
-          img.alt = name + ' - photo ' + (idx + 1) + ' of ' + n;
+          requestAnimationFrame(tuck);
+          if (cur.href) {
+            playText.textContent = cur.label;
+            play.hidden = !!embed;
+            img.alt = name + ' - video';
+          } else {
+            play.hidden = true;
+            img.alt = name + ' - photo ' + (idx + 1) + ' of ' + n;
+          }
           dlg.classList.remove('loading');
           img.classList.add('ready');
         };
@@ -2630,12 +2974,13 @@
           if (t !== token) return;
           dlg.classList.remove('loading');
           dlg.classList.add('error');
+          play.hidden = true;
         };
-        im.src = list[idx];
+        im.src = cur.src;
 
         if (n > 1) {
           [idx + 1, idx - 1].forEach(function (j) {
-            new Image().src = list[(j + n) % n];
+            new Image().src = list[(j + n) % n].src;
           });
         }
       }
@@ -2646,7 +2991,21 @@
         var a = e.target.closest && e.target.closest('.gear-link');
         if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         var card = a.closest('.gear');
-        list = (a.getAttribute('data-gallery') || '').split(/\s+/).filter(Boolean);
+        var urls = (a.getAttribute('data-gallery') || '').split(/\s+/).filter(Boolean);
+        list = urls.map(function (u) { return { src: u }; });
+        // items with a video get one extra slide per video at the end: the main photo with a play button
+        if (urls.length) {
+          var vids = card.querySelectorAll('.gear-detail .d-video a');
+          Array.prototype.forEach.call(vids, function (v, i) {
+            list.push({
+              src: urls[0],
+              href: v.getAttribute('href'),
+              label: vids.length > 1 ? 'WATCH VIDEO ' + (i + 1) : 'WATCH VIDEO'
+            });
+          });
+        }
+        play.hidden = true;
+        clearEmbed();
         e.preventDefault();
         name = card.querySelector('.gear-name').textContent.trim();
         title.textContent = name;
@@ -2654,6 +3013,8 @@
         dlg.classList.toggle('single', list.length < 2);
         dlg.classList.toggle('nophoto', !list.length);
         document.documentElement.classList.add('lb-open');
+        pop.hidden = true;
+        setBehindInert(false);
         if (window.gearLenis && window.gearLenis.stop) window.gearLenis.stop();
         dlg.showModal();
         fit();
@@ -2670,6 +3031,11 @@
       });
 
       dlg.addEventListener('keydown', function (e) {
+        if (!pop.hidden) {
+          // while the Key popup is open, Esc closes only the popup and the arrow keys do nothing
+          if (e.key === 'Escape') { e.preventDefault(); closeKey(); }
+          return;
+        }
         if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
         else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
         else if (e.key === 'Home') { e.preventDefault(); if (list.length) show(0); }
@@ -2687,7 +3053,14 @@
         if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
       }, { passive: true });
 
+      dlg.addEventListener('cancel', function (e) {
+        if (!pop.hidden) { e.preventDefault(); closeKey(); }
+      });
+
       dlg.addEventListener('close', function () {
+        pop.hidden = true;
+        setBehindInert(false);
+        clearEmbed();
         token++;
         img.removeAttribute('src');
         img.classList.remove('ready');
