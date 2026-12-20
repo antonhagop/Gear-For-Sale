@@ -946,6 +946,138 @@
       border-color: var(--accent)
     }
 
+    /* ---- Amps and Cabs: picture grid ---- */
+    .gear-grid {
+      /* two settings you can change:
+         --thumb-ratio : shape of the grid pictures (4 / 3 wide, 1 / 1 square, 3 / 2 wider)
+         --thumb-fit   : cover = fills the box and crops edges, contain = shows the whole photo */
+      --thumb-ratio: 4 / 3;
+      --thumb-fit: cover;
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px 14px
+    }
+
+    .gear {
+      margin: 0;
+      min-width: 0
+    }
+
+    .gear-link {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 8px;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      text-decoration: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .18s, border-color .18s, transform .18s
+    }
+
+    .gear-link:hover,
+    .gear-link:focus-visible {
+      background: var(--surface);
+      border-color: var(--accent);
+      transform: translateY(-2px)
+    }
+
+    .gear-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px
+    }
+
+    .gear-img {
+      display: block;
+      aspect-ratio: var(--thumb-ratio);
+      overflow: hidden;
+      border-radius: 7px;
+      background: var(--surface2)
+    }
+
+    .gear-img img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: var(--thumb-fit);
+      transition: transform .35s ease, filter .18s
+    }
+
+    .gear-link:hover .gear-img img,
+    .gear-link:focus-visible .gear-img img {
+      transform: scale(1.04);
+      filter: brightness(1.08)
+    }
+
+    .gear-name {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+      margin-top: 10px;
+      font: 600 16px/1.35 var(--body);
+      color: var(--text)
+    }
+
+    .gear-price {
+      display: block;
+      margin-top: 2px;
+      font: 600 19px var(--head);
+      letter-spacing: .02em;
+      color: var(--price);
+      font-variant-numeric: tabular-nums
+    }
+
+    @media (max-width: 1000px) {
+      .gear-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+    }
+
+    @media (max-width: 680px) {
+      .gear-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 8px
+      }
+
+      .gear-link {
+        padding: 6px
+      }
+
+      .gear-name {
+        font-size: 14px;
+        margin-top: 8px
+      }
+
+      .gear-price {
+        font-size: 17px
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .gear-link,
+      .gear-img img {
+        transition: none
+      }
+
+      .gear-link:hover,
+      .gear-link:focus-visible,
+      .gear-link:hover .gear-img img,
+      .gear-link:focus-visible .gear-img img {
+        transform: none
+      }
+    }
+
     /* ---- photo viewer (lightbox) ---- */
     html.lb-open {
       overflow: hidden
@@ -1031,8 +1163,9 @@
     .lb-img {
       display: block;
       max-width: 100%;
-      max-height: calc(100vh - 124px);
-      max-height: calc(100dvh - 124px);
+      /* --lb-info is set by the script to the height of the text panel below the photo */
+      max-height: calc(100vh - var(--lb-info, 150px) - 120px);
+      max-height: calc(100dvh - var(--lb-info, 150px) - 120px);
       width: auto;
       height: auto;
       object-fit: contain;
@@ -1087,7 +1220,7 @@
     .lb-count {
       flex: none;
       text-align: center;
-      padding: 8px 0 16px;
+      padding: 6px 0 10px;
       font: 600 15px var(--head);
       letter-spacing: .16em;
       color: var(--muted)
@@ -1146,6 +1279,61 @@
       right: max(18px, env(safe-area-inset-right))
     }
 
+    /* text panel under the photo: price, shipping, videos, description */
+    .lb-info {
+      flex: none;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 max(18px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-bottom));
+      max-height: 38vh;
+      max-height: 38dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain
+    }
+
+    .lb-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 4px 0 8px
+    }
+
+    .lb-price {
+      font: 600 26px var(--head);
+      letter-spacing: .02em;
+      color: var(--price)
+    }
+
+    .lb-videos {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .lb-videos a.ico,
+    .lb-videos a.ico+a.ico {
+      margin: 0
+    }
+
+    .lb-notes {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #cfcbc2;
+      overflow-wrap: anywhere
+    }
+
+    .lb.nophoto .lb-stage,
+    .lb.nophoto .lb-count {
+      display: none
+    }
+
+    .lb.nophoto .lb-info {
+      margin: auto
+    }
+
     .lb.single .lb-nav,
     .lb.single .lb-count {
       display: none
@@ -1178,6 +1366,14 @@
 
       .lb-title {
         font-size: 16px
+      }
+
+      .lb-price {
+        font-size: 22px
+      }
+
+      .lb-notes {
+        font-size: 14px
       }
     }
 
@@ -1355,861 +1551,800 @@
         encouraged to assess for yourself. Amp only comes with footswitch if explicity stated. <span
           style="color:var(--price)">5% off for cash.</span></p>
 
-      <div class="tablewrap" tabindex="0" role="region" aria-label="Amplifiers">
-        <table aria-label="Amplifiers for sale">
-          <thead>
-            <tr>
-              <th scope="col">Item</th>
-              <th scope="col">Price</th>
-              <th scope="col">Video</th>
-              <th scope="col">Pics</th>
-              <th scope="col">Shipping</th>
-              <th scope="col">Notes</th>
-            </tr>
-          </thead>
-          <tbody>
+      <ul class="gear-grid">
 
-            <!-- ****** START AMP LIST ****** -->
+        <!-- ****** START AMP LIST ****** -->
 
-            <tr>
-              <td class='item' data-label='Item'>Bogner Ecstasy 101B - 1997</td>
-              <td class='price' data-label='Price'>$3,800</td>
-              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=6rqmk-5mFjA' target='_blank'
-                  rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a><a class='ico'
-                  href='https://www.youtube.com/watch?v=RqA8LgyYU40' target='_blank' rel='noopener'
-                  aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0567_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0567_main_web.webp https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0568_web.webp https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0569_web.webp https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0570_web.webp https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0571_web.webp https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0572_web.webp https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0573_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>Metal grille option. 4 x EL34, with sturdy and professional
-                custom footswitch. Majestic tones and super versatile. Videos are actually of a later year XTC we
-                had, but the tones are much the same. **Update - I recently discovered the footswitch cable was
-                damaged. It's currently with my tech who is replacing the jacks for something sturdier. Amp is ready
-                for sale f you're keen though. You can either wait for the cable before purchasing the amp, or I can
-                post you the cable when it's done.**</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Bogner Helios 50</td>
-              <td class='price' data-label='Price'>$3,600</td>
-              <td data-label='Video'><a class='ico' href='https://youtu.be/z5krLMosAOk?si=TkMhsle-rMVQE3XP'
-                  target='_blank' rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Bogner_Helios_IMG_0586_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Bogner_Helios_IMG_0586_main_web.webp https://photos.antonhagop.com.au/Bogner_Helios_IMG_0587_web.webp https://photos.antonhagop.com.au/Bogner_Helios_IMG_0588_web.webp https://photos.antonhagop.com.au/Bogner_Helios_IMG_0589_web.webp https://photos.antonhagop.com.au/Bogner_Helios_IMG_0590_web.webp https://photos.antonhagop.com.au/Bogner_Helios_IMG_0591_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>Near mint. The most Marshally Bogner, clean to high gain and
-                super fun to play. This amp did not come with a footswitch from the factory.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Bogner Uberschall Rev Blue</td>
-              <td class='price' data-label='Price'>$3,800</td>
-              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=eoYfea_AT88' target='_blank'
-                  rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0574_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0574_main_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0575_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0576_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0577_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0578_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0579_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Serviced by Brad @ BGG. 4 x EL34, crushing. Late 2000s I believe,
-                pretty clean. With OG footswitch.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Bogner Uberschall Ultra</td>
-              <td class='price' data-label='Price'>$5,600</td>
-              <td data-label='Video'><a class='ico' href='https://youtu.be/6Xe_h_7748g?si=mhZIRrdbv37783IF'
-                  target='_blank' rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Bogner_Uber-Ultra_IMG_0580_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Bogner_Uber-Ultra_IMG_0580_main_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Ultra_IMG_0581_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Ultra_IMG_0582_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Ultra_IMG_0583_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Ultra_IMG_0584_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Ultra_IMG_0585_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>As new, 2023. Will scare small children. In OG box with
-                footswitch. Clean to crushing metal.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Diezel Herbert MkIII</td>
-              <td class='price' data-label='Price'>$4,200</td>
-              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=YLW2WGEODLc' target='_blank'
-                  rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a><a class='ico'
-                  href='https://www.youtube.com/watch?v=myVbMZaDsvA' target='_blank' rel='noopener'
-                  aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Diezel_HerbMkIII_IMG_0637_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Diezel_HerbMkIII_IMG_0637_main_web.webp https://photos.antonhagop.com.au/Diezel_HerbMkIII_IMG_0638_web.webp https://photos.antonhagop.com.au/Diezel_HerbMkIII_IMG_0639_web.webp https://photos.antonhagop.com.au/Diezel_HerbMkIII_IMG_0640_web.webp https://photos.antonhagop.com.au/Diezel_HerbMkIII_IMG_0641_web.webp https://photos.antonhagop.com.au/Diezel_HerbMkIII_IMG_0642_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>2022, near mint. KT77s, massive tones, in OG box.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Diezel VH4</td>
-              <td class='price' data-label='Price'>$4,000</td>
-              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=EaV8AjiupDI' target='_blank'
-                  rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a><a class='ico'
-                  href='https://www.youtube.com/watch?v=zy_6DbVf29M' target='_blank' rel='noopener'
-                  aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Diezel_VH4_IMG_0679_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Diezel_VH4_IMG_0679_main_web.webp https://photos.antonhagop.com.au/Diezel_VH4_IMG_0680_web.webp https://photos.antonhagop.com.au/Diezel_VH4_IMG_0681_web.webp https://photos.antonhagop.com.au/Diezel_VH4_IMG_0682_web.webp https://photos.antonhagop.com.au/Diezel_VH4_IMG_0683_web.webp https://photos.antonhagop.com.au/Diezel_VH4_IMG_0684_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Legendary amp and can handle any genre you throw at it. Late
-                2000s I believe, very good condition.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Divided by 13 LDW 17/39</td>
-              <td class='price' data-label='Price'>$2,500</td>
-              <td data-label='Video'><a class='ico' href='https://youtu.be/4bmtbABNqLQ?si=A3FWIuF7FTuMAeN6'
-                  target='_blank' rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/DivBy13_LDW_IMG_0685_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/DivBy13_LDW_IMG_0685_main_web.webp https://photos.antonhagop.com.au/DivBy13_LDW_IMG_0686_web.webp https://photos.antonhagop.com.au/DivBy13_LDW_IMG_0687_web.webp https://photos.antonhagop.com.au/DivBy13_LDW_IMG_0688_web.webp https://photos.antonhagop.com.au/DivBy13_LDW_IMG_0689_web.webp https://photos.antonhagop.com.au/DivBy13_LDW_IMG_0690_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>2006, near mint. Great boutique Marshall tones, serviced by Brad
-                @ BGG who also rewired the (multi-tap) power tranny for 240V - it was not replaced.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Fender Bassman - 1967 blackface</td>
-              <td class='price' data-label='Price'>$2,500</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0618_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0618_main_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0619_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0620_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0621_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0622_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0623_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0624_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_9334_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_9335_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>AB165. Superb blackface cleans, but this is also the Fender to
-                get if you want legit American crunch. 240V Classic Tone replacement power tranny installed, with
-                original 110V unit included. Serviced by Dean at Lucas Miles Amplification.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Fender Tone-Master Custom Shop</td>
-              <td class='price' data-label='Price'>$1,700</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Fender_ToneMaster_IMG_0625_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Fender_ToneMaster_IMG_0625_main_web.webp https://photos.antonhagop.com.au/Fender_ToneMaster_IMG_0626_web.webp https://photos.antonhagop.com.au/Fender_ToneMaster_IMG_0627_web.webp https://photos.antonhagop.com.au/Fender_ToneMaster_IMG_0628_web.webp https://photos.antonhagop.com.au/Fender_ToneMaster_IMG_0629_web.webp https://photos.antonhagop.com.au/Fender_ToneMaster_IMG_0630_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>1990s hand-wired Custom Shop, not the current cheap Tone-Master
-                stuff. Used by Page, Grohl, Sambora etc. Pristine cleans to serious overdrive across the two
-                channels. Versatile, well-made amp. With OG footswitch.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Friedman BE-100</td>
-              <td class='price' data-label='Price'>$3,600</td>
-              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=E5gzSgIPyvU' target='_blank'
-                  rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a><a class='ico'
-                  href='https://www.youtube.com/watch?v=vz28tUEVEZk' target='_blank' rel='noopener'
-                  aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Friedman_BE100_IMG_0606-main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Friedman_BE100_IMG_0606-main_web.webp https://photos.antonhagop.com.au/Friedman_BE100_IMG_0607_web.webp https://photos.antonhagop.com.au/Friedman_BE100_IMG_0608_web.webp https://photos.antonhagop.com.au/Friedman_BE100_IMG_0609_web.webp https://photos.antonhagop.com.au/Friedman_BE100_IMG_0610_web.webp https://photos.antonhagop.com.au/Friedman_BE100_IMG_0611_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>2016 model. Under guidance from Dave this was upgraded to the
-                later spec BE, including 3-way structure switch for BE channel and rawer power amp response. Clean
-                channel tweaked to SS-100 / Fender specs. 50/100W switch added by Dave. It now has the
-                characteristic Marshall crunch and cut, along with legit cleans and modern heavy options thanks to
-                the HBE and SAT modes. In OG box with footswitch.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Friedman Buxom Betty</td>
-              <td class='price' data-label='Price'>$1,900</td>
-              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=UlyVQ3Zqxm0' target='_blank'
-                  rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Friedman_BuxomBetty_IMG_0592_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Friedman_BuxomBetty_IMG_0592_main_web.webp https://photos.antonhagop.com.au/Friedman_BuxomBetty_IMG_0595_web.webp https://photos.antonhagop.com.au/Friedman_BuxomBetty_IMG_0596_web.webp https://photos.antonhagop.com.au/Friedman_BuxomBetty_IMG_0597_web.webp https://photos.antonhagop.com.au/Friedman_BuxomBetty_IMG_0598_web.webp https://photos.antonhagop.com.au/Friedman_BuxomBetty_IMG_0599_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Beautiful Fender tones, loves pedals and nice onboard reverb.
-              </td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Friedman Dirty Shirley</td>
-              <td class='price' data-label='Price'>$2,500</td>
-              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=xTzU3y7uPxo' target='_blank'
-                  rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Friedman_DirtyShirley_IMG_0600_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Friedman_DirtyShirley_IMG_0600_main_web.webp https://photos.antonhagop.com.au/Friedman_DirtyShirley_IMG_0601_web.webp https://photos.antonhagop.com.au/Friedman_DirtyShirley_IMG_0602_web.webp https://photos.antonhagop.com.au/Friedman_DirtyShirley_IMG_0603_web.webp https://photos.antonhagop.com.au/Friedman_DirtyShirley_IMG_0604_web.webp https://photos.antonhagop.com.au/Friedman_DirtyShirley_IMG_0605_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>2021. As new, great all round tones in the Marshall camp. In
-                original box. 40W via 2 x 5881 tubes.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Friedman JJ-100</td>
-              <td class='price' data-label='Price'>$4,500</td>
-              <td data-label='Video'><a class='ico' href='https://youtu.be/qqWi92-n7ss' target='_blank' rel='noopener'
-                  aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Friedman_JJ100_IMG_0612_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Friedman_JJ100_IMG_0612_main_web.webp https://photos.antonhagop.com.au/Friedman_JJ100_IMG_0613_web.webp https://photos.antonhagop.com.au/Friedman_JJ100_IMG_0614_web.webp https://photos.antonhagop.com.au/Friedman_JJ100_IMG_0615_web.webp https://photos.antonhagop.com.au/Friedman_JJ100_IMG_0616_web.webp https://photos.antonhagop.com.au/Friedman_JJ100_IMG_0617_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>2023. As new, superb amp for modern Cantrell tones and much more.
-                In original box with footswitch.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Headfirst MC25</td>
-              <td class='price' data-label='Price'>$1,600</td>
-              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=N1N7bAJgJ2I' target='_blank'
-                  rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Headfirst%20MC25_1_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Headfirst%20MC25_1_main_web.webp https://photos.antonhagop.com.au/Headfirst%20MC25_2_web.webp https://photos.antonhagop.com.au/Headfirst%20MC25_3_web.webp https://photos.antonhagop.com.au/Headfirst%20MC25_4_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>2021. Tidy and compact Wizard Modern Classic II clone. 25W, dual
-                6V6, really cool.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Hiwatt DR103 Custom 100</td>
-              <td class='price' data-label='Price'>$3,400</td>
-              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=FZfV1mdJt2M' target='_blank'
-                  rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Hiwatt_DR103_IMG_0662_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Hiwatt_DR103_IMG_0662_main_web.webp https://photos.antonhagop.com.au/Hiwatt_DR103_IMG_0663_web.webp https://photos.antonhagop.com.au/Hiwatt_DR103_IMG_0664_web.webp https://photos.antonhagop.com.au/Hiwatt_DR103_IMG_0665_web.webp https://photos.antonhagop.com.au/Hiwatt_DR103_IMG_0666_web.webp https://photos.antonhagop.com.au/Hiwatt_DR103_IMG_0667_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>2023. Classic Hiwatt tone, superb build quality, as new. Video is
-                actually of a similar Hiwatt we had (50W combo), but tones are much the same.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Marshall JMP 1959 Super Lead - 1972</td>
-              <td class='price' data-label='Price'>$4,500</td>
-              <td data-label='Video'><a class='ico' href='https://youtu.be/LIDUlaZXsA4' target='_blank' rel='noopener'
-                  aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_0693_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_0693_main_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9354_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9355_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9356_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9357_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9358_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1033_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1034_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1035_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1036_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9336_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9337_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9338_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9339_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>1972 Super Lead, handwired, stock circuit. Light replaced.
-                Absolute tone demon. Running 2 x EL34s for 50W. Serviced by Pete Reynolds. Will ship in road case.
-              </td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Marshall JMP 1959 Super Lead - 1980</td>
-              <td class='price' data-label='Price'>$2,800</td>
-              <td data-label='Video'><a class='ico' href='https://youtu.be/EVAtd71DD5w' target='_blank' rel='noopener'
-                  aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0965_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0965_main_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0966_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0967_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0968_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0969_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0970_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Stock. Loud, proud rock n' roll machine. Running 2 x EL34s for
-                50W. Fan added by some muppet years ago (now disconnected). Serviced by Pete Reynolds.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Marshall JMP 1986 Smallbox Bass 50W - 1971</td>
-              <td class='price' data-label='Price'>$4,500</td>
-              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=galYPPRlOoU' target='_blank'
-                  rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9374_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9374_main_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9362_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9363_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9364_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9365_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9366_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9367_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9368_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9369_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9370_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9371_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9372_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9373_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9375_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9376_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9377_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>1971. Stock and just gorgeous - the video tells the story way
-                better than words. Serviced by Pete Reynolds.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Marshall JMP 2203 - 1979</td>
-              <td class='price' data-label='Price'>$3,800</td>
-              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=46F-a-FfzMw' target='_blank'
-                  rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0712_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0712_main_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0713_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0714_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0715_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0716_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0718_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>Highly desirable 100W master volume model. Running 2 x EL34s for
-                50W. Timeless rock tone defined. Restored by Brad @ BGG and sounds every bit as good as you think it
-                does.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Marshall JMP with Slash AFD mod</td>
-              <td class='price' data-label='Price'>$2,500</td>
-              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=fioPm-0qawc' target='_blank'
-                  rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><span class='none'>&ndash;</span></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>1978 JMP 4-holer with #36 mod done by Stan Holroyd circa 2008.
-                Authentic Appetite tones. Running 2 x EL34s for 50W. Video is quite old and was all about the axe at
-                the time, but it's the same amp.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Marshall JCM800 2203 - 1982</td>
-              <td class='price' data-label='Price'>$3,000</td>
-              <td data-label='Video'><a class='ico' href='https://youtu.be/pn4ifGZzwHc' target='_blank' rel='noopener'
-                  aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9597_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9597_main_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9379_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9380_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9381_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9382_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9383_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9384_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9385_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9386_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9387_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9388_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9389_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>100W horizontal input model running 2 x EL34s for 50W. A little
-                louder and more aggressive than the JMP 2203 listed above. Worthy of the reputation.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Marshall AFD100</td>
-              <td class='price' data-label='Price'>$3,200</td>
-              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=GqqUDK0p6mA' target='_blank'
-                  rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0669_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0669_main_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0670_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0671_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0672_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0673_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0674_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0675_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0676_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0677_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0678_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>Been gigged. Some worn edges, scrapes and marks. No cover,
-                documentation or footswitch included - amp only.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Marshall JCM900 SL-X</td>
-              <td class='price' data-label='Price'>$1,200</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Marshall_SLX_IMG_0698_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Marshall_SLX_IMG_0698_main_web.webp https://photos.antonhagop.com.au/Marshall_SLX_IMG_0699_web.webp https://photos.antonhagop.com.au/Marshall_SLX_IMG_0700_web.webp https://photos.antonhagop.com.au/Marshall_SLX_IMG_0701_web.webp https://photos.antonhagop.com.au/Marshall_SLX_IMG_0702_web.webp https://photos.antonhagop.com.au/Marshall_SLX_IMG_0703_web.webp https://photos.antonhagop.com.au/Marshall_SLX_IMG_0704_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Easily the best of the 900 series and arguably the last good
-                model of the classic Marshall era. Hi/Lo switch on rear removed as the Lo mode can cause problems.
-              </td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Mesa Boogie Mark IIC+ (1984)</td>
-              <td class='price' data-label='Price'>$6,900</td>
-              <td data-label='Video'><a class='ico' href='https://youtu.be/xNFEtz9JSuI' target='_blank' rel='noopener'
-                  aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Boogie_C+_IMG_9619a_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Boogie_C+_IMG_9619a_main_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9615_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9616_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9617_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9618_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9619_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9620_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9621_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9622_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9623_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9624_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9625_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Original SRGX C+ in attractive replacement headshell. Full
-                service by Brad @ BGG.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Mesa Boogie Mark IIC++ rig</td>
-              <td class='price' data-label='Price'>$4,500</td>
-              <td data-label='Video'><a class='ico' href='https://youtu.be/CDODY8UsEgs' target='_blank' rel='noopener'
-                  aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico' href='https://photos.antonhagop.com.au/Boogie_C++_main.webp'
-                  target='_blank' rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Boogie_C++_main.webp https://photos.antonhagop.com.au/Boogie_C++_rear_web.webp https://photos.antonhagop.com.au/Boogie_C++_email_web.webp https://photos.antonhagop.com.au/Boogie_C++_invoice_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>Pretty serious rig that nails classic Metallica tones. Studio
-                Preamp with genuine C++ mod by the legendary Mike Bendinelli at Mesa - documentation included.
-                Paired with a 50/50 power amp and I'll throw in a cheapie Alto parametric EQ (one of the five bands
-                not working) to get closer to album tones. Sturdy 6RU rack case included.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Mesa Boogie Mk III (no stripe)</td>
-              <td class='price' data-label='Price'>$2,600</td>
-              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=nVzNwGlUOnQ' target='_blank'
-                  rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0725_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0725_main_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0726_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0727_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0728_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0729_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0730_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0731_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0732_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_9195_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_9196_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_9197_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_9198_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_9199_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_9200_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>HRGX 1985. Earliest Mark III version, still has the C+ faceplate.
-                Full service by Brad @ BGG. Replacement headshell. C+ tone on a budget.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Mesa Boogie Mk III (blue stripe)</td>
-              <td class='price' data-label='Price'>$2,400</td>
-              <td data-label='Video'><a class='ico' href='https://youtu.be/yBOIXaQ9eXw' target='_blank' rel='noopener'
-                  aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Mesa_MkIII-blue_IMG_0749_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Mesa_MkIII-blue_IMG_0749_main_web.webp https://photos.antonhagop.com.au/Mesa_MkIII-blue_IMG_0750_web.webp https://photos.antonhagop.com.au/Mesa_MkIII-blue_IMG_0751_web.webp https://photos.antonhagop.com.au/Mesa_MkIII-blue_IMG_0752_web.webp https://photos.antonhagop.com.au/Mesa_MkIII-blue_IMG_0753_web.webp https://photos.antonhagop.com.au/Mesa_MkIII-blue_IMG_0754_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Late 80s SGX. Long head. More aggressive Mk III tones. With 2 x
-                OG footswitches.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Mesa Boogie Mk IV</td>
-              <td class='price' data-label='Price'>$3,000</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Boogie_MkIV_IMG_0733_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Boogie_MkIV_IMG_0733_main_web.webp https://photos.antonhagop.com.au/Boogie_MkIV_IMG_0734_web.webp https://photos.antonhagop.com.au/Boogie_MkIV_IMG_0735_web.webp https://photos.antonhagop.com.au/Boogie_MkIV_IMG_0736_web.webp https://photos.antonhagop.com.au/Boogie_MkIV_IMG_0737_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Version B, great amp for almost any genre. OG footswitch
-                included.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Mesa Caliber 50 Plus</td>
-              <td class='price' data-label='Price'>$1,200</td>
-              <td data-label='Video'><a class='ico' href='https://youtu.be/jnsAoOgC1EE' target='_blank' rel='noopener'
-                  aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Mesa_Caliber_IMG_0720_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Mesa_Caliber_IMG_0720_main_web.webp https://photos.antonhagop.com.au/Mesa_Caliber_IMG_0721_web.webp https://photos.antonhagop.com.au/Mesa_Caliber_IMG_0722_web.webp https://photos.antonhagop.com.au/Mesa_Caliber_IMG_0723_web.webp https://photos.antonhagop.com.au/Mesa_Caliber_IMG_0724_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>The choice of riff lord Pepper Keenan (Corrosion of Conformity
-                and Down). Versatile, Mark style amp on a budget.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Mesa Lonestar Classic head</td>
-              <td class='price' data-label='Price'>$1,700</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Mesa_Lonestar_IMG_0744_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Mesa_Lonestar_IMG_0744_main_web.webp https://photos.antonhagop.com.au/Mesa_Lonestar_IMG_0745_web.webp https://photos.antonhagop.com.au/Mesa_Lonestar_IMG_0746_web.webp https://photos.antonhagop.com.au/Mesa_Lonestar_IMG_0747_web.webp https://photos.antonhagop.com.au/Mesa_Lonestar_IMG_0748_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>The Timmons amp. Big 6L6 sound from clean to US drive.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Mesa Triple Rectifier Rev G</td>
-              <td class='price' data-label='Price'>$3,200</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Mesa_TripleRec_IMG_0738_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Mesa_TripleRec_IMG_0738_main_web.webp https://photos.antonhagop.com.au/Mesa_TripleRec_IMG_0739_web.webp https://photos.antonhagop.com.au/Mesa_TripleRec_IMG_0740_web.webp https://photos.antonhagop.com.au/Mesa_TripleRec_IMG_0741_web.webp https://photos.antonhagop.com.au/Mesa_TripleRec_IMG_0742_web.webp https://photos.antonhagop.com.au/Mesa_TripleRec_IMG_0743_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>90s 2-channel classic - THE Recto sound. Tolex is a bit battle
-                scarred, nothing super ugly. Serviced and performing well. Comes in flightt case with footswitch.
-              </td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Peavey 5150ii</td>
-              <td class='price' data-label='Price'>$1,400</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico' href='https://photos.antonhagop.com.au/Peavey_5150_IMG_0632_web.webp'
-                  target='_blank' rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Peavey_5150_IMG_0632_web.webp https://photos.antonhagop.com.au/Peavey_5150_IMG_0633_web.webp https://photos.antonhagop.com.au/Peavey_5150_IMG_0634_web.webp https://photos.antonhagop.com.au/Peavey_5150_IMG_0635_web.webp https://photos.antonhagop.com.au/Peavey_5150_IMG_0636_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>1990s. You know the one. Pretty clean for its age and does the
-                thing that it does. With OG footswitch.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Rivera Knucklehead II</td>
-              <td class='price' data-label='Price'>$1,200</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Rivera_KnuckleHead2_IMG_0705_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Rivera_KnuckleHead2_IMG_0705_main_web.webp https://photos.antonhagop.com.au/Rivera_KnuckleHead2_IMG_0706_web.webp https://photos.antonhagop.com.au/Rivera_KnuckleHead2_IMG_0707_web.webp https://photos.antonhagop.com.au/Rivera_KnuckleHead2_IMG_0708_web.webp https://photos.antonhagop.com.au/Rivera_KnuckleHead2_IMG_0709_web.webp https://photos.antonhagop.com.au/Rivera_KnuckleHead2_IMG_0711_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Underrated amp, lots of great tones from Fender clean to modern
-                drive. Fully serviced and good for years. With OG footswitch.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Soldano SLO100</td>
-              <td class='price' data-label='Price'>$4,500</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Soldano_SLO100_IMG_0656_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Soldano_SLO100_IMG_0656_main_web.webp https://photos.antonhagop.com.au/Soldano_SLO100_IMG_0657_web.webp https://photos.antonhagop.com.au/Soldano_SLO100_IMG_0658_web.webp https://photos.antonhagop.com.au/Soldano_SLO100_IMG_0659_web.webp https://photos.antonhagop.com.au/Soldano_SLO100_IMG_0660_web.webp https://photos.antonhagop.com.au/Soldano_SLO100_IMG_0661_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>As new, 2022. In original box with footswitch. Legendary tone and
-                easy on the eyes. With OG footswitch.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Synergy SYN-1 preamp chassis + Uber + Camerock module</td>
-              <td class='price' data-label='Price'>$1,000</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><span class='none'>&ndash;</span></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>Great tones, and portable. The Camerock from Salvation is hard to
-                source these days, and does the Cameron CCV thing perfectly. Master volume on this module is a bit
-                dodgy, needs a clean or replacement. The Uber crushes.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Vox AC30/6 Top Boost - 1965</td>
-              <td class='price' data-label='Price'>$5,500</td>
-              <td data-label='Video'><a class='ico' href='https://youtu.be/pmbKcbH-TI8' target='_blank' rel='noopener'
-                  aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a><a class='ico'
-                  href='https://www.youtube.com/watch?v=3mxLIFZ6smQ' target='_blank' rel='noopener'
-                  aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Vox_AC30_1965_0960_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Vox_AC30_1965_0960_main_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0938_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0939_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0940_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0941_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0942_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0943_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0944_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0945_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0946_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0947_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0948_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0949_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0950_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0952_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0953_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0954_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0955_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0956_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0957_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0958_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>Genuine JMI-era AC30, used on many recordings including
-                Powderfinger's Vulture Street album. Original Woden transformers and Celestion Grey (same as Blue)
-                speakers. Before my ownership the grille cloth, handles and logo were replaced. Rear panel and S/N
-                plate possibly as well. All the tolex looks good actually, so was possibly all recovered. In the
-                early 2000s I replaced the speaker cable so I could easily run the amp into other cabs, and replaced
-                the original footswitch cable due to damage. In 2023 she had an extensive and excellent restoration
-                by Brad @ BGG - there's a 3-part video diary on youtube showcasing his impressive work. Now she's
-                quiet, sounding incredible and ready for many more years of service. You may find a cheaper AC30,
-                but I'm not convinced you'll finding a better-serviced and sounding one!</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Wizard MCii 100</td>
-              <td class='price' data-label='Price'>$5,500</td>
-              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=zAZsmlC2QG8' target='_blank'
-                  rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Wizard_MCii_IMG_0643_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Wizard_MCii_IMG_0643_main_web.webp https://photos.antonhagop.com.au/Wizard_MCii_IMG_0644_web.webp https://photos.antonhagop.com.au/Wizard_MCii_IMG_0645_web.webp https://photos.antonhagop.com.au/Wizard_MCii_IMG_0646_web.webp https://photos.antonhagop.com.au/Wizard_MCii_IMG_0647_web.webp https://photos.antonhagop.com.au/Wizard_MCii_IMG_0648_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pack'>PACK</span></td>
-              <td class='notes' data-label='Notes'>2022. Near new condition, in OG box with footswitch. Has to be
-                played to be believed - just ridiculous.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Wizard MTL100</td>
-              <td class='price' data-label='Price'>$4,800</td>
-              <td data-label='Video'><a class='ico' href='https://www.youtube.com/watch?v=W2spvokbK6M' target='_blank'
-                  rel='noopener' aria-label='Play video' title='Play video'><img
-                    src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Wizard_MTL_IMG_0649_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Wizard_MTL_IMG_0649_main_web.webp https://photos.antonhagop.com.au/Wizard_MTL_IMG_0650_web.webp https://photos.antonhagop.com.au/Wizard_MTL_IMG_0651_web.webp https://photos.antonhagop.com.au/Wizard_MTL_IMG_0652_web.webp https://photos.antonhagop.com.au/Wizard_MTL_IMG_0653_web.webp https://photos.antonhagop.com.au/Wizard_MTL_IMG_0654_web.webp https://photos.antonhagop.com.au/Wizard_MTL_IMG_0655_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Mid/late 2010s. Monster tone. Cracked logo but otherwise pretty
-                clean all round. With OG footswitch.</td>
-            </tr>
+        <!-- CARD TEMPLATE (copy this for each new item; first photo in data-gallery is the grid picture)
+            <li class="gear">
+              <a class="gear-link" href="FIRST_PHOTO_URL" target="_blank" rel="noopener" data-gallery="PHOTO_URL_1 PHOTO_URL_2 ...">
+                <span class="gear-img"><img src="FIRST_PHOTO_URL" alt="" loading="lazy" decoding="async"></span>
+                <span class="gear-name">ITEM NAME</span>
+                <span class="gear-price">$0,000</span>
+              </a>
+              <div class="gear-detail" hidden>
+                <div class="d-ship"><span class='pill pack'>PACK</span></div>
+                <div class="d-video"> video links, or leave this line out </div>
+                <p class="d-notes">NOTES TEXT</p>
+              </div>
+            </li>
+            No photos? Use <button type="button" class="gear-link" data-gallery=""> instead of <a>, and leave out the <img>.
+            -->
 
-            <!-- ****** END AMP LIST ****** -->
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0567_main_web.webp' target='_blank'
+            rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0567_main_web.webp https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0568_web.webp https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0569_web.webp https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0570_web.webp https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0571_web.webp https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0572_web.webp https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0573_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Bogner_XTC-1997_IMG_0567_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Bogner Ecstasy 101B - 1997</span><span
+              class='gear-price'>$3,800</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=6rqmk-5mFjA' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a><a class='ico' href='https://www.youtube.com/watch?v=RqA8LgyYU40' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>Metal grille option. 4 x EL34, with sturdy and professional custom footswitch. Majestic
+              tones and super versatile. Videos are actually of a later year XTC we had, but the tones are much the
+              same. **Update - I recently discovered the footswitch cable was damaged. It's currently with my tech who
+              is replacing the jacks for something sturdier. Amp is ready for sale f you're keen though. You can either
+              wait for the cable before purchasing the amp, or I can post you the cable when it's done.**</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Bogner_Helios_IMG_0586_main_web.webp' target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Bogner_Helios_IMG_0586_main_web.webp https://photos.antonhagop.com.au/Bogner_Helios_IMG_0587_web.webp https://photos.antonhagop.com.au/Bogner_Helios_IMG_0588_web.webp https://photos.antonhagop.com.au/Bogner_Helios_IMG_0589_web.webp https://photos.antonhagop.com.au/Bogner_Helios_IMG_0590_web.webp https://photos.antonhagop.com.au/Bogner_Helios_IMG_0591_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Bogner_Helios_IMG_0586_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Bogner Helios 50</span><span
+              class='gear-price'>$3,600</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://youtu.be/z5krLMosAOk?si=TkMhsle-rMVQE3XP' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>Near mint. The most Marshally Bogner, clean to high gain and super fun to play. This amp
+              did not come with a footswitch from the factory.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0574_main_web.webp' target='_blank'
+            rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0574_main_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0575_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0576_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0577_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0578_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0579_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0574_main_web.webp'
+                alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Bogner Uberschall Rev
+              Blue</span><span class='gear-price'>$3,800</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
+            <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=eoYfea_AT88' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>Serviced by Brad @ BGG. 4 x EL34, crushing. Late 2000s I believe, pretty clean. With OG
+              footswitch.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Bogner_Uber-Ultra_IMG_0580_main_web.webp' target='_blank'
+            rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Bogner_Uber-Ultra_IMG_0580_main_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Ultra_IMG_0581_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Ultra_IMG_0582_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Ultra_IMG_0583_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Ultra_IMG_0584_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Ultra_IMG_0585_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Bogner_Uber-Ultra_IMG_0580_main_web.webp'
+                alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Bogner Uberschall
+              Ultra</span><span class='gear-price'>$5,600</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://youtu.be/6Xe_h_7748g?si=mhZIRrdbv37783IF' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>As new, 2023. Will scare small children. In OG box with footswitch. Clean to crushing
+              metal.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Diezel_HerbMkIII_IMG_0637a_main_web.webp' target='_blank'
+            rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Diezel_HerbMkIII_IMG_0637a_main_web.webp https://photos.antonhagop.com.au/Diezel_HerbMkIII_IMG_0638_web.webp https://photos.antonhagop.com.au/Diezel_HerbMkIII_IMG_0639_web.webp https://photos.antonhagop.com.au/Diezel_HerbMkIII_IMG_0640_web.webp https://photos.antonhagop.com.au/Diezel_HerbMkIII_IMG_0641_web.webp https://photos.antonhagop.com.au/Diezel_HerbMkIII_IMG_0642_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Diezel_HerbMkIII_IMG_0637a_main_web.webp'
+                alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Diezel Herbert MkIII</span><span
+              class='gear-price'>$4,200</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=YLW2WGEODLc' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a><a class='ico' href='https://www.youtube.com/watch?v=myVbMZaDsvA' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>2022, near mint. KT77s, massive tones, in OG box.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/Diezel_VH4_IMG_0679_main_web.webp'
+            target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Diezel_VH4_IMG_0679_main_web.webp https://photos.antonhagop.com.au/Diezel_VH4_IMG_0680_web.webp https://photos.antonhagop.com.au/Diezel_VH4_IMG_0681_web.webp https://photos.antonhagop.com.au/Diezel_VH4_IMG_0682_web.webp https://photos.antonhagop.com.au/Diezel_VH4_IMG_0683_web.webp https://photos.antonhagop.com.au/Diezel_VH4_IMG_0684_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Diezel_VH4_IMG_0679_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Diezel VH4</span><span
+              class='gear-price'>$4,000</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
+            <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=EaV8AjiupDI' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a><a class='ico' href='https://www.youtube.com/watch?v=zy_6DbVf29M' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>Legendary amp and can handle any genre you throw at it. Late 2000s I believe, very good
+              condition.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/DivBy13_LDW_IMG_0685_main_web.webp'
+            target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/DivBy13_LDW_IMG_0685_main_web.webp https://photos.antonhagop.com.au/DivBy13_LDW_IMG_0686_web.webp https://photos.antonhagop.com.au/DivBy13_LDW_IMG_0687_web.webp https://photos.antonhagop.com.au/DivBy13_LDW_IMG_0688_web.webp https://photos.antonhagop.com.au/DivBy13_LDW_IMG_0689_web.webp https://photos.antonhagop.com.au/DivBy13_LDW_IMG_0690_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/DivBy13_LDW_IMG_0685_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Divided by 13 LDW 17/39</span><span
+              class='gear-price'>$2,500</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://youtu.be/4bmtbABNqLQ?si=A3FWIuF7FTuMAeN6' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>2006, near mint. Great boutique Marshall tones, serviced by Brad @ BGG who also rewired
+              the (multi-tap) power tranny for 240V - it was not replaced.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0618_main_web.webp' target='_blank'
+            rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0618_main_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0619_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0620_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0621_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0622_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0623_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0624_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_9334_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_9335_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0618_main_web.webp'
+                alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Fender Bassman - 1967
+              blackface</span><span class='gear-price'>$2,500</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
+            <p class='d-notes'>AB165. Superb blackface cleans, but this is also the Fender to get if you want legit
+              American crunch. 240V Classic Tone replacement power tranny installed, with original 110V unit included.
+              Serviced by Dean at Lucas Miles Amplification.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Fender_ToneMaster_IMG_0625_main_web.webp' target='_blank'
+            rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Fender_ToneMaster_IMG_0625_main_web.webp https://photos.antonhagop.com.au/Fender_ToneMaster_IMG_0626_web.webp https://photos.antonhagop.com.au/Fender_ToneMaster_IMG_0627_web.webp https://photos.antonhagop.com.au/Fender_ToneMaster_IMG_0628_web.webp https://photos.antonhagop.com.au/Fender_ToneMaster_IMG_0629_web.webp https://photos.antonhagop.com.au/Fender_ToneMaster_IMG_0630_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Fender_ToneMaster_IMG_0625_main_web.webp'
+                alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Fender Tone-Master Custom
+              Shop</span><span class='gear-price'>$1,700</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <p class='d-notes'>1990s hand-wired Custom Shop, not the current cheap Tone-Master stuff. Used by Page,
+              Grohl, Sambora etc. Pristine cleans to serious overdrive across the two channels. Versatile, well-made
+              amp. With OG footswitch.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Friedman_BE100_IMG_0606-main_web.webp' target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Friedman_BE100_IMG_0606-main_web.webp https://photos.antonhagop.com.au/Friedman_BE100_IMG_0607_web.webp https://photos.antonhagop.com.au/Friedman_BE100_IMG_0608_web.webp https://photos.antonhagop.com.au/Friedman_BE100_IMG_0609_web.webp https://photos.antonhagop.com.au/Friedman_BE100_IMG_0610_web.webp https://photos.antonhagop.com.au/Friedman_BE100_IMG_0611_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Friedman_BE100_IMG_0606-main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Friedman BE-100</span><span
+              class='gear-price'>$3,600</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=E5gzSgIPyvU' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a><a class='ico' href='https://www.youtube.com/watch?v=vz28tUEVEZk' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>2016 model. Under guidance from Dave this was upgraded to the later spec BE, including
+              3-way structure switch for BE channel and rawer power amp response. Clean channel tweaked to SS-100 /
+              Fender specs. 50/100W switch added by Dave. It now has the characteristic Marshall crunch and cut, along
+              with legit cleans and modern heavy options thanks to the HBE and SAT modes. In OG box with footswitch.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Friedman_BuxomBetty_IMG_0592_main_web.webp' target='_blank'
+            rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Friedman_BuxomBetty_IMG_0592_main_web.webp https://photos.antonhagop.com.au/Friedman_BuxomBetty_IMG_0595_web.webp https://photos.antonhagop.com.au/Friedman_BuxomBetty_IMG_0596_web.webp https://photos.antonhagop.com.au/Friedman_BuxomBetty_IMG_0597_web.webp https://photos.antonhagop.com.au/Friedman_BuxomBetty_IMG_0598_web.webp https://photos.antonhagop.com.au/Friedman_BuxomBetty_IMG_0599_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Friedman_BuxomBetty_IMG_0592_main_web.webp'
+                alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Friedman Buxom Betty</span><span
+              class='gear-price'>$1,900</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
+            <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=UlyVQ3Zqxm0' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>Beautiful Fender tones, loves pedals and nice onboard reverb.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Friedman_DirtyShirley_IMG_0600_main_web.webp' target='_blank'
+            rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Friedman_DirtyShirley_IMG_0600_main_web.webp https://photos.antonhagop.com.au/Friedman_DirtyShirley_IMG_0601_web.webp https://photos.antonhagop.com.au/Friedman_DirtyShirley_IMG_0602_web.webp https://photos.antonhagop.com.au/Friedman_DirtyShirley_IMG_0603_web.webp https://photos.antonhagop.com.au/Friedman_DirtyShirley_IMG_0604_web.webp https://photos.antonhagop.com.au/Friedman_DirtyShirley_IMG_0605_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Friedman_DirtyShirley_IMG_0600_main_web.webp'
+                alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Friedman Dirty Shirley</span><span
+              class='gear-price'>$2,500</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=xTzU3y7uPxo' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>2021. As new, great all round tones in the Marshall camp. In original box. 40W via 2 x
+              5881 tubes.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Friedman_JJ100_IMG_0612_main_web.webp' target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Friedman_JJ100_IMG_0612_main_web.webp https://photos.antonhagop.com.au/Friedman_JJ100_IMG_0613_web.webp https://photos.antonhagop.com.au/Friedman_JJ100_IMG_0614_web.webp https://photos.antonhagop.com.au/Friedman_JJ100_IMG_0615_web.webp https://photos.antonhagop.com.au/Friedman_JJ100_IMG_0616_web.webp https://photos.antonhagop.com.au/Friedman_JJ100_IMG_0617_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Friedman_JJ100_IMG_0612_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Friedman JJ-100</span><span
+              class='gear-price'>$4,500</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://youtu.be/qqWi92-n7ss' target='_blank' rel='noopener'
+                aria-label='Play video' title='Play video'><img src='https://photos.antonhagop.com.au/aa_play-video.png'
+                  alt='' width='22' height='16' loading='lazy' decoding='async'></a></div>
+            <p class='d-notes'>2023. As new, superb amp for modern Cantrell tones and much more. In original box with
+              footswitch.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/Headfirst%20MC25_1_main_web.webp'
+            target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Headfirst%20MC25_1_main_web.webp https://photos.antonhagop.com.au/Headfirst%20MC25_2_web.webp https://photos.antonhagop.com.au/Headfirst%20MC25_3_web.webp https://photos.antonhagop.com.au/Headfirst%20MC25_4_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Headfirst%20MC25_1_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Headfirst MC25</span><span
+              class='gear-price'>$1,600</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=N1N7bAJgJ2I' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>2021. Tidy and compact Wizard Modern Classic II clone. 25W, dual 6V6, really cool.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Hiwatt_DR103_IMG_0662_main_web.webp' target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Hiwatt_DR103_IMG_0662_main_web.webp https://photos.antonhagop.com.au/Hiwatt_DR103_IMG_0663_web.webp https://photos.antonhagop.com.au/Hiwatt_DR103_IMG_0664_web.webp https://photos.antonhagop.com.au/Hiwatt_DR103_IMG_0665_web.webp https://photos.antonhagop.com.au/Hiwatt_DR103_IMG_0666_web.webp https://photos.antonhagop.com.au/Hiwatt_DR103_IMG_0667_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Hiwatt_DR103_IMG_0662_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Hiwatt DR103 Custom 100</span><span
+              class='gear-price'>$3,400</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=FZfV1mdJt2M' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>2023. Classic Hiwatt tone, superb build quality, as new. Video is actually of a similar
+              Hiwatt we had (50W combo), but tones are much the same.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_0693_main_web.webp' target='_blank'
+            rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_0693_main_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9354_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9355_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9356_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9357_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9358_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1033_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1034_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1035_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_1036_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9336_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9337_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9338_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_9339_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_SuperLead1972_IMG_0693_main_web.webp'
+                alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Marshall JMP 1959 Super Lead -
+              1972</span><span class='gear-price'>$4,500</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://youtu.be/LIDUlaZXsA4' target='_blank' rel='noopener'
+                aria-label='Play video' title='Play video'><img src='https://photos.antonhagop.com.au/aa_play-video.png'
+                  alt='' width='22' height='16' loading='lazy' decoding='async'></a></div>
+            <p class='d-notes'>1972 Super Lead, handwired, stock circuit. Light replaced. Absolute tone demon. Running 2
+              x EL34s for 50W. Serviced by Pete Reynolds. Will ship in road case.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0965_main_web.webp' target='_blank'
+            rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0965_main_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0966_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0967_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0968_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0969_web.webp https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0970_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_SuperLead1980_IMG_0965_main_web.webp'
+                alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Marshall JMP 1959 Super Lead -
+              1980</span><span class='gear-price'>$2,800</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
+            <div class='d-video'><a class='ico' href='https://youtu.be/EVAtd71DD5w' target='_blank' rel='noopener'
+                aria-label='Play video' title='Play video'><img src='https://photos.antonhagop.com.au/aa_play-video.png'
+                  alt='' width='22' height='16' loading='lazy' decoding='async'></a></div>
+            <p class='d-notes'>Stock. Loud, proud rock n' roll machine. Running 2 x EL34s for 50W. Fan added by some
+              muppet years ago (now disconnected). Serviced by Pete Reynolds.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9374_main_web.webp' target='_blank'
+            rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9374_main_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9362_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9363_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9364_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9365_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9366_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9367_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9368_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9369_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9370_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9371_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9372_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9373_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9375_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9376_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9377_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9374_main_web.webp'
+                alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Marshall JMP 1986 Smallbox Bass
+              50W - 1971</span><span class='gear-price'>$4,500</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=galYPPRlOoU' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>1971. Stock and just gorgeous - the video tells the story way better than words. Serviced
+              by Pete Reynolds.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0712_main_web.webp' target='_blank'
+            rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0712_main_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0713_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0714_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0715_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0716_web.webp https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0718_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_JMP1979_IMG_0712_main_web.webp'
+                alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Marshall JMP 2203 -
+              1979</span><span class='gear-price'>$3,800</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=46F-a-FfzMw' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>Highly desirable 100W master volume model. Running 2 x EL34s for 50W. Timeless rock tone
+              defined. Restored by Brad @ BGG and sounds every bit as good as you think it does.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9597_main_web.webp' target='_blank'
+            rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9597_main_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9379_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9380_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9381_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9382_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9383_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9384_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9385_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9386_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9387_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9388_web.webp https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9389_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_JCM800-1982_IMG_9597_main_web.webp'
+                alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Marshall JCM800 2203 -
+              1982</span><span class='gear-price'>$3,000</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
+            <div class='d-video'><a class='ico' href='https://youtu.be/pn4ifGZzwHc' target='_blank' rel='noopener'
+                aria-label='Play video' title='Play video'><img src='https://photos.antonhagop.com.au/aa_play-video.png'
+                  alt='' width='22' height='16' loading='lazy' decoding='async'></a></div>
+            <p class='d-notes'>100W horizontal input model running 2 x EL34s for 50W. A little louder and more
+              aggressive than the JMP 2203 listed above. Worthy of the reputation.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0669_main_web.webp' target='_blank'
+            rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0669_main_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0670_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0671_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0672_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0673_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0674_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0675_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0676_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0677_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0678_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0669_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Marshall AFD100</span><span
+              class='gear-price'>$3,200</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=GqqUDK0p6mA' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>Been gigged. Some worn edges, scrapes and marks. No cover, documentation or footswitch
+              included - amp only.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Marshall_SLX_IMG_0698_main_web.webp' target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Marshall_SLX_IMG_0698_main_web.webp https://photos.antonhagop.com.au/Marshall_SLX_IMG_0699_web.webp https://photos.antonhagop.com.au/Marshall_SLX_IMG_0700_web.webp https://photos.antonhagop.com.au/Marshall_SLX_IMG_0701_web.webp https://photos.antonhagop.com.au/Marshall_SLX_IMG_0702_web.webp https://photos.antonhagop.com.au/Marshall_SLX_IMG_0703_web.webp https://photos.antonhagop.com.au/Marshall_SLX_IMG_0704_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_SLX_IMG_0698_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Marshall JCM900 SL-X</span><span
+              class='gear-price'>$1,200</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
+            <p class='d-notes'>Easily the best of the 900 series and arguably the last good model of the classic
+              Marshall era. Hi/Lo switch on rear removed as the Lo mode can cause problems.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/Boogie_C+_IMG_9619a_main_web.webp'
+            target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Boogie_C+_IMG_9619a_main_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9615_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9616_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9617_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9618_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9619_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9620_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9621_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9622_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9623_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9624_web.webp https://photos.antonhagop.com.au/Boogie_C+_IMG_9625_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Boogie_C+_IMG_9619a_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Mesa Boogie Mark IIC+ (1984)</span><span
+              class='gear-price'>$6,900</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
+            <div class='d-video'><a class='ico' href='https://youtu.be/xNFEtz9JSuI' target='_blank' rel='noopener'
+                aria-label='Play video' title='Play video'><img src='https://photos.antonhagop.com.au/aa_play-video.png'
+                  alt='' width='22' height='16' loading='lazy' decoding='async'></a></div>
+            <p class='d-notes'>Original SRGX C+ in attractive replacement headshell. Full service by Brad @ BGG.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/Boogie_C++_main.webp'
+            target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Boogie_C++_main.webp https://photos.antonhagop.com.au/Boogie_C++_rear_web.webp https://photos.antonhagop.com.au/Boogie_C++_email_web.webp https://photos.antonhagop.com.au/Boogie_C++_invoice_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Boogie_C++_main.webp' alt='' loading='lazy'
+                decoding='async'></span><span class='gear-name'>Mesa Boogie Mark IIC++ rig</span><span
+              class='gear-price'>$4,500</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://youtu.be/CDODY8UsEgs' target='_blank' rel='noopener'
+                aria-label='Play video' title='Play video'><img src='https://photos.antonhagop.com.au/aa_play-video.png'
+                  alt='' width='22' height='16' loading='lazy' decoding='async'></a></div>
+            <p class='d-notes'>Pretty serious rig that nails classic Metallica tones. Studio Preamp with genuine C++ mod
+              by the legendary Mike Bendinelli at Mesa - documentation included. Paired with a 50/50 power amp and I'll
+              throw in a cheapie Alto parametric EQ (one of the five bands not working) to get closer to album tones.
+              Sturdy 6RU rack case included.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0725_main_web.webp' target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0725_main_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0726_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0727_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0728_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0729_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0730_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0731_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0732_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_9195_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_9196_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_9197_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_9198_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_9199_web.webp https://photos.antonhagop.com.au/Boogie_MkIII_IMG_9200_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Boogie_MkIII_IMG_0725_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Mesa Boogie Mk III (no
+              stripe)</span><span class='gear-price'>$2,600</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
+            <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=nVzNwGlUOnQ' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>HRGX 1985. Earliest Mark III version, still has the C+ faceplate. Full service by Brad @
+              BGG. Replacement headshell. C+ tone on a budget.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Mesa_MkIII-blue_IMG_0749_main_web.webp' target='_blank'
+            rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Mesa_MkIII-blue_IMG_0749_main_web.webp https://photos.antonhagop.com.au/Mesa_MkIII-blue_IMG_0750_web.webp https://photos.antonhagop.com.au/Mesa_MkIII-blue_IMG_0751_web.webp https://photos.antonhagop.com.au/Mesa_MkIII-blue_IMG_0752_web.webp https://photos.antonhagop.com.au/Mesa_MkIII-blue_IMG_0753_web.webp https://photos.antonhagop.com.au/Mesa_MkIII-blue_IMG_0754_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Mesa_MkIII-blue_IMG_0749_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Mesa Boogie Mk III (blue
+              stripe)</span><span class='gear-price'>$2,400</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
+            <div class='d-video'><a class='ico' href='https://youtu.be/yBOIXaQ9eXw' target='_blank' rel='noopener'
+                aria-label='Play video' title='Play video'><img src='https://photos.antonhagop.com.au/aa_play-video.png'
+                  alt='' width='22' height='16' loading='lazy' decoding='async'></a></div>
+            <p class='d-notes'>Late 80s SGX. Long head. More aggressive Mk III tones. With 2 x OG footswitches.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/Boogie_MkIV_IMG_0733_main_web.webp'
+            target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Boogie_MkIV_IMG_0733_main_web.webp https://photos.antonhagop.com.au/Boogie_MkIV_IMG_0734_web.webp https://photos.antonhagop.com.au/Boogie_MkIV_IMG_0735_web.webp https://photos.antonhagop.com.au/Boogie_MkIV_IMG_0736_web.webp https://photos.antonhagop.com.au/Boogie_MkIV_IMG_0737_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Boogie_MkIV_IMG_0733_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Mesa Boogie Mk IV</span><span
+              class='gear-price'>$3,000</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
+            <p class='d-notes'>Version B, great amp for almost any genre. OG footswitch included.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Mesa_Caliber_IMG_0720_main_web.webp' target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Mesa_Caliber_IMG_0720_main_web.webp https://photos.antonhagop.com.au/Mesa_Caliber_IMG_0721_web.webp https://photos.antonhagop.com.au/Mesa_Caliber_IMG_0722_web.webp https://photos.antonhagop.com.au/Mesa_Caliber_IMG_0723_web.webp https://photos.antonhagop.com.au/Mesa_Caliber_IMG_0724_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Mesa_Caliber_IMG_0720_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Mesa Caliber 50 Plus</span><span
+              class='gear-price'>$1,200</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://youtu.be/jnsAoOgC1EE' target='_blank' rel='noopener'
+                aria-label='Play video' title='Play video'><img src='https://photos.antonhagop.com.au/aa_play-video.png'
+                  alt='' width='22' height='16' loading='lazy' decoding='async'></a></div>
+            <p class='d-notes'>The choice of riff lord Pepper Keenan (Corrosion of Conformity and Down). Versatile, Mark
+              style amp on a budget.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Mesa_Lonestar_IMG_0744_main_web.webp' target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Mesa_Lonestar_IMG_0744_main_web.webp https://photos.antonhagop.com.au/Mesa_Lonestar_IMG_0745_web.webp https://photos.antonhagop.com.au/Mesa_Lonestar_IMG_0746_web.webp https://photos.antonhagop.com.au/Mesa_Lonestar_IMG_0747_web.webp https://photos.antonhagop.com.au/Mesa_Lonestar_IMG_0748_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Mesa_Lonestar_IMG_0744_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Mesa Lonestar Classic head</span><span
+              class='gear-price'>$1,700</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
+            <p class='d-notes'>The Timmons amp. Big 6L6 sound from clean to US drive.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Mesa_TripleRec_IMG_0738_main_web.webp' target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Mesa_TripleRec_IMG_0738_main_web.webp https://photos.antonhagop.com.au/Mesa_TripleRec_IMG_0739_web.webp https://photos.antonhagop.com.au/Mesa_TripleRec_IMG_0740_web.webp https://photos.antonhagop.com.au/Mesa_TripleRec_IMG_0741_web.webp https://photos.antonhagop.com.au/Mesa_TripleRec_IMG_0742_web.webp https://photos.antonhagop.com.au/Mesa_TripleRec_IMG_0743_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Mesa_TripleRec_IMG_0738_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Mesa Triple Rectifier Rev G</span><span
+              class='gear-price'>$3,200</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <p class='d-notes'>90s 2-channel classic - THE Recto sound. Tolex is a bit battle scarred, nothing super
+              ugly. Serviced and performing well. Comes in flightt case with footswitch.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/Peavey_5150_IMG_0632_web.webp'
+            target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Peavey_5150_IMG_0632_web.webp https://photos.antonhagop.com.au/Peavey_5150_IMG_0633_web.webp https://photos.antonhagop.com.au/Peavey_5150_IMG_0634_web.webp https://photos.antonhagop.com.au/Peavey_5150_IMG_0635_web.webp https://photos.antonhagop.com.au/Peavey_5150_IMG_0636_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Peavey_5150_IMG_0632_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Peavey 5150ii</span><span
+              class='gear-price'>$1,400</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
+            <p class='d-notes'>1990s. You know the one. Pretty clean for its age and does the thing that it does. With
+              OG footswitch.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Rivera_KnuckleHead2_IMG_0705_main_web.webp' target='_blank'
+            rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Rivera_KnuckleHead2_IMG_0705_main_web.webp https://photos.antonhagop.com.au/Rivera_KnuckleHead2_IMG_0706_web.webp https://photos.antonhagop.com.au/Rivera_KnuckleHead2_IMG_0707_web.webp https://photos.antonhagop.com.au/Rivera_KnuckleHead2_IMG_0708_web.webp https://photos.antonhagop.com.au/Rivera_KnuckleHead2_IMG_0709_web.webp https://photos.antonhagop.com.au/Rivera_KnuckleHead2_IMG_0711_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Rivera_KnuckleHead2_IMG_0705_main_web.webp'
+                alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Rivera Knucklehead II</span><span
+              class='gear-price'>$1,200</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
+            <p class='d-notes'>Underrated amp, lots of great tones from Fender clean to modern drive. Fully serviced and
+              good for years. With OG footswitch.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Soldano_SLO100_IMG_0656_main_web.webp' target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Soldano_SLO100_IMG_0656_main_web.webp https://photos.antonhagop.com.au/Soldano_SLO100_IMG_0657_web.webp https://photos.antonhagop.com.au/Soldano_SLO100_IMG_0658_web.webp https://photos.antonhagop.com.au/Soldano_SLO100_IMG_0659_web.webp https://photos.antonhagop.com.au/Soldano_SLO100_IMG_0660_web.webp https://photos.antonhagop.com.au/Soldano_SLO100_IMG_0661_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Soldano_SLO100_IMG_0656_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Soldano SLO100</span><span
+              class='gear-price'>$4,500</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <p class='d-notes'>As new, 2022. In original box with footswitch. Legendary tone and easy on the eyes. With
+              OG footswitch.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/Vox_AC30_1965_0960_main_web.webp'
+            target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Vox_AC30_1965_0960_main_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0938_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0939_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0940_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0941_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0942_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0943_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0944_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0945_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0946_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0947_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0948_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0949_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0950_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0952_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0953_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0954_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0955_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0956_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0957_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0958_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Vox_AC30_1965_0960_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Vox AC30/6 Top Boost - 1965</span><span
+              class='gear-price'>$5,500</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://youtu.be/pmbKcbH-TI8' target='_blank' rel='noopener'
+                aria-label='Play video' title='Play video'><img src='https://photos.antonhagop.com.au/aa_play-video.png'
+                  alt='' width='22' height='16' loading='lazy' decoding='async'></a><a class='ico'
+                href='https://www.youtube.com/watch?v=3mxLIFZ6smQ' target='_blank' rel='noopener'
+                aria-label='Play video' title='Play video'><img src='https://photos.antonhagop.com.au/aa_play-video.png'
+                  alt='' width='22' height='16' loading='lazy' decoding='async'></a></div>
+            <p class='d-notes'>Genuine JMI-era AC30, used on many recordings including Powderfinger's Vulture Street
+              album. Original Woden transformers and Celestion Grey (same as Blue) speakers. Before my ownership the
+              grille cloth, handles and logo were replaced. Rear panel and S/N plate possibly as well. All the tolex
+              looks good actually, so was possibly all recovered. In the early 2000s I replaced the speaker cable so I
+              could easily run the amp into other cabs, and replaced the original footswitch cable due to damage. In
+              2023 she had an extensive and excellent restoration by Brad @ BGG - there's a 3-part video diary on
+              youtube showcasing his impressive work. Now she's quiet, sounding incredible and ready for many more years
+              of service. You may find a cheaper AC30, but I'm not convinced you'll finding a better-serviced and
+              sounding one!</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/Wizard_MCii_IMG_0643_main_web.webp'
+            target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Wizard_MCii_IMG_0643_main_web.webp https://photos.antonhagop.com.au/Wizard_MCii_IMG_0644_web.webp https://photos.antonhagop.com.au/Wizard_MCii_IMG_0645_web.webp https://photos.antonhagop.com.au/Wizard_MCii_IMG_0646_web.webp https://photos.antonhagop.com.au/Wizard_MCii_IMG_0647_web.webp https://photos.antonhagop.com.au/Wizard_MCii_IMG_0648_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Wizard_MCii_IMG_0643_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Wizard MCii 100</span><span
+              class='gear-price'>$5,500</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pack'>PACK</span></div>
+            <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=zAZsmlC2QG8' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>2022. Near new condition, in OG box with footswitch. Has to be played to be believed -
+              just ridiculous.</p>
+          </div>
+        </li>
+        <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/Wizard_MTL_IMG_0649_main_web.webp'
+            target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Wizard_MTL_IMG_0649_main_web.webp https://photos.antonhagop.com.au/Wizard_MTL_IMG_0650_web.webp https://photos.antonhagop.com.au/Wizard_MTL_IMG_0651_web.webp https://photos.antonhagop.com.au/Wizard_MTL_IMG_0652_web.webp https://photos.antonhagop.com.au/Wizard_MTL_IMG_0653_web.webp https://photos.antonhagop.com.au/Wizard_MTL_IMG_0654_web.webp https://photos.antonhagop.com.au/Wizard_MTL_IMG_0655_web.webp'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Wizard_MTL_IMG_0649_main_web.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Wizard MTL100</span><span
+              class='gear-price'>$4,800</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
+            <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=W2spvokbK6M' target='_blank'
+                rel='noopener' aria-label='Play video' title='Play video'><img
+                  src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
+                  decoding='async'></a></div>
+            <p class='d-notes'>Mid/late 2010s. Monster tone. Cracked logo but otherwise pretty clean all round. With OG
+              footswitch.</p>
+          </div>
+        </li>
 
+        <!-- ****** END AMP LIST ****** -->
 
-          </tbody>
-        </table>
-      </div>
+      </ul>
     </section>
 
     <section id="cabs" class="page">
       <h2>Cabs</h2>
       <p>All are working well, with any <u>known issues</u> noted. In-person inspection is highly encouraged to
         assess for yourself. <span style="color:var(--price)">5% off for cash.</span></p>
-      <div class="tablewrap" tabindex="0" role="region" aria-label="Speaker cabinets">
-        <table aria-label="Speaker cabinets for sale">
-          <thead>
-            <tr>
-              <th scope="col">Item</th>
-              <th scope="col">Price</th>
-              <th scope="col">Video</th>
-              <th scope="col">Pics</th>
-              <th scope="col">Shipping</th>
-              <th scope="col">Notes</th>
-            </tr>
-          </thead>
-          <tbody>
+      <ul class="gear-grid">
 
+        <!-- ****** START CAB LIST ****** -->
 
-            <!-- ****** START CAB LIST ****** -->
+        <!-- CARD TEMPLATE (copy this for each new item; first photo in data-gallery is the grid picture)
+            <li class="gear">
+              <a class="gear-link" href="FIRST_PHOTO_URL" target="_blank" rel="noopener" data-gallery="PHOTO_URL_1 PHOTO_URL_2 ...">
+                <span class="gear-img"><img src="FIRST_PHOTO_URL" alt="" loading="lazy" decoding="async"></span>
+                <span class="gear-name">ITEM NAME</span>
+                <span class="gear-price">$0,000</span>
+              </a>
+              <div class="gear-detail" hidden>
+                <div class="d-ship"><span class='pill pack'>PACK</span></div>
+                <div class="d-video"> video links, or leave this line out </div>
+                <p class="d-notes">NOTES TEXT</p>
+              </div>
+            </li>
+            No photos? Use <button type="button" class="gear-link" data-gallery=""> instead of <a>, and leave out the <img>.
+            -->
 
+        <li class="gear">
+          <a class="gear-link"
+            href="https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_0557_main_web.webp"
+            target="_blank" rel="noopener"
+            data-gallery="https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_0557_main_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_0558_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_0559_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_0560_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_0561_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_7403_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_7403_internal_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_7404_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_7418_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_7419_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_7420_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8206_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8207_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8377_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8383_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8384_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8385_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8386_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8387_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8388_web.webp">
+            <span class="gear-img"><img
+                src="https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_0557_main_web.webp" alt=""
+                loading="lazy" decoding="async"></span>
+            <span class="gear-name">Marshall 1960A - basketweave 1968</span>
+            <span class="gear-price">$3,500</span>
+          </a>
+          <div class="gear-detail" hidden>
+            <div class="d-ship"><span class='pill pickup'>PICKUP</span></div>
+            <p class="d-notes">Professionally restored, early 1968 angled cab with narrow metal handles. New tolex,
+              grille, logo and casters. Top: 2 x G12M (55Hz) T1511, June 1969, Pulsonic 102 014 cones. As is common for
+              this era, label incorrectly notes 75Hz. Bottom: 2 x Heritage G12M. Incredible classic rock tones. 16Ω
+              total.</p>
+          </div>
+        </li>
+        <li class="gear">
+          <a class="gear-link"
+            href="https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0539_main_web.webp"
+            target="_blank" rel="noopener"
+            data-gallery="https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0539_main_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0540_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0541_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0542_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0543_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8210_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8211_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8220_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8221_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8223_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8224_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8225_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8226_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8227_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8228_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8229_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8230_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8231_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8406_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8407_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8408_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8409_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_internal_web.webp">
+            <span class="gear-img"><img
+                src="https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0539_main_web.webp" alt=""
+                loading="lazy" decoding="async"></span>
+            <span class="gear-name">Marshall 1960B - basketweave 1969</span>
+            <span class="gear-price">$3,500</span>
+          </a>
+          <div class="gear-detail" hidden>
+            <div class="d-ship"><span class='pill pickup'>PICKUP</span></div>
+            <p class="d-notes">Hard to find, genuine basketweave straight cab. New cloth, logo and casters. Tolex not
+              too bad except for rear which has seen some rock and roll. Four very desirable greenbacks: Top: 2 x G12M
+              (75Hz) T1221 April 1968, repro 20W labels but speakers are 100% legit. Bottom: 2 x G12H (55Hz) T1534 1970
+              - the hard to find Hendrix speaker! As is typical of the era, the 55Hz speakers have 75Hz labels. All four
+              have original Pulsonic cones and are in excellent condition. 16Ω total.</p>
+          </div>
+        </li>
+        <li class="gear">
+          <a class="gear-link"
+            href="https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_0551_web.webp" target="_blank"
+            rel="noopener"
+            data-gallery="https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_0551_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_0552_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_0553_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_0554_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_0555_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_8592_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_8604_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_8607_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_8608_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_G12M%20blackback1a_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_G12M%20blackback1b_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_G12M%20blackback1c_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_G12M%20blackback2a_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_G12M%20blackback2b_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_G12M%20blackback2c_web.webp">
+            <span class="gear-img"><img
+                src="https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_0551_web.webp" alt=""
+                loading="lazy" decoding="async"></span>
+            <span class="gear-name">Marshall 1960A - chequerboard 1972</span>
+            <span class="gear-price">$2,500</span>
+          </a>
+          <div class="gear-detail" hidden>
+            <div class="d-ship"><span class='pill pickup'>PICKUP</span></div>
+            <p class="d-notes">Metal handles. 2 x G12M blackbacks (1977, 75Hz original KM 1777 cones), 2 x G12 65
+              Heritage in X-pattern. My go-to cab for Back In Black type tones. I wouldn't call it dark, but it does
+              have smoother highs than an all M or H cab. It nicely tames the aggressive upper mids and treble of 70s
+              JMP Master Volume amps, and JCM800s of all flavours. Pretty clean, some ripped tolex on rear. 16Ω total.
+            </p>
+          </div>
+        </li>
+        <li class="gear">
+          <a class="gear-link"
+            href="https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_IMG_0544_main_web.webp"
+            target="_blank" rel="noopener"
+            data-gallery="https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_IMG_0544_main_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_IMG_0545_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_IMG_0546_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_IMG_0547_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_IMG_0548_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_IMG_0549_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Chas%20stamp%201_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Chas%20stamp%202_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Chas%20stamp%203_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Chas%20stamp%204_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Cone%20code1_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Cone%20code2_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Cone%20code3_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Cone%20code4_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Cone1_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Cone2_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Label1_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Label2_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Label3_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Label4_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Label5_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Label6_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Label7_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_inside_web.webp">
+            <span class="gear-img"><img
+                src="https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_IMG_0544_main_web.webp" alt=""
+                loading="lazy" decoding="async"></span>
+            <span class="gear-name">Marshall 1935A - chequerboard 1972</span>
+            <span class="gear-price">$2,500</span>
+          </a>
+          <div class="gear-detail" hidden>
+            <div class="d-ship"><span class='pill pickup'>PICKUP</span></div>
+            <p class="d-notes">Metal handles. Very punchy and plenty of cut without being piercing. Rear tolex a bit
+              rough. Pulsonic greenbacks - 4 x G12H (75Hz) T1217 all early 70s. Original Pulsonic 102 003 cones and in
+              good condition. Took me many years to find four great G12H examples. 16Ω total.</p>
+          </div>
+        </li>
+        <li class="gear">
+          <a class="gear-link" href="https://photos.antonhagop.com.au/Marshall_1960A_JCM800(1)-T75-main_web.webp"
+            target="_blank" rel="noopener"
+            data-gallery="https://photos.antonhagop.com.au/Marshall_1960A_JCM800(1)-T75-main_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(1)-T75-03_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(1)-T75-02_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(1)-T75-01_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(1)-T75-04_web.webp">
+            <span class="gear-img"><img
+                src="https://photos.antonhagop.com.au/Marshall_1960A_JCM800(1)-T75-main_web.webp" alt="" loading="lazy"
+                decoding="async"></span>
+            <span class="gear-name">Marshall JCM800 cab #1</span>
+            <span class="gear-price">$800</span>
+          </a>
+          <div class="gear-detail" hidden>
+            <div class="d-ship"><span class='pill pickup'>PICKUP</span></div>
+            <p class="d-notes">Mid 80s and in super clean condition for its age. Original white label G12-75 speakers,
+              back when they were voiced well. Great for all manner of rock n' roll. This one is at a friend's place at
+              NSW 2305.</p>
+          </div>
+        </li>
+        <li class="gear">
+          <a class="gear-link" href="https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-main_web.webp"
+            target="_blank" rel="noopener"
+            data-gallery="https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-main_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-1_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-2_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-3_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-4_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-5_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-6_web.webp">
+            <span class="gear-img"><img
+                src="https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-main_web.webp" alt=""
+                loading="lazy" decoding="async"></span>
+            <span class="gear-name">Marshall JCM800 cab #2</span>
+            <span class="gear-price">$800</span>
+          </a>
+          <div class="gear-detail" hidden>
+            <div class="d-ship"><span class='pill pickup'>PICKUP</span></div>
+            <p class="d-notes">Mid 80s. Great rock and metal cab loaded with 2 x V30 (2002) and 2 x T75 (1986). This is
+              a great era for V30s - less upper mid aggro and a favourite of many producers. The 80s T75s are also the
+              best of that model, things went south in the 90s. 16Ω total.</p>
+          </div>
+        </li>
+        <li class="gear">
+          <a class="gear-link" href="https://photos.antonhagop.com.au/Marshall_1960AHW_main_web.webp" target="_blank"
+            rel="noopener"
+            data-gallery="https://photos.antonhagop.com.au/Marshall_1960AHW_main_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_G12M%20blackback_01_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_G12M%20blackback_02_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_G12M%20blackback_03_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_G12M%20blackback_04_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_G12M%20blackback_05_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_G12M%20blackback_06_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_IMG_8015_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_IMG_8016_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_inside_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_s-l1600%20(1)_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_s-l1600%20(2)_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_s-l1600%20(3)_web.webp">
+            <span class="gear-img"><img src="https://photos.antonhagop.com.au/Marshall_1960AHW_main_web.webp" alt=""
+                loading="lazy" decoding="async"></span>
+            <span class="gear-name">Marshall 1960AHW - G12M/V30</span>
+            <span class="gear-price">$1,000</span>
+          </a>
+          <div class="gear-detail" hidden>
+            <div class="d-ship"><span class='pill pickup'>PICKUP</span></div>
+            <p class="d-notes">Some torn tolex and bruises, pretty clean from front though. Superb speaker X-mix for
+              rock n' roll: 2 x 1977 G12M 75Hz Blackbacks (original KM 1777 cones), 2 x 1992 Vintage 30. 16Ω total.</p>
+          </div>
+        </li>
+        <li class="gear">
+          <a class="gear-link" href="https://photos.antonhagop.com.au/Marshall_1966A_IMG_8403_main_web.webp"
+            target="_blank" rel="noopener"
+            data-gallery="https://photos.antonhagop.com.au/Marshall_1966A_IMG_8403_main_web.webp https://photos.antonhagop.com.au/Marshall_1966A_IMG_0113_main_web.webp https://photos.antonhagop.com.au/Marshall_1966A_IMG_0115_web.webp https://photos.antonhagop.com.au/Marshall_1966A_IMG_0116_web.webp">
+            <span class="gear-img"><img src="https://photos.antonhagop.com.au/Marshall_1966A_IMG_8403_main_web.webp"
+                alt="" loading="lazy" decoding="async"></span>
+            <span class="gear-name">Marshall 1966A vertical 2x12 - 1980s</span>
+            <span class="gear-price">$600</span>
+          </a>
+          <div class="gear-detail" hidden>
+            <div class="d-ship"><span class='pill pickup'>PICKUP</span></div>
+            <p class="d-notes">2x12, fun size. G12M heritage and G12-35XC. 8Ω total.</p>
+          </div>
+        </li>
+        <li class="gear">
+          <a class="gear-link" href="https://photos.antonhagop.com.au/Mesa_RectoCab412_IMG_0562_main_web.webp"
+            target="_blank" rel="noopener"
+            data-gallery="https://photos.antonhagop.com.au/Mesa_RectoCab412_IMG_0562_main_web.webp https://photos.antonhagop.com.au/Mesa_RectoCab412_IMG_0563_web.webp https://photos.antonhagop.com.au/Mesa_RectoCab412_IMG_0564_web.webp https://photos.antonhagop.com.au/Mesa_RectoCab412_IMG_0565_web.webp https://photos.antonhagop.com.au/Mesa_RectoCab412_IMG_0566_web.webp https://photos.antonhagop.com.au/Mesa_RectoCab412_IMG_9726_web.webp">
+            <span class="gear-img"><img src="https://photos.antonhagop.com.au/Mesa_RectoCab412_IMG_0562_main_web.webp"
+                alt="" loading="lazy" decoding="async"></span>
+            <span class="gear-name">Mesa Rectifier 4x12 cab</span>
+            <span class="gear-price">$900</span>
+          </a>
+          <div class="gear-detail" hidden>
+            <div class="d-ship"><span class='pill pickup'>PICKUP</span></div>
+            <p class="d-notes">Fairly clean and loaded with a killer rock/metal mix: 2 x Vintage 30 and 2 x Redback. 16Ω
+              total.</p>
+          </div>
+        </li>
+        <li class="gear">
+          <a class="gear-link" href="https://photos.antonhagop.com.au/Achillies_2x12_IMG_0529_main_web.webp"
+            target="_blank" rel="noopener"
+            data-gallery="https://photos.antonhagop.com.au/Achillies_2x12_IMG_0529_main_web.webp https://photos.antonhagop.com.au/Achillies_2x12_IMG_0535_web.webp https://photos.antonhagop.com.au/Achillies_2x12_IMG_0536_web.webp https://photos.antonhagop.com.au/Achillies_2x12_IMG_0537_web.webp">
+            <span class="gear-img"><img src="https://photos.antonhagop.com.au/Achillies_2x12_IMG_0529_main_web.webp"
+                alt="" loading="lazy" decoding="async"></span>
+            <span class="gear-name">Achilles 2x12 - open</span>
+            <span class="gear-price">$500</span>
+          </a>
+          <div class="gear-detail" hidden>
+            <div class="d-ship"><span class='pill pickup'>PICKUP</span></div>
+            <p class="d-notes">Slick cab with a great speaker blend: Celestion Blue + Scumback H75-PVC. 16Ω total.</p>
+          </div>
+        </li>
 
-            <tr>
-              <td class='item' data-label='Item'>Marshall 1960A - basketweave 1968</td>
-              <td class='price' data-label='Price'>$3,500</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_0557_main_web.webp'
-                  target='_blank' rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_0557_main_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_0558_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_0559_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_0560_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_0561_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_7403_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_7403_internal_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_7404_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_7418_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_7419_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_7420_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8206_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8207_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8377_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8383_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8384_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8385_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8386_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8387_web.webp https://photos.antonhagop.com.au/Marshall_1960A-basketweave-1968_IMG_8388_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Professionally restored, early 1968 angled cab with narrow metal
-                handles. New tolex, grille, logo and casters. Top: 2 x G12M (55Hz) T1511, June 1969, Pulsonic 102
-                014 cones. As is common for this era, label incorrectly notes 75Hz. Bottom: 2 x Heritage G12M.
-                Incredible classic rock tones. 16Ω total.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Marshall 1960B - basketweave 1969</td>
-              <td class='price' data-label='Price'>$3,500</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0539_main_web.webp'
-                  target='_blank' rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0539_main_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0540_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0541_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0542_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0543_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8210_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8211_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8220_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8221_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8223_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8224_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8225_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8226_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8227_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8228_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8229_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8230_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8231_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8406_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8407_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8408_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8409_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_internal_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Hard to find, genuine basketweave straight cab. New cloth, logo
-                and casters. Tolex not too bad except for rear which has seen some rock and roll. Four very
-                desirable greenbacks: Top: 2 x G12M (75Hz) T1221 April 1968, repro 20W labels but speakers are 100%
-                legit. Bottom: 2 x G12H (55Hz) T1534 1970 - the hard to find Hendrix speaker! As is typical of the
-                era, the 55Hz speakers have 75Hz labels. All four have original Pulsonic cones and are in excellent
-                condition. 16Ω total.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Marshall 1960A - chequerboard 1972</td>
-              <td class='price' data-label='Price'>$2,500</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_0551_web.webp'
-                  target='_blank' rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_0551_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_0552_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_0553_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_0554_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_0555_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_8592_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_8604_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_8607_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_IMG_8608_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_G12M%20blackback1a_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_G12M%20blackback1b_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_G12M%20blackback1c_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_G12M%20blackback2a_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_G12M%20blackback2b_web.webp https://photos.antonhagop.com.au/Marshall_1960A-chequerboard-1972_G12M%20blackback2c_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Metal handles. 2 x G12M blackbacks (1977, 75Hz original KM 1777
-                cones), 2 x G12 65 Heritage in X-pattern. My go-to cab for Back In Black type tones. I wouldn't call
-                it dark, but it does have smoother highs than an all M or H cab. It nicely tames the aggressive
-                upper mids and treble of 70s JMP Master Volume amps, and JCM800s of all flavours. Pretty clean, some
-                ripped tolex on rear. 16Ω total.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Marshall 1935A - chequerboard 1972</td>
-              <td class='price' data-label='Price'>$2,500</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_IMG_0544_main_web.webp'
-                  target='_blank' rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_IMG_0544_main_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_IMG_0545_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_IMG_0546_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_IMG_0547_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_IMG_0548_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_IMG_0549_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Chas%20stamp%201_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Chas%20stamp%202_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Chas%20stamp%203_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Chas%20stamp%204_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Cone%20code1_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Cone%20code2_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Cone%20code3_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Cone%20code4_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Cone1_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Cone2_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Label1_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Label2_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Label3_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Label4_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Label5_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Label6_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_Label7_web.webp https://photos.antonhagop.com.au/Marshall_1935A-chequerboard-1972_inside_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Metal handles. Very punchy and plenty of cut without being
-                piercing. Rear tolex a bit rough. Pulsonic greenbacks - 4 x G12H (75Hz) T1217 all early 70s.
-                Original Pulsonic 102 003 cones and in good condition. Took me many years to find four great G12H
-                examples. 16Ω total.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Marshall JCM800 cab #1</td>
-              <td class='price' data-label='Price'>$800</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Marshall_1960A_JCM800(1)-T75-main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Marshall_1960A_JCM800(1)-T75-main_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(1)-T75-03_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(1)-T75-02_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(1)-T75-01_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(1)-T75-04_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Mid 80s and in super clean condition for its age. Original white
-                label G12-75 speakers, back when they were voiced well. Great for all manner of rock n' roll. This
-                one is at a friend's place at NSW 2305.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Marshall JCM800 cab #2</td>
-              <td class='price' data-label='Price'>$800</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-main_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-1_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-2_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-3_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-4_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-5_web.webp https://photos.antonhagop.com.au/Marshall_1960A_JCM800(2)-T75xV30-6_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Mid 80s. Great rock and metal cab loaded with 2 x V30 (2002) and
-                2 x T75 (1986). This is a great era for V30s - less upper mid aggro and a favourite of many
-                producers. The 80s T75s are also the best of that model, things went south in the 90s. 16Ω total.
-              </td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Marshall 1960AHW - G12M/V30</td>
-              <td class='price' data-label='Price'>$1,000</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Marshall_1960AHW_main_web.webp' target='_blank' rel='noopener'
-                  aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Marshall_1960AHW_main_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_G12M%20blackback_01_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_G12M%20blackback_02_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_G12M%20blackback_03_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_G12M%20blackback_04_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_G12M%20blackback_05_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_G12M%20blackback_06_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_IMG_8015_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_IMG_8016_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_inside_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_s-l1600%20(1)_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_s-l1600%20(2)_web.webp https://photos.antonhagop.com.au/Marshall_1960AHW_s-l1600%20(3)_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Some torn tolex and bruises, pretty clean from front though.
-                Superb speaker X-mix for rock n' roll: 2 x 1977 G12M 75Hz Blackbacks (original KM 1777 cones), 2 x
-                1992 Vintage 30. 16Ω total.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Marshall 1966A vertical 2x12 - 1980s</td>
-              <td class='price' data-label='Price'>$600</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Marshall_1966A_IMG_8403_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Marshall_1966A_IMG_8403_main_web.webp https://photos.antonhagop.com.au/Marshall_1966A_IMG_0113_main_web.webp https://photos.antonhagop.com.au/Marshall_1966A_IMG_0115_web.webp https://photos.antonhagop.com.au/Marshall_1966A_IMG_0116_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>2x12, fun size. G12M heritage and G12-35XC. 8Ω total.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Mesa Rectifier 4x12 cab</td>
-              <td class='price' data-label='Price'>$900</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Mesa_RectoCab412_IMG_0562_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Mesa_RectoCab412_IMG_0562_main_web.webp https://photos.antonhagop.com.au/Mesa_RectoCab412_IMG_0563_web.webp https://photos.antonhagop.com.au/Mesa_RectoCab412_IMG_0564_web.webp https://photos.antonhagop.com.au/Mesa_RectoCab412_IMG_0565_web.webp https://photos.antonhagop.com.au/Mesa_RectoCab412_IMG_0566_web.webp https://photos.antonhagop.com.au/Mesa_RectoCab412_IMG_9726_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Fairly clean and loaded with a killer rock/metal mix: 2 x Vintage
-                30 and 2 x Redback. 16Ω total.</td>
-            </tr>
-            <tr>
-              <td class='item' data-label='Item'>Achilles 2x12 - open</td>
-              <td class='price' data-label='Price'>$500</td>
-              <td data-label='Video'><span class='none'>&ndash;</span></td>
-              <td data-label='Pics'><a class='ico'
-                  href='https://photos.antonhagop.com.au/Achillies_2x12_IMG_0529_main_web.webp' target='_blank'
-                  rel='noopener' aria-label='View pics' title='View pics'
-                  data-gallery='https://photos.antonhagop.com.au/Achillies_2x12_IMG_0529_main_web.webp https://photos.antonhagop.com.au/Achillies_2x12_IMG_0535_web.webp https://photos.antonhagop.com.au/Achillies_2x12_IMG_0536_web.webp https://photos.antonhagop.com.au/Achillies_2x12_IMG_0537_web.webp'><img
-                    src='https://photos.antonhagop.com.au/aa_view-image3.png' alt='' width='22' height='16'
-                    loading='lazy' decoding='async'></a></td>
-              <td data-label='Shipping'><span class='pill pickup'>PICKUP</span></td>
-              <td class='notes' data-label='Notes'>Slick cab with a great speaker blend: Celestion Blue + Scumback
-                H75-PVC. 16Ω total.</td>
-            </tr>
+        <!-- ****** END CAB LIST ****** -->
 
-
-            <!-- ****** END CAB LIST ****** -->
-
-
-          </tbody>
-        </table>
-      </div>
+      </ul>
       <p class="callout">Sorry, I&#x27;m not interested in selling unloaded cabs or swapping speakers around.</p>
     </section>
 
@@ -2387,11 +2522,19 @@
       </button>
     </div>
     <div class="lb-count" aria-live="polite"></div>
+    <div class="lb-info">
+      <div class="lb-meta">
+        <span class="lb-price"></span>
+        <span class="lb-ship"></span>
+        <span class="lb-videos"></span>
+      </div>
+      <p class="lb-notes"></p>
+    </div>
   </dialog>
 
   <script>
-    // Photo viewer: any Pics icon with a data-gallery attribute opens its photos one at a time.
-    // (Pics icons without data-gallery keep working as normal links.)
+    // Photo viewer: clicking a grid card opens its photos one at a time, with the price,
+    // shipping, videos and description underneath.
     (function () {
       var dlg = document.getElementById('lightbox');
       if (!dlg || typeof dlg.showModal !== 'function') return;
@@ -2400,7 +2543,31 @@
       var title = dlg.querySelector('.lb-title');
       var count = dlg.querySelector('.lb-count');
       var stage = dlg.querySelector('.lb-stage');
+      var info = dlg.querySelector('.lb-info');
+      var priceEl = dlg.querySelector('.lb-price');
+      var shipEl = dlg.querySelector('.lb-ship');
+      var videosEl = dlg.querySelector('.lb-videos');
+      var notesEl = dlg.querySelector('.lb-notes');
       var list = [], idx = 0, name = '', token = 0;
+
+      // copy the card's details into the panel under the photo
+      function fill(card) {
+        function part(sel) {
+          var n = card.querySelector('.gear-detail ' + sel);
+          return n ? n.innerHTML : '';
+        }
+        priceEl.textContent = card.querySelector('.gear-price').textContent.trim();
+        shipEl.innerHTML = part('.d-ship');
+        videosEl.innerHTML = part('.d-video');
+        notesEl.innerHTML = part('.d-notes');
+        info.scrollTop = 0;
+      }
+
+      // size the photo so the whole text panel stays on screen
+      function fit() {
+        dlg.style.setProperty('--lb-info', info.offsetHeight + 'px');
+      }
+      window.addEventListener('resize', function () { if (dlg.open) fit(); });
 
       function show(i) {
         var n = list.length;
@@ -2436,20 +2603,21 @@
       function step(d) { if (list.length > 1) show(idx + d); }
 
       document.addEventListener('click', function (e) {
-        var a = e.target.closest && e.target.closest('a[data-gallery]');
+        var a = e.target.closest && e.target.closest('.gear-link');
         if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        list = a.getAttribute('data-gallery').split(/\s+/).filter(Boolean);
-        if (!list.length) return;
+        var card = a.closest('.gear');
+        list = (a.getAttribute('data-gallery') || '').split(/\s+/).filter(Boolean);
         e.preventDefault();
-        var row = a.closest('tr');
-        var item = row && row.querySelector('td.item');
-        name = item ? item.textContent.trim() : 'Photos';
+        name = card.querySelector('.gear-name').textContent.trim();
         title.textContent = name;
+        fill(card);
         dlg.classList.toggle('single', list.length < 2);
+        dlg.classList.toggle('nophoto', !list.length);
         document.documentElement.classList.add('lb-open');
         if (window.gearLenis && window.gearLenis.stop) window.gearLenis.stop();
         dlg.showModal();
-        show(0);
+        fit();
+        if (list.length) show(0);
       });
 
       dlg.querySelector('.lb-prev').addEventListener('click', function () { step(-1); });
@@ -2464,8 +2632,8 @@
       dlg.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
         else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
-        else if (e.key === 'Home') { e.preventDefault(); show(0); }
-        else if (e.key === 'End') { e.preventDefault(); show(list.length - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); if (list.length) show(0); }
+        else if (e.key === 'End') { e.preventDefault(); if (list.length) show(list.length - 1); }
       });
 
       // swipe left / right on touch screens
