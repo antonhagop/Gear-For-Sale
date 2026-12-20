@@ -996,6 +996,7 @@
     }
 
     .gear-img {
+      position: relative;
       display: block;
       aspect-ratio: var(--thumb-ratio);
       overflow: hidden;
@@ -1037,6 +1038,39 @@
       font-variant-numeric: tabular-nums
     }
 
+    /* ---- sold cards (class "sold" is added by the Excel formula when the price is SOLD) ----
+       they move to the end of the list, the picture goes grey, a SOLD banner sits across the
+       bottom of the picture, and the price line is hidden. The name stays as it is. */
+    .gear.sold {
+      --sold-bar: rgba(154, 42, 42, .92);
+      order: 1
+    }
+
+    .gear.sold .gear-img img,
+    .gear.sold .gear-link:hover .gear-img img,
+    .gear.sold .gear-link:focus-visible .gear-img img {
+      filter: grayscale(1) brightness(.55)
+    }
+
+    .gear.sold .gear-img::after {
+      content: 'SOLD';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 7px 0 6px;
+      text-align: center;
+      text-indent: .22em;
+      font: 700 19px/1 var(--head);
+      letter-spacing: .22em;
+      color: #fff;
+      background: var(--sold-bar)
+    }
+
+    .gear.sold .gear-price {
+      display: none
+    }
+
     @media (max-width: 1000px) {
       .gear-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr))
@@ -1060,6 +1094,11 @@
 
       .gear-price {
         font-size: 17px
+      }
+
+      .gear.sold .gear-img::after {
+        font-size: 15px;
+        padding: 6px 0 5px
       }
     }
 
@@ -1599,7 +1638,7 @@
             data-gallery='https://photos.antonhagop.com.au/Bogner_Helios_IMG_0586_main_web.webp https://photos.antonhagop.com.au/Bogner_Helios_IMG_0587_web.webp https://photos.antonhagop.com.au/Bogner_Helios_IMG_0588_web.webp https://photos.antonhagop.com.au/Bogner_Helios_IMG_0589_web.webp https://photos.antonhagop.com.au/Bogner_Helios_IMG_0590_web.webp https://photos.antonhagop.com.au/Bogner_Helios_IMG_0591_web.webp'><span
               class='gear-img'><img src='https://photos.antonhagop.com.au/Bogner_Helios_IMG_0586_main_web.webp' alt=''
                 loading='lazy' decoding='async'></span><span class='gear-name'>Bogner Helios 50</span><span
-              class='gear-price'>$3,600</span></a>
+              class='gear-price'>$3600</span></a>
           <div class='gear-detail' hidden>
             <div class='d-ship'><span class='pill pack'>PACK</span></div>
             <div class='d-video'><a class='ico' href='https://youtu.be/z5krLMosAOk?si=TkMhsle-rMVQE3XP' target='_blank'
