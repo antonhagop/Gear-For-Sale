@@ -43,7 +43,8 @@
     }
 
     html {
-      scroll-padding-top: 64px
+      scroll-padding-top: 64px;
+      scrollbar-gutter: stable
     }
 
     body {
@@ -904,7 +905,7 @@
       text-align: left;
       text-decoration: none;
       background: transparent;
-      border: 1px solid transparent;
+      border: 1px solid rgba(255, 255, 255, .1);
       border-radius: 10px;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
@@ -994,8 +995,39 @@
       background: var(--sold-bar)
     }
 
+    /* hidden but still taking up its space, so the card keeps the same size as the others */
     .gear.sold .gear-price {
-      display: none
+      visibility: hidden
+    }
+
+    /* sold cards can't be clicked or hovered (the script also removes their link) */
+    .gear.sold .gear-link {
+      pointer-events: none;
+      cursor: default
+    }
+
+    /* ---- pending cards (set class="gear pending" on the card) ----
+       the price stays in the HTML but the word PENDING is shown in its place,
+       in the grid and in the lightbox. Everything else works as normal. */
+    .gear.pending .gear-price {
+      position: relative;
+      visibility: hidden
+    }
+
+    .gear.pending .gear-price::after {
+      content: 'PENDING';
+      position: absolute;
+      left: 0;
+      top: 0;
+      visibility: visible;
+      white-space: nowrap;
+      letter-spacing: .08em;
+      color: var(--accent)
+    }
+
+    .lb.is-pending .lb-price {
+      letter-spacing: .08em;
+      color: var(--accent)
     }
 
     @media (max-width: 1000px) {
@@ -1570,8 +1602,8 @@
     <section id="info" class="page">
 
       <div class="lead">
-        <p>Boring, but please read through this section <em>before</em> reaching out via Messenger - it covers all of
-          the housekeeping questions I could think of.
+        <p>Boring, but please read through this section <em>before</em> reaching out via Messenger - it should cover
+          most housekeeping questions.
         </p>
         <p><strong style="color:var(--text)">Note that by buying an item, you are agreeing to these terms</strong>.</p>
       </div>
@@ -1582,7 +1614,7 @@
             <h3>Inspections</h3>
           </summary>
           <div class="card-body">
-            <p>I've packed up my studio now so the gear is in storage, but unfortunately at a location
+            <p>I've packed up my studio now and the gear is in storage, but at a location
               unsuitable for guests. With a little notice I can organise an item to be retrieved and viewed at my home
               (NSW 2774, base of the Blue Mountains). Not the greatest system, but it works.</p>
             <p>Given this, I respectfully ask that you <strong style="color:var(--text)">contact me as soon as
@@ -1662,8 +1694,8 @@
               <li>BYO guitar for testing amps, I'll provide the cab and cables.</li>
             </ul>
             <p class="closing">I'm far more interested in finding the right buyer over time, rather than chasing a quick
-              sale. I'm not a salesman, nor is this a fire sale, and I'm happy to keep what doesn't sell. Get in touch
-              if you're looking for a new toy!</p>
+              sale. I'm not a salesman, nor is this a fire sale. Get in touch if you spot something you fancy and the
+              above sounds reasonable to you.</p>
           </div>
         </details>
 
@@ -1724,9 +1756,8 @@
                   decoding='async'></a></div>
             <p class='d-notes'>Metal grille option. 4 x EL34, with sturdy and professional custom footswitch. Majestic
               tones and super versatile. Videos are actually of a later year XTC we had, but the tones are much the
-              same. **Update - I recently discovered the footswitch cable was damaged. It's currently with my tech who
-              is replacing the jacks for something sturdier. Amp is ready for sale f you're keen though. You can either
-              wait for the cable before purchasing the amp, or I can post you the cable when it's done.**</p>
+              same. **I recently discovered the footswitch cable was damaged - it's currently with my tech for
+              replacement. I can post it to you if you purchase the amp before cable is ready.**</p>
           </div>
         </li>
         <li class='gear'><a class='gear-link'
@@ -1741,8 +1772,8 @@
                 rel='noopener' aria-label='Play video' title='Play video'><img
                   src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
                   decoding='async'></a></div>
-            <p class='d-notes'>Near mint. The most Marshally Bogner, clean to high gain and super fun to play. This amp
-              did not come with a footswitch from the factory.</p>
+            <p class='d-notes'>Near mint. The most Marshally Bogner, clean to high gain and super fun to play. Variac
+              mode, Plexi tones, high gain 1980s stuff - it's all there.</p>
           </div>
         </li>
         <li class='gear'><a class='gear-link'
@@ -1751,14 +1782,14 @@
             data-gallery='https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0574_main_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0575_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0576_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0577_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0578_web.webp https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0579_web.webp'><span
               class='gear-img'><img src='https://photos.antonhagop.com.au/Bogner_Uber-Rev-Blue_IMG_0574_main_web.webp'
                 alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Bogner Uberschall Rev
-              Blue</span><span class='gear-price'>$3,750</span></a>
+              Blue</span><span class='gear-price'>$3,500</span></a>
           <div class='gear-detail' hidden>
             <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
             <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=eoYfea_AT88' target='_blank'
                 rel='noopener' aria-label='Play video' title='Play video'><img
                   src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
                   decoding='async'></a></div>
-            <p class='d-notes'>Serviced by Brad @ BGG. 4 x EL34, crushing. Late 2000s I believe, pretty clean. With OG
+            <p class='d-notes'>Late 2000s I believe, and it crushes. Pretty clean and serviced by Brad @ BGG. With OG
               footswitch.</p>
           </div>
         </li>
@@ -1775,8 +1806,8 @@
                 rel='noopener' aria-label='Play video' title='Play video'><img
                   src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
                   decoding='async'></a></div>
-            <p class='d-notes'>As new, 2023. Will scare small children. In OG box with footswitch. Clean to crushing
-              metal.</p>
+            <p class='d-notes'>As new, 2023. Will scare small children. In OG box with footswitch. Two versatile
+              channels from covering clean to unbelievable filth.</p>
           </div>
         </li>
         <li class='gear'><a class='gear-link'
@@ -1795,7 +1826,8 @@
                 rel='noopener' aria-label='Play video' title='Play video'><img
                   src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
                   decoding='async'></a></div>
-            <p class='d-notes'>2022, near mint. KT77s, massive tones, in OG box.</p>
+            <p class='d-notes'>2022, near mint. KT77s, massive tones over three channels. Global Mid-Cut for the heavies
+              - cool amp. In OG box.</p>
           </div>
         </li>
         <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/Diezel_VH4_IMG_0679_main_web.webp'
@@ -1813,7 +1845,7 @@
                 rel='noopener' aria-label='Play video' title='Play video'><img
                   src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
                   decoding='async'></a></div>
-            <p class='d-notes'>Legendary amp and can handle any genre you throw at it. Late 2000s I believe, very good
+            <p class='d-notes'>Legendary amp that can handle any genre you throw at it. Late 2000s I believe, very good
               condition.</p>
           </div>
         </li>
@@ -1830,13 +1862,13 @@
                   src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
                   decoding='async'></a></div>
             <p class='d-notes'>2006, near mint. Great boutique Marshall tones, serviced by Brad @ BGG who also rewired
-              the (multi-tap) power tranny for 240V - it was not replaced.</p>
+              the multi-tap power tranny for 240V (it was not replaced).</p>
           </div>
         </li>
         <li class='gear'><a class='gear-link'
             href='https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0618_main_web.webp' target='_blank'
             rel='noopener'
-            data-gallery='https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0618_main_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0619_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0620_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0621_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0622_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0623_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0624_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_9334_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_9335_web.webp'><span
+            data-gallery='https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0618_main_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0619_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0620_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0621_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0622_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0623_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0624_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_9334_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_9335_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_9327_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_9328_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_9329_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_9330_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_9331_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_9332_web.webp https://photos.antonhagop.com.au/Fender_Bassman67_IMG_9333_web.webp'><span
               class='gear-img'><img src='https://photos.antonhagop.com.au/Fender_Bassman67_IMG_0618_main_web.webp'
                 alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Fender Bassman - 1967
               blackface</span><span class='gear-price'>$2,500</span></a>
@@ -1844,7 +1876,7 @@
             <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
             <p class='d-notes'>AB165. Superb blackface cleans, but this is also the Fender to get if you want legit
               American crunch. 240V Classic Tone replacement power tranny installed, with original 110V unit included.
-              Serviced by Dean at Lucas Miles Amplification.</p>
+              Serviced by Dean at Lucas Miles Amplification. Very condition for its age.</p>
           </div>
         </li>
         <li class='gear'><a class='gear-link'
@@ -1942,7 +1974,8 @@
                 rel='noopener' aria-label='Play video' title='Play video'><img
                   src='https://photos.antonhagop.com.au/aa_play-video.png' alt='' width='22' height='16' loading='lazy'
                   decoding='async'></a></div>
-            <p class='d-notes'>2021. Tidy and compact Wizard Modern Classic II clone. 25W, dual 6V6, really cool.</p>
+            <p class='d-notes'>2021. Tidy and compact Wizard Modern Classic II clone by Jason Tong of Headfirst. 25W
+              dual-6V6, with a great loop. Clean to AC-DC rhythm channel, and excellent high gain channel.</p>
           </div>
         </li>
         <li class='gear'><a class='gear-link'
@@ -1973,12 +2006,13 @@
             <div class='d-video'><a class='ico' href='https://youtu.be/LIDUlaZXsA4' target='_blank' rel='noopener'
                 aria-label='Play video' title='Play video'><img src='https://photos.antonhagop.com.au/aa_play-video.png'
                   alt='' width='22' height='16' loading='lazy' decoding='async'></a></div>
-            <p class='d-notes'>1972 Super Lead, handwired, stock circuit. Serviced by Pete Reynolds who confirmed the
-              original Dagnall transformers (stickers have fallen off over the years_, and yes the round light is
-              actually factory original. Apparently it's rare, but they used what they had when stock was low on the
-              &quot;correct&quot; part. Pete replaced the v1a 330µF cathode cap, two bias filter caps, one main filter
-              can and standby switch. Mustards and almost everything is still original. Box in pretty good shape and
-              she's an absolute tone demon. Running 2 x EL34s for 50W. Will ship in road case.</p>
+            <p class='d-notes'>1972 Super Lead stock circuit, still handwired at this time. Serviced by Pete Reynolds
+              who confirmed the original Dagnall transformers (stickers have fallen off over the years but they check
+              out) and yes the round light is actually factory original. Apparently it's rare, but they used what they
+              had when stock was low on the &quot;correct&quot; part. Pete replaced the v1a 330µF cathode cap, two bias
+              filter caps, one main filter can and standby switch. Mustards and almost everything is still original. Box
+              in pretty good shape and she's an absolute tone demon. Running 2 x EL34s for 50W. Will ship in road case.
+            </p>
           </div>
         </li>
         <li class='gear'><a class='gear-link'
@@ -2767,7 +2801,10 @@
           var n = card.querySelector('.gear-detail ' + sel);
           return n ? n.innerHTML : '';
         }
-        priceEl.textContent = card.querySelector('.gear-price').textContent.trim();
+        priceEl.textContent = card.classList.contains('pending')
+          ? 'PENDING'
+          : card.querySelector('.gear-price').textContent.trim();
+        dlg.classList.toggle('is-pending', card.classList.contains('pending'));
         shipEl.innerHTML = part('.d-ship');
         Array.prototype.forEach.call(shipEl.querySelectorAll('.pill'), function (p) {
           p.setAttribute('role', 'button');
@@ -2847,10 +2884,19 @@
 
       function step(d) { if (list.length > 1) show(idx + d); }
 
+      // sold items: turn the card into plain, non-clickable content
+      Array.prototype.forEach.call(document.querySelectorAll('.gear.sold .gear-link'), function (el) {
+        el.removeAttribute('href');
+        el.setAttribute('tabindex', '-1');
+        el.setAttribute('aria-disabled', 'true');
+        if (el.tagName === 'BUTTON') el.disabled = true;
+      });
+
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('.gear-link');
         if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         var card = a.closest('.gear');
+        if (card.classList.contains('sold')) { e.preventDefault(); return; } // sold items don't open
         var urls = (a.getAttribute('data-gallery') || '').split(/\s+/).filter(Boolean);
         list = urls.map(function (u) { return { src: u }; });
         // items with a video get one extra slide per video at the end: the main photo with a play button
