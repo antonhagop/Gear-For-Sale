@@ -7,6 +7,10 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0d0d0f">
   <title>Gear For Sale</title>
+  <script type="text/javascript" nonce="VNB0_XLFBjYV-Q1laFZrGWww"
+    src="//local.adguard.org?ts=EvYQScYI82bW4ClB&amp;type=content-script&amp;cst=Q-Io_NGAJySg6HhbbP4n9A&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_000000008e9891faaa0b9cc6b1420cfd%26fn%3Dindex%25284%2529.html%26cd%3Dattachment%26ts%3D499488%26p%3Dfs%26cid%3D1%26sig%3D90c0d7f5f900ae2a2c162d63aa9a64cf11b5c0d8242fdea5cd96485d9baccfae%26v%3D0&amp;app=com.google.Chrome&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-push&amp;st-loc&amp;st-dnt"></script>
+  <script type="text/javascript" nonce="VNB0_XLFBjYV-Q1laFZrGWww"
+    src="//local.adguard.org?ts=EvYQScYI82bW4ClB&amp;ust=AWNoYXRncHQuY29tABKfApFxlZX4gctrsfQQQKM_HwO-45I6qVp1wyFvRtoR.j8HgqYbe9waQJvXgSscW-g&amp;type=user-script"></script>
   <script type="text/javascript" nonce="f2d9886f7fb2411696cf97a24db"
     src="//local.adguard.org?ts=1798136801619&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_0000000050b491fabaa7f58c7855dfa2%26fn%3Dindex-fixed.html%26cd%3Dattachment%26ts%3D499482%26p%3Dfs%26cid%3D1%26sig%3D669b6baac6415d7d2cd9dcad5aa2cd0163565cf1790a1edda1f582d3e684ea1a%26v%3D0&amp;app=com.google.Chrome&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-push&amp;st-loc&amp;st-dnt"></script>
   <script type="text/javascript" nonce="f2d9886f7fb2411696cf97a24db"
@@ -1780,6 +1784,72 @@
     .gear.sold .gear-link .gear-img img[src$="#fix"] {
       filter: grayscale(1) brightness(.55)
     }
+
+    /* ---- desktop card hover refinements ---- */
+    @media (hover: hover) and (pointer: fine) {
+      .gear-link {
+        position: relative;
+      }
+
+      /* Brand-blue chevron, shown only while the card is highlighted. */
+      .gear-link::after {
+        content: '';
+        position: absolute;
+        right: 17px;
+        bottom: 17px;
+        width: 9px;
+        height: 9px;
+        border-top: 2px solid var(--accent);
+        border-right: 2px solid var(--accent);
+        transform: rotate(45deg) translate(-2px, 2px);
+        opacity: 0;
+        transition: opacity .2s ease, transform .2s ease;
+        pointer-events: none;
+      }
+
+      .gear-link:hover::after,
+      .gear-link:focus-visible::after {
+        opacity: 1;
+        transform: rotate(45deg) translate(0, 0);
+      }
+
+      /* CSS-only highlighting avoids per-card JavaScript on every hover. */
+      .gear-grid:has(> .gear > .gear-link:hover, > .gear > .gear-link:focus-visible)>.gear:not(:has(> .gear-link:hover, > .gear-link:focus-visible)) .gear-img img {
+        filter: brightness(.55);
+      }
+
+      /* Only cards with a video link receive the hover-only banner. */
+      .gear:has(.gear-detail .d-video a[href]) .gear-img::before {
+        content: 'VIDEO AVAILABLE';
+        position: absolute;
+        z-index: 3;
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 7px 8px 6px;
+        background: var(--accent);
+        color: #08090a;
+        text-align: center;
+        font: 700 13.75px/1.2 var(--head);
+        letter-spacing: .13em;
+        opacity: 0;
+        transition: opacity .2s ease;
+        pointer-events: none;
+      }
+
+      .gear:has(.gear-detail .d-video a[href]) .gear-link:hover .gear-img::before,
+      .gear:has(.gear-detail .d-video a[href]) .gear-link:focus-visible .gear-img::before {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .gear-link::after,
+      .gear.has-video .gear-img::before {
+        transition: none;
+      }
+    }
   </style>
 </head>
 
@@ -1798,15 +1868,14 @@
     <section id="info" class="page">
 
       <div class="lead">
-        <p>Boring, but I'd appreciate it if you read through this section <em>before</em> enquiring about an item. It
-          covers the usual housekeeping questions and the terms of sale.
+        <p>Boring, but I'd appreciate you reading this section <em>before</em> hitting me up. It
+          covers the usual housekeeping questions and my sale terms,
         </p>
-        <p><strong style="color:var(--text)">Note that by buying an item, you are accepting these terms</strong>. If
-          they don't work for you, I'm not the seller you are looking for.</p>
+        <p><strong style="color:var(--text)">Note that by buying an item, you are accepting these terms</strong>.</p>
 
-        <p></p>Messenger is preferred for comms intially, or you can shoot me an <a class="textlink"
-          href="https://antonhagop.com.au/contact.html" target="_blank" rel="noopener">email</a>.</p>
-
+        <p>Messenger is preferred for comms initially, or you can shoot me an <a class="textlink"
+            href="https://antonhagop.com.au/contact.html" target="_blank" rel="noopener">email</a> via my business
+          website.</p>
       </div>
 
       <div class="cards">
@@ -1819,6 +1888,8 @@
               <li><strong>Prices are firm</strong>. If something doesn't move, I'll either reduce the price periodically
                 or just keep the thing.</li>
               <li>Prices are for EFT, but cash is preferred - I'll knock off 5% if you can oblige.</li>
+              <li>This can get awkward, but the EFT has to be cleared (i.e. has hit my account) <em>before</em> you take
+                the item. If you're concerned your bank won't allow this, go with cash.</li>
               <li>No PayPal sorry.</li>
               <li>A 20% non-refundable deposit will be required to hold an item.</li>
               <li><strong style="color:var(--text)">No trades thanks.</strong></li>
@@ -1874,12 +1945,16 @@
             <h3>Item Condition &amp; Refunds</h3>
           </summary>
           <div class="card-body">
-            <p>I've disclosed any issues <strong style="color:var(--text)">that I'm aware
-                of</strong> in the item description - but with this much gear I do not profess to know or notice
-              everything.</p>
-            <p>You may well find a scratchy pot, dodgy switch, or blemish I missed. This is a private
-              sale afterall, therefore items are <strong>sold as-is, with no warranty, no returns and no
-                refunds</strong>, partial or otherwise.
+            <p>I keep all of the gear as well-maintained as possible, and I've openly disclosed <u>any issues I'm
+                aware of</u> in the item description.</p>
+            <p>However with this much gear I do not profess to know (or notice) everything. Tubes can blow, switches can
+              fail, pots can get scratchy etc. You may well find a tolex mark or other blemish
+              the photographs didn't highlight. The gear was cared for but used in a studio environment, not put in a
+              display case.</p>
+            <p>So please remember this is a private sale of used gear, therefore items are <strong>sold as-is, with no
+                warranty, no returns and no refunds</strong>, partial or otherwise. If you're looking for a retail
+              experience you'll need to find a retailer. If you are sensitive to small issues, cosmetic or otherwise,
+              again I would encourage you to come and inspect in person.
             </p>
           </div>
         </details>
@@ -1914,7 +1989,7 @@
     </section>
 
     <section id="amps" class="page">
-      <p>All are 240V with any <u>known issues</u>, changes, mods etc outlined in description. Footswitch and/or
+      <p>All are 240V with any <u>known issues</u> or changes outlined in description. Footswitch and/or
         original box only included
         if noted.</p>
       <p>Again prices are firm for now - I'll review them monthly and update the site.</p>
@@ -2569,7 +2644,7 @@
                   decoding='async'></a></div>
             <p class='d-notes'>2022. Near new condition, in OG box with footswitch. Has to be played to be believed -
               just ridiculous from 70s Brit crunch to tight and addictive high gain. As used by Hetfield, Chris Cheney,
-              Foo Fighters etc.</p>
+              Foo Fighters and others.</p>
           </div>
         </li>
         <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/Wizard_MTL_IMG_0649_main3_web.webp'
@@ -2713,8 +2788,8 @@
             href='https://photos.antonhagop.com.au/Marshall_2609_main_web.webp#fix' target='_blank' rel='noopener'
             data-gallery='https://photos.antonhagop.com.au/Marshall_2609_main_web.webp#fix https://photos.antonhagop.com.au/Marshall_2609_IMG_8609_web.webp#fix https://photos.antonhagop.com.au/Marshall_2609_IMG_8610_web.webp#fix https://photos.antonhagop.com.au/Marshall_2609_IMG_8611_web.webp#fix https://photos.antonhagop.com.au/Marshall_2609_IMG_9496_web.webp#fix https://photos.antonhagop.com.au/Marshall_2609_IMG_9497_web.webp#fix https://photos.antonhagop.com.au/Marshall_2609_IMG_9498_web.webp#fix'><span
               class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_2609_main_web.webp#fix' alt=''
-                loading='lazy' decoding='async'></span><span class='gear-name'>Marshall 2069 tall chequerboard -
-              1973</span><span class='gear-price'>SOLD</span></a>
+                loading='lazy' decoding='async'></span><span class='gear-name'>Marshall 2069 tall - 1970s</span><span
+              class='gear-price'>SOLD</span></a>
           <div class='gear-detail' hidden>
             <div class='d-ship'><span class='pill pickup'>PICKUP</span></div>
             <p class='d-notes'>Room-filling sound. Original grille cloth and tolex so looks cool AF. 74W x 32D x 105H.
