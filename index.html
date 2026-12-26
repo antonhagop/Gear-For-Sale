@@ -7,14 +7,6 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0d0d0f">
   <title>Gear For Sale</title>
-  <script type="text/javascript" nonce="VNB0_XLFBjYV-Q1laFZrGWww"
-    src="//local.adguard.org?ts=EvYQScYI82bW4ClB&amp;type=content-script&amp;cst=Q-Io_NGAJySg6HhbbP4n9A&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_000000008e9891faaa0b9cc6b1420cfd%26fn%3Dindex%25284%2529.html%26cd%3Dattachment%26ts%3D499488%26p%3Dfs%26cid%3D1%26sig%3D90c0d7f5f900ae2a2c162d63aa9a64cf11b5c0d8242fdea5cd96485d9baccfae%26v%3D0&amp;app=com.google.Chrome&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-push&amp;st-loc&amp;st-dnt"></script>
-  <script type="text/javascript" nonce="VNB0_XLFBjYV-Q1laFZrGWww"
-    src="//local.adguard.org?ts=EvYQScYI82bW4ClB&amp;ust=AWNoYXRncHQuY29tABKfApFxlZX4gctrsfQQQKM_HwO-45I6qVp1wyFvRtoR.j8HgqYbe9waQJvXgSscW-g&amp;type=user-script"></script>
-  <script type="text/javascript" nonce="f2d9886f7fb2411696cf97a24db"
-    src="//local.adguard.org?ts=1798136801619&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_0000000050b491fabaa7f58c7855dfa2%26fn%3Dindex-fixed.html%26cd%3Dattachment%26ts%3D499482%26p%3Dfs%26cid%3D1%26sig%3D669b6baac6415d7d2cd9dcad5aa2cd0163565cf1790a1edda1f582d3e684ea1a%26v%3D0&amp;app=com.google.Chrome&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-push&amp;st-loc&amp;st-dnt"></script>
-  <script type="text/javascript" nonce="f2d9886f7fb2411696cf97a24db"
-    src="//local.adguard.org?ts=1798136801619&amp;ust=AWNoYXRncHQuY29tABKfApFxlZX4gctrsfQQQKM_HwO-45I6qVp1wyFvRtoR.0Tfnz2IpYEi1Wl16n3q6Nw&amp;type=user-script"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -1851,6 +1843,48 @@
     #info .info-row {
       display: none
     }
+
+    /* hide the photo behind a playing video, so it can't show around the edges */
+    .lb-fig:has(.lb-embed) .lb-img {
+      visibility: hidden
+    }
+
+    /* ---- Sale Info picture carousel ---- */
+    .hero {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      border-radius: 8px;
+      isolation: isolate
+    }
+
+    .hero img {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: auto;
+      transform: scale(1.012);
+      opacity: 0
+    }
+
+    /* photos 2 to 10 sit on top of the first, which sets the size */
+    .hero img+img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .hero img.prev {
+      opacity: 1;
+      z-index: 1
+    }
+
+    .hero img.on {
+      opacity: 1;
+      z-index: 2;
+      transition: opacity .3s linear
+    }
   </style>
 </head>
 
@@ -1977,6 +2011,17 @@
         </details>
       </div>
 
+      <div style="padding:66px 0 188px">
+        <div class="hero">
+          <!-- CAROUSEL PHOTOS: replace the address on lines 2 to x with your own -->
+          <img class="on" src="https://photos.antonhagop.com.au/Sale_website_hero01.webp" alt="Guitar gear for sale">
+          <img src="https://photos.antonhagop.com.au/Marshall_1966A_IMG_8403_main_web.webp" alt="">
+          <img src="https://photos.antonhagop.com.au/Marshall_1966A_IMG_0113_main_web.webp" alt="">
+          <img src="https://photos.antonhagop.com.au/Marshall_1966A_IMG_0115_web.webp" alt="">
+        </div>
+      </div>
+
+
       <div class="info-row">
         <div class="key">
           <h3>Key</h3>
@@ -1991,9 +2036,7 @@
     </section>
 
     <section id="amps" class="page">
-      <p>All are 240V with any <u>known issues</u> or changes noted. Footswitch and/or
-        original box only included if mentioned.</p>
-      <p>Again prices are firm for now - I'll review them monthly and update the site.</p>
+      <p>Footswitch and/or original box only included if mentioned. All are 240V.</p>
       <span style="color:var(--price); font-size:14px">5% off for cash.</span></p>
 
       <ul class="gear-grid">
@@ -2693,10 +2736,9 @@
 
     <section id="cabs" class="page">
 
-      <p>All are working well with no issues. All quad boxes are loaded with 16Ω speakers for a total of 16Ω. 2x12
-        cabs as specified.</p>
+      <p>All quad boxes are loaded with 16Ω speakers for a total of 16Ω. 2x12 cabs as specified.</p>
       <p>The old Marshall cabs were hard to price. They rarely surface in Australia, and I've spent decades (and
-        thousands) sourcing excellent condition, original-cone vintage Celestions for them. Market will decide
+        thousands) sourcing excellent condition, original-cone vintage Celestions for them. The market will decide
         if I've got it way wrong, and I'll adjust accordingly.
       </p>
       <span style="color:var(--price); font-size:14px">5% off for cash.</span>
@@ -3697,6 +3739,30 @@
       function reset() { if (stopActive) stopActive(); }
       window.addEventListener('hashchange', reset);
       window.addEventListener('blur', reset);
+    })();
+  </script>
+  <script>
+    // Sale Info picture carousel
+    (function () {
+      var HOLD = 2000; // ms between changes (includes the 300ms crossfade set in the CSS)
+      var photos = document.querySelectorAll('.hero img');
+      var i = 0;    // photo being shown
+      var next = 1; // photo to show next
+
+      // stays on the first photo for people who have "reduce motion" switched on
+      if (photos.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      setInterval(function () {
+        var p = photos[next];
+        if (!p.complete) return; // still loading, try again next time
+        if (!p.naturalWidth) { next = (next + 1) % photos.length; return; } // skip a bad address
+        Array.prototype.forEach.call(photos, function (p) { p.classList.remove('prev'); });
+        photos[i].classList.remove('on');
+        photos[i].classList.add('prev');
+        p.classList.add('on');
+        i = next;
+        next = (next + 1) % photos.length;
+      }, HOLD);
     })();
   </script>
 </body>
