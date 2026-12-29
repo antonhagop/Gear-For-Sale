@@ -993,7 +993,7 @@
       font: 700 19px/1 var(--head);
       letter-spacing: .22em;
       color: #fff;
-      background: var(--sold-bar)
+      background: rgba(154, 42, 42, .92)
     }
 
     /* hidden but still taking up its space, so the card keeps the same size as the others */
@@ -2100,6 +2100,16 @@
       position: relative;
       left: -12px;
     }
+
+    /* Pending items behave like sold ones */
+    .gear.pending .gear-link .gear-img img {
+      filter: grayscale(1) brightness(.55)
+    }
+
+    .gear.pending .gear-link {
+      pointer-events: none;
+      cursor: default
+    }
   </style>
 </head>
 
@@ -2120,7 +2130,7 @@
       <div class="jan-notice">
         <div class="jan-notice-bar"></div>
         <div class="jan-notice-content">
-          <h2>Cash & pickup only during January 2027</h2>
+          <h2>Cash & pickup only for January 2027</h2>
           <p>
             <strong style="display:inline-block; margin-bottom:6px;">For various reasons, I'm doing local
               sales only for the first month.</strong><br>
@@ -2317,6 +2327,7 @@
               Brad @ BGG. With OG footswitch.</p>
           </div>
         </li>
+
         <li class='gear'><a class='gear-link'
             href='https://photos.antonhagop.com.au/Bogner_Uber-Ultra_IMG_0580_main2_web.webp' target='_blank'
             rel='noopener'
@@ -2524,13 +2535,13 @@
               fuzzes of course.</p>
           </div>
         </li>
-        <li class='gear'><a class='gear-link'
+        <li class='gear pending'><a class='gear-link'
             href='https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_1134_main_web.webp' target='_blank'
             rel='noopener'
             data-gallery='https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_1134_main_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_1135_web.webp#fix https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_1136_web.webp#fix https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_1137_web.webp#fix https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_1138_web.webp#fix https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_1139_web.webp#fix https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_1140_web.webp#fix https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_1141_web.webp#fix https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9370_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9365_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9366_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9367_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9368_web.webp https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_9369_web.webp'><span
               class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_Bass1971_IMG_1134_main_web.webp'
                 alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Marshall JMP Smallbox Bass -
-              1971</span><span class='gear-price'>$4,900</span></a>
+              1971</span><span class='gear-price'>$0</span></a>
           <div class='gear-detail' hidden>
             <div class='d-ship'></div>
             <div class='d-video'><a class='ico' href='https://www.youtube.com/watch?v=galYPPRlOoU' target='_blank'
@@ -2640,10 +2651,10 @@
           </div>
         </li>
         <li class='gear'><a class='gear-link'
-            href='https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0669_main2_web.webp' target='_blank'
+            href='https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0669_main3_web.webp' target='_blank'
             rel='noopener'
-            data-gallery='https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0669_main2_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0670_web.webp#fix https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0671_web.webp#fix https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0672_web.webp#fix https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0673_web.webp#fix https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0674_web.webp#fix https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0675_web.webp#fix https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0676_web.webp#fix https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0677_web.webp#fix https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0678_web.webp#fix'><span
-              class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0669_main2_web.webp'
+            data-gallery='https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0669_main3_web.webp https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0670_web.webp#fix https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0671_web.webp#fix https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0672_web.webp#fix https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0673_web.webp#fix https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0674_web.webp#fix https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0675_web.webp#fix https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0676_web.webp#fix https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0677_web.webp#fix https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0678_web.webp#fix'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Marshall_AFD100_IMG_0669_main3_web.webp'
                 alt='' loading='lazy' decoding='async'></span><span class='gear-name'>Marshall AFD100 Slash -
               2011</span><span class='gear-price'>$3,400</span></a>
           <div class='gear-detail' hidden>
@@ -2668,6 +2679,17 @@
             <p class='d-notes'>1997, model 2100. The best of the 900 series and arguably the last great model of the
               classic Marshall era. Hi/Lo switch on rear removed as the Lo mode can cause problems. Original iron and
               loaded with 4 x EL34 (not 5881). Exceptional rock tone on a budget.</p>
+          </div>
+        </li>
+        <li class='gear pending'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Marshall_Jube_main2_web.webp' target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Marshall_Jube_main2_web.webp'><span class='gear-img'><img
+                src='https://photos.antonhagop.com.au/Marshall_Jube_main2_web.webp' alt='' loading='lazy'
+                decoding='async'></span><span class='gear-name'>Marshall Jubilee 2555X</span><span
+              class='gear-price'>$0</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'></div>
+            <p class='d-notes'></p>
           </div>
         </li>
         <li class='gear'><a class='gear-link'
@@ -2829,6 +2851,31 @@
               standard is handy for tight tones with beef. With OG footswitch.</p>
           </div>
         </li>
+        <li class='gear'><a class='gear-link' href='https://photos.antonhagop.com.au/Vox_AC30_1965_0960_main5.webp'
+            target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Vox_AC30_1965_0960_main5.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0939_web.webp#fix https://photos.antonhagop.com.au/Vox_AC30_1965_0940_web.webp#fix https://photos.antonhagop.com.au/Vox_AC30_1965_0941_web.webp#fix https://photos.antonhagop.com.au/Vox_AC30_1965_0942_web.webp#fix https://photos.antonhagop.com.au/Vox_AC30_1965_0943_web.webp#fix https://photos.antonhagop.com.au/Vox_AC30_1965_0944_web.webp#fix https://photos.antonhagop.com.au/Vox_AC30_1965_0945_web.webp#fix https://photos.antonhagop.com.au/Vox_AC30_1965_0946_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0947_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0948_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0949_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0950_web.webp https://photos.antonhagop.com.au/Vox_AC30_1965_0952_web.webp#fix https://photos.antonhagop.com.au/Vox_AC30_1965_0953_web.webp#fix https://photos.antonhagop.com.au/Vox_AC30_1965_0954_web.webp#fix https://photos.antonhagop.com.au/Vox_AC30_1965_0955_web.webp#fix https://photos.antonhagop.com.au/Vox_AC30_1965_0956_web.webp#fix https://photos.antonhagop.com.au/Vox_AC30_1965_0957_web.webp#fix https://photos.antonhagop.com.au/Vox_AC30_1965_0958_web.webp#fix'><span
+              class='gear-img'><img src='https://photos.antonhagop.com.au/Vox_AC30_1965_0960_main5.webp' alt=''
+                loading='lazy' decoding='async'></span><span class='gear-name'>Vox AC30/6 Top Boost - 1965</span><span
+              class='gear-price'>$6,500</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'></div>
+            <div class='d-video'><a class='ico' href='https://youtu.be/KvRK2p-J6kI' target='_blank' rel='noopener'
+                aria-label='Play video' title='Play video'><img src='https://photos.antonhagop.com.au/aa_play-video.png'
+                  alt='' width='22' height='16' loading='lazy' decoding='async'></a><a class='ico'
+                href='https://www.youtube.com/watch?v=3mxLIFZ6smQ' target='_blank' rel='noopener'
+                aria-label='Play video' title='Play video'><img src='https://photos.antonhagop.com.au/aa_play-video.png'
+                  alt='' width='22' height='16' loading='lazy' decoding='async'></a></div>
+            <p class='d-notes'>Genuine JMI-era AC30, used on many recordings including Powderfinger's Vulture Street
+              album. Original Woden transformers and Celestion Grey (same as Blue) speakers. Before my ownership the
+              grille cloth, rear panel, serial plate, handles and logo were replaced. All the tolex looks good actually,
+              so was possibly all recovered. In the early 2000s I replaced the speaker cable so I could easily run the
+              amp into other cabs, and replaced the original footswitch cable due to damage. In 2023 she had an
+              extensive and excellent restoration by Brad @ BGG - there's a 4-part video diary on YouTube showcasing his
+              painstaking work. Now she's quiet, sounding incredible and ready for many more years of service. You may
+              find a cheaper AC30, but I'm not convinced you'll find a better-maintained and sounding one. With flight
+              case.</p>
+          </div>
+        </li>
         <li class='gear'><a class='gear-link'
             href='https://photos.antonhagop.com.au/Wizard_MCii_IMG_0643_main3_web.webp' target='_blank' rel='noopener'
             data-gallery='https://photos.antonhagop.com.au/Wizard_MCii_IMG_0643_main3_web.webp https://photos.antonhagop.com.au/Wizard_MCii_IMG_0644_web.webp#fix https://photos.antonhagop.com.au/Wizard_MCii_IMG_0645_web.webp#fix https://photos.antonhagop.com.au/Wizard_MCii_IMG_0646_web.webp#fix https://photos.antonhagop.com.au/Wizard_MCii_IMG_0647_web.webp#fix'><span
@@ -2864,6 +2911,17 @@
             <p class='d-notes'>Mid-2010s. Cracked logo but otherwise very clean and comes with OG footswitch. I don't
               think the video captures it as well as it could - the in-room sound is just ridiculous. The rhythm channel
               does an excellent JCM crunch too, very versatile. Running 2 x EL34s for 50W.</p>
+          </div>
+        </li>
+        <li class='gear sold'><a class='gear-link' href='https://photos.antonhagop.com.au/65Amps_Marquee_main2_web.webp'
+            target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/65Amps_Marquee_main2_web.webp'><span class='gear-img'><img
+                src='https://photos.antonhagop.com.au/65Amps_Marquee_main2_web.webp' alt='' loading='lazy'
+                decoding='async'></span><span class='gear-name'>65 Amps Marquee</span><span
+              class='gear-price'>SOLD</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'></div>
+            <p class='d-notes'></p>
           </div>
         </li>
 
@@ -2925,14 +2983,14 @@
               rock tones and looks as good as it sounds.</p>
           </div>
         </li>
-        <li class='gear'><a class='gear-link'
+        <li class='gear pending'><a class='gear-link'
             href='https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0539_main_web.webp#fix'
             target='_blank' rel='noopener'
             data-gallery='https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0539_main_web.webp#fix https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0540_web.webp#fix https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0541_web.webp#fix https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0542_web.webp#fix https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0543_web.webp#fix https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8210_web.webp#fix https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8211_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8220_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8221_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8223_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8224_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8225_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8226_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8227_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8228_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8229_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8230_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8231_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8406_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8407_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8408_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_8409_web.webp https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_internal_web.webp'><span
               class='gear-img'><img
                 src='https://photos.antonhagop.com.au/Marshall_1960B-basketweave-1969_IMG_0539_main_web.webp#fix' alt=''
                 loading='lazy' decoding='async'></span><span class='gear-name'>Marshall 1960B basketweave -
-              1969</span><span class='gear-price'>$3,900</span></a>
+              1969</span><span class='gear-price'>$0</span></a>
           <div class='gear-detail' hidden>
             <div class='d-ship'></div>
             <p class='d-notes'>What a gem. New cloth, logo and casters. Tolex not too bad except for rear which has seen
@@ -3708,7 +3766,7 @@
       function step(d) { if (list.length > 1) show(idx + d); }
 
       // sold items: turn the card into plain, non-clickable content
-      Array.prototype.forEach.call(document.querySelectorAll('.gear.sold .gear-link'), function (el) {
+      Array.prototype.forEach.call(document.querySelectorAll('.gear.sold .gear-link, .gear.pending .gear-link'), function (el) {
         el.removeAttribute('href');
         el.setAttribute('tabindex', '-1');
         el.setAttribute('aria-disabled', 'true');
@@ -3719,7 +3777,7 @@
         var a = e.target.closest && e.target.closest('.gear-link');
         if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         var card = a.closest('.gear');
-        if (card.classList.contains('sold')) { e.preventDefault(); return; } // sold items don't open
+        if (card.classList.contains('sold') || card.classList.contains('pending')) { e.preventDefault(); return; } // sold items don't open
         var urls = (a.getAttribute('data-gallery') || '').split(/\s+/).filter(Boolean);
         list = urls.map(function (u) { return { src: u }; });
         // items with a video get one extra slide per video at the end: the main photo with a play button
@@ -3944,7 +4002,7 @@
 
       var stopActive = null;
 
-      Array.prototype.forEach.call(document.querySelectorAll('.gear:not(.sold) .gear-link'), function (link) {
+      Array.prototype.forEach.call(document.querySelectorAll('.gear:not(.sold):not(.pending) .gear-link'), function (link) {
         var box = link.querySelector('.gear-img');
         var urls = (link.getAttribute('data-gallery') || '').split(/\s+/).filter(Boolean);
         if (!box || urls.length < 2) return;
