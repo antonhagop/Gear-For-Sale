@@ -2029,6 +2029,13 @@
         font-size: 19.2px
       }
     }
+
+    /* Shorter underline on the menu */
+    nav a:hover,
+    nav a[aria-current="page"] {
+      border-color: transparent;
+      background: linear-gradient(var(--accent), var(--accent)) center bottom / calc(100% - 24px) 2px no-repeat;
+    }
   </style>
 </head>
 
