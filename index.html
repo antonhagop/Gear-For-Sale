@@ -2036,6 +2036,25 @@
       border-color: transparent;
       background: linear-gradient(var(--accent), var(--accent)) center bottom / calc(100% - 24px) 2px no-repeat;
     }
+
+    /* Phones: static picture instead of the carousel */
+    .phone-hero {
+      display: none
+    }
+
+    @media (max-width: 680px),
+    (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+      .phone-hero {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 8px
+      }
+
+      .hero {
+        display: none
+      }
+    }
   </style>
 </head>
 
@@ -2055,13 +2074,9 @@
 
       <p style="font-size:calc(21px * var(--ts, 1)); margin:0 0 13px"><strong>Cash & pickup only for January</strong>
 
-      <p style="font-size:calc(15px * var(--ts, 1)); margin:0 0 45px"><strong>For various reasons, I'm keeping it
-          strictly local for the
-          first month (NSW 2774).</strong><br>I'll update the site on
-        Feb 1 to accommodate you further
-        afield
-        tone
-        sluts.
+      <p style="font-size:calc(15px * var(--ts, 1)); margin:0 0 45px"><strong>For various reasons, I'm looking for local
+          sales only for the first month (NSW 2774).</strong><br>I'll update the site on Feb 1 to accommodate you
+        further afield tone-sluts.
       </p>
 
 
@@ -2141,6 +2156,8 @@
       </div>
 
       <div style="padding:66px 0 var(--hero-gap, 188px)">
+        <img class="phone-hero" src="https://photos.antonhagop.com.au/aaPhoneHero-test1.webp" alt="Guitar gear for sale"
+          loading="lazy">
         <div class="hero">
           <!-- CAROUSEL PHOTOS: replace the address on lines 2 to x with final pics -->
           <img class="on" src="https://photos.antonhagop.com.au/AaSale_website_hero01e_temp.webp"
