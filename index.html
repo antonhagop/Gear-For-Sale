@@ -3411,6 +3411,7 @@
       window.addEventListener('resize', function () {
         if (!dlg.open) return;
         if (zoomed && window.innerWidth !== lastWidth) setZoom(1);
+        if (window.innerWidth !== lastWidth && !slide) dropNeighbours();
         lastWidth = window.innerWidth;
         fit();
         requestAnimationFrame(tuck);
@@ -3509,49 +3510,97 @@
 
       // ---- swipe: the photo follows the finger, with the neighbouring photos beside it ----
       var SLIDE_TIME = 280; // ms to finish the slide after the finger lifts (change this number to adjust)
-      var slide = null;
+      var slide = null;   // the swipe in progress
+      var ready = null;   // neighbouring photos, prepared before the finger moves
+      var queued = 0;     // a quick second swipe made while the first is still gliding
+      var isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+
+      // styles that keep the swipe smooth on phones
+      var smooth = document.createElement('style');
+      smooth.textContent =
+        '.lb-peek{will-change:transform;-webkit-backface-visibility:hidden}' +
+        '.lb-peek-pic{position:relative;display:flex;justify-content:center;max-width:100%}' +
+        '.lb-peek .lb-play{animation:none}' +
+        '.lb-stage.sliding .lb-fig{will-change:transform}' +
+        '@media (pointer:coarse){' +
+        '.lb-stage{overflow:hidden}' +
+        '.lb{background:rgba(8,8,10,.98);-webkit-backdrop-filter:none;backdrop-filter:none}' +
+        '.lb-img{box-shadow:none}' +
+        '.lb-nav{-webkit-backdrop-filter:none;backdrop-filter:none}' +
+        '.lb-info{transition:transform .25s ease}}';
+      document.head.appendChild(smooth);
 
       function makePeek(s) {
         var box = document.createElement('div');
+        var wrap = document.createElement('div');
         var pic = new Image();
         box.className = 'lb-peek';
+        wrap.className = 'lb-peek-pic';
         pic.alt = '';
         pic.src = s.src;
-        if (s.href) { // a video slide is the darkened, zoomed main photo
-          pic.style.filter = 'brightness(.5)';
+        if (pic.decode) pic.decode().catch(function () { });
+        wrap.appendChild(pic);
+        if (s.href) { // video slide: zoomed main photo with its own darkening and play button
           pic.style.transform = 'scale(' + s.zoom + ')';
           pic.style.clipPath = 'inset(' + ((1 - 1 / s.zoom) * 50) + '% round ' + (6 / s.zoom) + 'px)';
+          var btn = play.cloneNode(true);
+          btn.hidden = false;
+          btn.tabIndex = -1;
+          btn.querySelector('.lb-play-text').textContent = s.label;
+          wrap.appendChild(btn);
         }
-        box.appendChild(pic);
-        stage.appendChild(box);
+        box.appendChild(wrap);
         return box;
+      }
+
+      function place(dx) {
+        ready.prev.style.transform = 'translate3d(' + (dx - ready.w) + 'px,0,0)';
+        ready.next.style.transform = 'translate3d(' + (dx + ready.w) + 'px,0,0)';
+      }
+
+      function dropNeighbours() {
+        if (!ready) return;
+        ready.prev.remove();
+        ready.next.remove();
+        ready = null;
+      }
+
+      // put the previous and next photos just off each side of the screen
+      function prepare() {
+        var n = list.length;
+        dropNeighbours();
+        if (n < 2 || !dlg.open) return;
+        ready = {
+          idx: idx, w: stage.clientWidth + 16,
+          prev: makePeek(list[(idx - 1 + n) % n]), next: makePeek(list[(idx + 1) % n])
+        };
+        place(0);
+        stage.appendChild(ready.prev);
+        stage.appendChild(ready.next);
       }
 
       function moveSlide(dx) {
         slide.dx = dx;
-        fig.style.transform = 'translateX(' + dx + 'px)';
-        slide.prev.style.transform = 'translateX(' + (dx - slide.w) + 'px)';
-        slide.next.style.transform = 'translateX(' + (dx + slide.w) + 'px)';
+        fig.style.transform = 'translate3d(' + dx + 'px,0,0)';
+        place(dx);
       }
 
       function startSlide() {
-        var n = list.length;
         clearGhosts();
+        if (!ready || ready.idx !== idx || ready.w !== stage.clientWidth + 16) prepare();
         stage.classList.add('sliding');
-        slide = {
-          w: stage.clientWidth + 16, dx: 0, timer: 0, settling: false,
-          prev: makePeek(list[(idx - 1 + n) % n]), next: makePeek(list[(idx + 1) % n])
-        };
-        moveSlide(0);
+        slide = { w: ready.w, dx: 0, timer: 0, settling: false };
       }
 
-      // dir: 1 = next photo, -1 = previous, 0 = spring back
-      function settle(dir) {
+      // dir: 1 = next photo, -1 = previous, 0 = spring back. speed = how fast the finger was moving
+      function settle(dir, speed) {
         var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var time = still ? 0 : SLIDE_TIME;
+        var left = Math.abs(-dir * slide.w - slide.dx);
+        // a fast flick glides in faster than a slow drag
+        var time = still ? 0 : Math.round(Math.min(360, Math.max(220, left / Math.max(Math.abs(speed || 0), 1))));
         slide.settling = true;
-        [fig, slide.prev, slide.next].forEach(function (el) {
-          el.style.transition = 'transform ' + time + 'ms cubic-bezier(.22,.8,.3,1)';
+        [fig, ready.prev, ready.next].forEach(function (el) {
+          el.style.transition = 'transform ' + time + 'ms cubic-bezier(.22,.7,.25,1)';
         });
         fig.getBoundingClientRect();
         moveSlide(-dir * slide.w);
@@ -3564,16 +3613,22 @@
       function endSlide() {
         if (!slide) return;
         clearTimeout(slide.timer);
-        slide.prev.remove();
-        slide.next.remove();
         fig.style.transition = fig.style.transform = '';
         stage.classList.remove('sliding');
         slide = null;
+        dropNeighbours();
+        if (isTouch) prepare();
+        if (queued) {
+          var dir = queued;
+          queued = 0;
+          startSlide();
+          settle(dir, 1.6);
+        }
       }
 
       // swiped = true when a swipe has already moved the new photo into place, so there is no crossfade
       function show(i, swiped) {
-        if (!swiped) endSlide();
+        if (!swiped) { queued = 0; endSlide(); dropNeighbours(); }
         var n = list.length;
         idx = (i + n) % n;
         var t = ++token;
@@ -3606,6 +3661,7 @@
           }
           dlg.classList.remove('loading');
           img.classList.add('ready');
+          if (!swiped && isTouch) prepare();
           if (swiped) {
             // swap the sliding copy for the real photo once the real one can be drawn
             var done = function () {
@@ -3626,6 +3682,7 @@
         };
         im.onerror = function () {
           if (t !== token) return;
+          queued = 0;
           endSlide();
           dlg.classList.remove('loading');
           dlg.classList.add('error');
@@ -3683,6 +3740,7 @@
         pop.hidden = true;
         setBehindInert(false);
         if (window.gearLenis && window.gearLenis.stop) window.gearLenis.stop();
+        dropNeighbours();
         dlg.showModal();
         fit();
         if (list.length) show(0);
@@ -3733,7 +3791,6 @@
 
       stage.addEventListener('touchstart', function (e) {
         var p = e.touches[0];
-        if (slide && slide.settling) { touch = null; return; } // still sliding
         if (e.touches.length === 1) {
           touch = {
             x: p.clientX, y: p.clientY, lastX: p.clientX, lastY: p.clientY,
@@ -3743,7 +3800,7 @@
         }
         if (!touch) return;
         touch.multi = true;
-        endSlide(); // a second finger means pinch, not swipe
+        if (slide && !slide.settling) endSlide(); // a second finger means pinch, not swipe
         if (!canZoom()) return;
         cancelAnimationFrame(frame);
         var m = pinchPoint(e.touches);
@@ -3779,13 +3836,16 @@
         }
         if (scale === 1 && !touch.multi && list.length > 1) {
           var sx = p.clientX - touch.x, sy = p.clientY - touch.y;
-          if (!touch.axis && touch.moved) touch.axis = Math.abs(sx) > Math.abs(sy) ? 'x' : 'y';
+          if (!touch.axis && Math.hypot(sx, sy) > 6) {
+            touch.axis = Math.abs(sx) > Math.abs(sy) ? 'x' : 'y';
+            touch.from = p.clientX; // start moving from here, so the photo doesn't jump
+          }
           if (touch.axis === 'x') {
             if (!slide) startSlide();
-            moveSlide(sx);
-            // remember the last two positions, to measure how fast the finger is moving
-            touch.before = touch.now;
-            touch.now = { x: p.clientX, time: e.timeStamp };
+            if (!slide.settling) moveSlide(p.clientX - touch.from);
+            // remember recent positions, to measure how fast the finger is moving
+            touch.trail = (touch.trail || []).filter(function (q) { return e.timeStamp - q.time < 100; });
+            touch.trail.push({ x: p.clientX, time: e.timeStamp });
           }
         }
         touch.lastX = p.clientX;
@@ -3804,7 +3864,7 @@
         if (scale > 1 && scale < 1.05) { scale = 1; drawMagnifier(); markZoom(); }
         if (t.multi || e.type === 'touchcancel') {
           lastTap = null;
-          if (slide) settle(0);
+          if (slide && !slide.settling) settle(0);
           return;
         }
 
@@ -3827,15 +3887,15 @@
           return;
         }
         lastTap = null;
-        if (slide) {
+        if (slide && t.axis === 'x') {
           // change photo if dragged far enough, or flicked quickly
-          var speed = 0;
-          if (t.before && e.timeStamp - t.now.time < 100) {
-            speed = (t.now.x - t.before.x) / Math.max(1, t.now.time - t.before.time);
-          }
-          var far = Math.abs(dx) > slide.w * 0.2 && speed * dx >= 0;
-          var flick = Math.abs(dx) > 20 && Math.abs(speed) > 0.3 && speed * dx > 0;
-          settle(far || flick ? (dx < 0 ? 1 : -1) : 0);
+          var speed = 0, q = (t.trail || []).filter(function (r) { return e.timeStamp - r.time < 100; });
+          if (q.length > 1) speed = (q[q.length - 1].x - q[0].x) / Math.max(1, q[q.length - 1].time - q[0].time);
+          var far = Math.abs(dx) > slide.w * 0.18 && speed * dx >= 0;
+          var flick = Math.abs(dx) > 20 && Math.abs(speed) > 0.25 && speed * dx > 0;
+          var dir = far || flick ? (dx < 0 ? 1 : -1) : 0;
+          if (slide.settling) queued = dir;
+          else settle(dir, speed);
           return;
         }
         if (scale === 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
@@ -3851,7 +3911,9 @@
         pop.hidden = true;
         setBehindInert(false);
         clearEmbed();
-        endSlide();
+        queued = 0;
+        isTouch = false; endSlide(); dropNeighbours();
+        isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
         token++;
         img.removeAttribute('src');
         img.classList.remove('ready');
@@ -3862,6 +3924,7 @@
       });
     })();
   </script>
+
 
   <script>
     // Grid hover slideshow: while the mouse is over a card, cycle through its photos.
