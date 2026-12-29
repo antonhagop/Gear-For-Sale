@@ -2055,6 +2055,45 @@
         display: none
       }
     }
+
+    /* January temporary notice */
+    .jan-notice {
+      display: grid;
+      grid-template-columns: 9px 1fr;
+      background: var(--surface);
+      border: 1px solid #6d5130;
+      border-radius: 9px;
+      overflow: hidden;
+      margin: 0 0 45px;
+    }
+
+    .jan-notice-bar {
+      background: #d6a34a;
+    }
+
+    .jan-notice-content {
+      padding: 17px 19px;
+    }
+
+    .jan-notice h2 {
+      font: 600 calc(21px * var(--ts, 1))/1.25 var(--body);
+      color: var(--text);
+      margin: 0 0 8px;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    .jan-notice p {
+      font-size: calc(15px * var(--ts, 1));
+      line-height: 1.55;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .jan-notice p strong {
+      color: #fff;
+      font-weight: 600;
+    }
   </style>
 </head>
 
@@ -2072,15 +2111,17 @@
 
     <section id="info" class="page">
 
-      <p style="font-size:calc(21px * var(--ts, 1)); margin:0 0 13px"><strong>Cash & pickup only for January</strong>
-
-      <p style="font-size:calc(15px * var(--ts, 1)); margin:0 0 45px"><strong>For various reasons, I'm looking for local
-          sales only for the first month (NSW 2774).</strong><br>I'll update the site on Feb 1 to accommodate you
-        further afield tone-sluts.
-      </p>
-
-
-      <hr style="border:0; border-top:1px solid rgba(146,164,177,.45); margin:20px 0 24px">
+      <div class="jan-notice">
+        <div class="jan-notice-bar"></div>
+        <div class="jan-notice-content">
+          <h2>Cash & pickup only during January 2027</h2>
+          <p>
+            <strong style="display:inline-block; margin-bottom:6px;">For various reasons, I'm doing local
+              sales only for the first month.</strong><br>
+            I'll update the site on Feb 1 to accommodate you further afield tone-sluts.
+          </p>
+        </div>
+      </div>
 
       <div class="lead">
         <p>Please have a read through this section <em>before</em> hitting me up. It covers all of the usual
