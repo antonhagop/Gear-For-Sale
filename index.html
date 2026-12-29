@@ -1898,6 +1898,80 @@
     #cabs .gear-grid {
       --thumb-ratio: 3 / 4;
     }
+
+    /* ---- swipe in the photo viewer: the neighbouring photos ---- */
+    .lb-stage.sliding {
+      overflow: hidden
+    }
+
+    .lb-peek {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none
+    }
+
+    .lb-peek img {
+      max-width: calc(100% - 168px);
+      max-height: calc(100vh - var(--lb-info, 150px) - 120px);
+      max-height: calc(100dvh - var(--lb-info, 150px) - 120px);
+      border-radius: 6px
+    }
+
+    .lb .lb-peek img[src$="#fix"] {
+      filter: brightness(.85) contrast(1.15)
+    }
+
+    @media (max-width: 700px) {
+      .lb-peek img {
+        max-width: calc(100% - 16px)
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 500px) {
+      .lb-peek {
+        bottom: 8px
+      }
+
+      .lb-peek img {
+        max-width: calc(100% - 16px);
+        max-height: calc(100vh - 74px);
+        max-height: calc(100dvh - 74px)
+      }
+    }
+
+    /* =====================================================
+       PHONES: all text 20% larger, smaller gap under the carousel
+       ===================================================== */
+    @media (max-width: 680px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+      :root {
+        --ts: 1.2;
+        --hero-gap: 94px
+      }
+
+      body { font-size: 19.2px }
+      nav a { font-size: 21.6px }
+      .lead, .card, .key, section>p { font-size: 17.4px }
+      section>p span, section>span { font-size: 16.8px !important }
+      .card h3, .key h3 { font-size: 20.4px }
+      .pill { font-size: 14.4px }
+      .callout { font-size: 16.8px }
+      .gear-name { font-size: 16.8px }
+      .gear-price { font-size: 20.4px }
+      .gear.sold .gear-img::after { font-size: 18px }
+      .lb-title { font-size: 16.8px }
+      .lb-count { font-size: 18px }
+      .lb-price { font-size: 26.4px }
+      .lb-notes { font-size: 16.8px }
+      .lb-play-text { font-size: 19.2px }
+      .lb-err { font-size: 18px }
+    }
+
+    @media (min-width: 501px) and (max-width: 680px) {
+      .lb-title { font-size: 19.2px }
+    }
   </style>
 </head>
 
@@ -1915,9 +1989,9 @@
 
     <section id="info" class="page">
 
-      <p style="font-size:21px; margin:0 0 13px"><strong>Cash & pickup only for January</strong>
+      <p style="font-size:calc(21px * var(--ts, 1)); margin:0 0 13px"><strong>Cash & pickup only for January</strong>
 
-      <p style="font-size:15px; margin:0 0 45px"><strong>For various reasons, I'm keeping it strictly local for the
+      <p style="font-size:calc(15px * var(--ts, 1)); margin:0 0 45px"><strong>For various reasons, I'm keeping it strictly local for the
           first month (NSW 2774).</strong><br>I'll update the site on
         Feb 1 to accommodate you further
         afield
@@ -2001,7 +2075,7 @@
         </details>
       </div>
 
-      <div style="padding:66px 0 188px">
+      <div style="padding:66px 0 var(--hero-gap, 188px)">
         <div class="hero">
           <!-- CAROUSEL PHOTOS: replace the address on lines 2 to x with final pics -->
           <img class="on" src="https://photos.antonhagop.com.au/AaSale_website_hero01e_temp.webp"
@@ -3310,7 +3384,73 @@
         Array.prototype.forEach.call(fig.querySelectorAll('.lb-ghost'), function (g) { g.remove(); });
       }
 
-      function show(i) {
+      // ---- swipe: the photo follows the finger, with the neighbouring photos beside it ----
+      var SLIDE_TIME = 280; // ms to finish the slide after the finger lifts (change this number to adjust)
+      var slide = null;
+
+      function makePeek(s) {
+        var box = document.createElement('div');
+        var pic = new Image();
+        box.className = 'lb-peek';
+        pic.alt = '';
+        pic.src = s.src;
+        if (s.href) { // a video slide is the darkened, zoomed main photo
+          pic.style.filter = 'brightness(.5)';
+          pic.style.transform = 'scale(' + s.zoom + ')';
+          pic.style.clipPath = 'inset(' + ((1 - 1 / s.zoom) * 50) + '% round ' + (6 / s.zoom) + 'px)';
+        }
+        box.appendChild(pic);
+        stage.appendChild(box);
+        return box;
+      }
+
+      function moveSlide(dx) {
+        slide.dx = dx;
+        fig.style.transform = 'translateX(' + dx + 'px)';
+        slide.prev.style.transform = 'translateX(' + (dx - slide.w) + 'px)';
+        slide.next.style.transform = 'translateX(' + (dx + slide.w) + 'px)';
+      }
+
+      function startSlide() {
+        var n = list.length;
+        clearGhosts();
+        stage.classList.add('sliding');
+        slide = {
+          w: stage.clientWidth + 16, dx: 0, timer: 0, settling: false,
+          prev: makePeek(list[(idx - 1 + n) % n]), next: makePeek(list[(idx + 1) % n])
+        };
+        moveSlide(0);
+      }
+
+      // dir: 1 = next photo, -1 = previous, 0 = spring back
+      function settle(dir) {
+        var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var time = still ? 0 : SLIDE_TIME;
+        slide.settling = true;
+        [fig, slide.prev, slide.next].forEach(function (el) {
+          el.style.transition = 'transform ' + time + 'ms cubic-bezier(.22,.8,.3,1)';
+        });
+        fig.getBoundingClientRect();
+        moveSlide(-dir * slide.w);
+        slide.timer = setTimeout(function () {
+          if (dir) show(idx + dir, true);
+          else endSlide();
+        }, time + 20);
+      }
+
+      function endSlide() {
+        if (!slide) return;
+        clearTimeout(slide.timer);
+        slide.prev.remove();
+        slide.next.remove();
+        fig.style.transition = fig.style.transform = '';
+        stage.classList.remove('sliding');
+        slide = null;
+      }
+
+      // swiped = true when a swipe has already moved the new photo into place, so there is no crossfade
+      function show(i, swiped) {
+        if (!swiped) endSlide();
         var n = list.length;
         idx = (i + n) % n;
         var t = ++token;
@@ -3324,13 +3464,14 @@
         function reveal() {
           if (t !== token) return;
           clearGhosts();
-          fadeOutOld();
+          if (!swiped) fadeOutOld();
+          play.style.animation = swiped ? 'none' : '';
           img.style.transition = 'none';
           img.classList.remove('ready');
           img.src = im.src;
           setZoom(cur.zoom || 1);
           img.getBoundingClientRect();
-          img.style.transition = '';
+          if (!swiped) img.style.transition = '';
           requestAnimationFrame(tuck);
           if (cur.href) {
             playText.textContent = cur.label;
@@ -3342,6 +3483,18 @@
           }
           dlg.classList.remove('loading');
           img.classList.add('ready');
+          if (swiped) {
+            // swap the sliding copy for the real photo once the real one can be drawn
+            var done = function () {
+              if (t !== token) return;
+              endSlide();
+              img.getBoundingClientRect();
+              img.style.transition = '';
+              tuck();
+            };
+            if (img.decode) img.decode().then(done, done);
+            else done();
+          }
         }
         // wait until the new photo is fully decoded, so the fade never starts on a blank picture
         im.onload = function () {
@@ -3350,6 +3503,7 @@
         };
         im.onerror = function () {
           if (t !== token) return;
+          endSlide();
           dlg.classList.remove('loading');
           dlg.classList.add('error');
           img.classList.remove('ready');
@@ -3456,6 +3610,7 @@
 
       stage.addEventListener('touchstart', function (e) {
         var p = e.touches[0];
+        if (slide && slide.settling) { touch = null; return; } // still sliding
         if (e.touches.length === 1) {
           touch = {
             x: p.clientX, y: p.clientY, lastX: p.clientX, lastY: p.clientY,
@@ -3465,6 +3620,7 @@
         }
         if (!touch) return;
         touch.multi = true;
+        endSlide(); // a second finger means pinch, not swipe
         if (!canZoom()) return;
         cancelAnimationFrame(frame);
         var m = pinchPoint(e.touches);
@@ -3498,6 +3654,17 @@
           atY = clamp(atY - (p.clientY - touch.lastY) / ((scale - 1) * img.offsetHeight), 0, 1);
           drawMagnifier();
         }
+        if (scale === 1 && !touch.multi && list.length > 1) {
+          var sx = p.clientX - touch.x, sy = p.clientY - touch.y;
+          if (!touch.axis && touch.moved) touch.axis = Math.abs(sx) > Math.abs(sy) ? 'x' : 'y';
+          if (touch.axis === 'x') {
+            if (!slide) startSlide();
+            moveSlide(sx);
+            // remember the last two positions, to measure how fast the finger is moving
+            touch.before = touch.now;
+            touch.now = { x: p.clientX, time: e.timeStamp };
+          }
+        }
         touch.lastX = p.clientX;
         touch.lastY = p.clientY;
       }, { passive: false });
@@ -3512,7 +3679,11 @@
         var t = touch;
         touch = null;
         if (scale > 1 && scale < 1.05) { scale = 1; drawMagnifier(); markZoom(); }
-        if (t.multi || e.type === 'touchcancel') { lastTap = null; return; }
+        if (t.multi || e.type === 'touchcancel') {
+          lastTap = null;
+          if (slide) settle(0);
+          return;
+        }
 
         var end = e.changedTouches[0];
         var dx = end.clientX - t.x, dy = end.clientY - t.y;
@@ -3533,6 +3704,17 @@
           return;
         }
         lastTap = null;
+        if (slide) {
+          // change photo if dragged far enough, or flicked quickly
+          var speed = 0;
+          if (t.before && e.timeStamp - t.now.time < 100) {
+            speed = (t.now.x - t.before.x) / Math.max(1, t.now.time - t.before.time);
+          }
+          var far = Math.abs(dx) > slide.w * 0.2 && speed * dx >= 0;
+          var flick = Math.abs(dx) > 20 && Math.abs(speed) > 0.3 && speed * dx > 0;
+          settle(far || flick ? (dx < 0 ? 1 : -1) : 0);
+          return;
+        }
         if (scale === 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
       }
       stage.addEventListener('touchend', touchDone);
@@ -3546,6 +3728,7 @@
         pop.hidden = true;
         setBehindInert(false);
         clearEmbed();
+        endSlide();
         token++;
         img.removeAttribute('src');
         img.classList.remove('ready');
