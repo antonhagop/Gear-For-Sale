@@ -2127,6 +2127,18 @@
       padding: 6px 10px;
       cursor: pointer
     }
+
+    /* Items shown on phones only */
+    .gear.mobile-only {
+      display: none
+    }
+
+    @media (max-width: 680px),
+    (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+      .gear.mobile-only {
+        display: block
+      }
+    }
   </style>
 </head>
 
@@ -3124,6 +3136,19 @@
             <div class='d-ship'></div>
             <p class='d-notes'>Attractive, well-built cab with a killer speaker blend: Celestion Blue + Scumback
               H75-PVC.</p>
+          </div>
+        </li>
+        <li class='gear pending mobile-only'><a class='gear-link'
+            href='https://photos.antonhagop.com.au/Vertical_2x12_closed_temp.webp' target='_blank' rel='noopener'
+            data-gallery='https://photos.antonhagop.com.au/Vertical_2x12_closed_temp.webp'><span class='gear-img'><img
+                src='https://photos.antonhagop.com.au/Vertical_2x12_closed_temp.webp' alt='' loading='lazy'
+                decoding='async'></span><span class='gear-name'>Vertical 2x12 - closed</span><span
+              class='gear-price'>$0</span></a>
+          <div class='gear-detail' hidden>
+            <div class='d-ship'></div>
+            <p class='d-notes'>Great sounding cab made by a professional carpenter. Solid and well put together, but not
+              a looker. Pretty fugly actually. Could be used horizontally with some modification. Loaded with 2001
+              Vintage 30s. 8Ω total.</p>
           </div>
         </li>
 
